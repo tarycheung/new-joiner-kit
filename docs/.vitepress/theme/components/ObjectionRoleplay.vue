@@ -163,7 +163,7 @@ async function copySummary(){
       <h3>逐回合檢討</h3>
       <div class="objection-review">
         <details v-for="(item,i) in selectedCase.steps" :key="i" :open="item.options[answers[i]]?.points<10?true:undefined">
-          <summary><span>{{i+1}} · {{stage===99?'':i===0?'先接納顧慮':i===1?'追問真正原因':'解釋與下一步'}}</span><strong>{{item.options[answers[i]]?.points}} / 10</strong></summary>
+          <summary><span>{{i+1}} · {{i===0?'先接納顧慮':i===1?'追問真正原因':'解釋與下一步'}}</span><strong>{{item.options[answers[i]]?.points}} / 10</strong></summary>
           <p><strong>情境：</strong>{{item.question}}</p>
           <p><strong>你的回應：</strong>{{item.options[answers[i]]?.text}}</p>
           <p><strong>解析：</strong>{{item.options[answers[i]]?.feedback}}</p>
