@@ -130,7 +130,7 @@
 - [宏利香港：危疾保險](https://www.manulife.com.hk/en/individual/products/health/critical-illness-protection.html)
 - [宏利香港：醫療保障](https://www.manulife.com.hk/en/individual/products/health/quality-medical-care.html)
 
-完成本章後，按 [第一張保單完整操作 SOP](/workflow) 演練「需求分析 → 建議書 → 簽單 → 核保 → 保單交付」。
+完成本章後，可先透過 [**虛擬客戶首單演練**](/first-client-simulation) 練習決策，再按 [第一張保單完整操作 SOP](/workflow) 熟悉「需求分析 → 建議書 → 簽單 → 核保 → 保單交付」。
 
 ::: warning 有關公司資料
 本章不提供未核准的產品回報、佣金、特別優惠、核保結果或真實客戶個案。正式建議書及產品條款以公司當期批准的資料為準；一般保險及其他業務需具有相應的持牌與委任授權。
