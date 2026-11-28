@@ -23,3 +23,11 @@ npm run docs:dev
 VitePress 設定了 `base: '/new-joiner-kit/'`。
 
 **資料安全：** 本 Repository 為公開內容，嚴禁提交客戶私隱、公司內部合約、佣金表、憑證及未批准公開的內部資料。
+
+## 公開與內部資料分離
+
+- **公開網站：** GitHub Pages 僅收錄可公開的新手指引、官方公開連結和通用教學。
+- **內部資料：** 不放入本 Repository、不放在 Pages 網頁的隱藏頁面或 `docs/public`。待公司確認批准的私有 SharePoint／雲端平台或建立獨立私人 GitHub Repository 後，另行管理。
+- **內部資料入口：** `/internal` 僅提供安全指引，並沒有在這個公開站儲存任何內部文件。
+
+部署需在 Settings → Pages → Source 設為 **GitHub Actions**；目前連接器不能直接更改 Pages 部署來源。
