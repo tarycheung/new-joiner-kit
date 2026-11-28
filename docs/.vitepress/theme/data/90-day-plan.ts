@@ -333,8 +333,8 @@ export const roadmapWeeks: RoadmapWeek[] = [
       {
         "id": "w10t4",
         "title": "熟悉客戶提問和投訴處理",
-        "detail": "練習索償與投訴回應，知道何時交主管、理賠或合規部門。",
-        "href": "/policy-service"
+        "detail": "使用服務回應範例練習核對、說明及交主管／正式部門的情況。",
+        "href": "/service-faq"
       }
     ]
   },
