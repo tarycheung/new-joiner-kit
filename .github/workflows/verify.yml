@@ -16,3 +16,8 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Build docs
         run: npm run docs:build
+      - name: Verify interactive checklist HTML
+        run: |
+          test -f docs/.vitepress/dist/workflow.html
+          grep -q 'nj-task-checkbox' docs/.vitepress/dist/workflow.html
+          grep -q 'nj-task-item' docs/.vitepress/dist/workflow.html

@@ -7,6 +7,37 @@ export default defineConfig({
   base: '/new-joiner-kit/',
   cleanUrls: true,
   lastUpdated: true,
+  markdown: {
+    // Render standard Markdown task markers (- [ ] / - [x]) as accessible,
+    // native checkboxes. VitePress does not transform these by default.
+    config(md) {
+      md.core.ruler.after('inline', 'new-joiner-task-lists', (state) => {
+        const tokens = state.tokens
+        for (let i = 0; i < tokens.length; i++) {
+          if (tokens[i].type !== 'list_item_open') continue
+
+          // The first inline token belongs to the list item's leading paragraph.
+          // Tight and loose Markdown lists are both supported.
+          let j = i + 1
+          if (tokens[j]?.type === 'paragraph_open') j++
+          const inline = tokens[j]
+          const firstText = inline?.type === 'inline' ? inline.children?.[0] : undefined
+          if (!firstText || firstText.type !== 'text') continue
+
+          const marker = firstText.content.match(/^\[([ xX])\](?:\s+|$)/)
+          if (!marker) continue
+
+          firstText.content = firstText.content.slice(marker[0].length)
+          const input = new state.Token('html_inline', '', 0)
+          input.content =
+            '<input type="checkbox" class="nj-task-checkbox" aria-label="標記此項已完成"' +
+            (marker[1].toLowerCase() === 'x' ? ' checked' : '') + '>'
+          inline.children?.unshift(input)
+          tokens[i].attrJoin('class', 'nj-task-item')
+        }
+      })
+    }
+  },
   themeConfig: {
     logo: '/logo.svg',
     siteTitle: 'New Joiner Kit',
