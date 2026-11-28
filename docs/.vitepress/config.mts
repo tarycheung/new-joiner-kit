@@ -87,7 +87,8 @@ export default defineConfig({
           { text: '首次面談與 FNA 實戰', link: '/fna-interview' },
           { text: '客戶異議與溝通演練', link: '/objection-roleplay' },
           { text: '第一張保單 SOP', link: '/workflow' },
-          { text: '虛擬客戶首單演練', link: '/first-client-simulation' }
+          { text: '虛擬客戶首單演練', link: '/first-client-simulation' },
+          { text: '保單交付後與續保服務', link: '/policy-service' }
         ]
       },
       {

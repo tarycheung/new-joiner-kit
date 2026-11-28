@@ -66,3 +66,10 @@ jobs:
           node scripts/test_learning_dashboard.mjs
       - name: Verify public navigation and removed income page
         run: python3 scripts/verify_public_navigation.py
+      - name: Verify post-policy service training module
+        run: |
+          test -f docs/.vitepress/dist/policy-service.html
+          grep -q '保單交付後與續保服務' docs/.vitepress/dist/policy-service.html
+          grep -q '續期保費尚未繳付' docs/.vitepress/dist/policy-service.html
+          grep -q '客戶不滿服務並想投訴' docs/.vitepress/dist/policy-service.html
+          python3 -c 'from pathlib import Path; s=Path("docs/.vitepress/theme/data/service-scenarios.ts").read_text(); assert s.count(chr(34)+"id"+chr(34)) == 6; assert s.count(chr(34)+"prompt"+chr(34)) == 18; assert s.count(chr(34)+"feedback"+chr(34)) == 54'
