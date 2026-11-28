@@ -87,7 +87,7 @@ outline: [2, 3]
 保監局對持牌保險代理人規定的專業操守要求，包括誠實、公平、以保單持有人或潛在持有人最佳利益行事、充分考慮適合性，以及避免不準確或誤導的銷售陳述。
 
 - [保監局：持牌保險代理人操守守則](https://www.ia.org.hk/tc/supervision/reg_ins_intermediaries/files/Agent_Code_Chi.pdf)
-- [保監局：負責任的保險營銷實務（Conduct in Focus）](https://www.ia.org.hk/en/legislative_framework/Conduct_in_Focus_Issue_13_02.html)
+- [保監局：負責任的保險營銷實務（Conduct in Focus）](https://www.ia.org.hk/tc/legislative_framework/Conduct_in_Focus_Issue_13_02.html)
 - [保監局：分紅保單利益演示的閱讀方式](https://www.ia.org.hk/tc/participating_policy/benefit.html)
 - [保監局：一般銷售流程與財務需要分析](https://www.ia.org.hk/tc/participating_policy/sales_process.html)
 - [保監局：保單替換、FNA 及相關規範索引](https://www.ia.org.hk/tc/supervision/reg_ins_intermediaries/regulatory_instruments.html)
