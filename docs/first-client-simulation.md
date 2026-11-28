@@ -16,6 +16,8 @@ outline: [2, 3]
 
 <FirstClientSimulator />
 
+想統一查看90天任務和最近一次模擬狀態，可返回 [**新人學習總覽 Dashboard**](/dashboard)。
+
 ## 三個情境的學習目標
 
 | 虛擬個案 | 重點問題 | 核心能力 |
