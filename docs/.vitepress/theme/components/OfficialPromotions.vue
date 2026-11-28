@@ -88,7 +88,9 @@ function statusName(o:Offer){
             <span>截至：<strong>{{formatDate(o.endDate)}}</strong></span>
           </div>
           <p class="promo-caution"><strong>核實重點：</strong>{{o.notes}}</p>
-          <a class="promo-source" :href="o.sourceUrl" target="_blank" rel="noopener noreferrer">查閱宏利官方優惠及完整條款 ↗</a>
+          <p v-if="o.flyerDateNote" class="promo-flyer-alert" role="note"><strong>⚠ 單張日期與官網總覽不一致：</strong>{{o.flyerDateNote}}。此 PDF 可能是舊版，僅供識別及歷史參考，<strong>不可用於現行報價或優惠承諾</strong>。</p>
+          <a class="promo-source" :href="o.sourceUrl" target="_blank" rel="noopener noreferrer">{{o.flyerDateNote?'開啟對應官方優惠 PDF（舊版參考） ↗':'開啟對應官方優惠 PDF ↗'}}</a>
+          <a class="promo-latest" :href="data.officialHub" target="_blank" rel="noopener noreferrer">核對現行活動及最新官方總覽 ↗</a>
           <small>人工核對 {{o.reviewedAt}} · 官方公開資料索引 · 並非正式報價</small>
         </article>
       </div>
@@ -147,6 +149,8 @@ function statusName(o:Offer){
 .promo-meta strong{color:var(--vp-c-text-1)}
 .promo-caution{margin:0;font-size:12px;line-height:1.7;color:var(--vp-c-text-2);flex:1}
 .promo-caution strong{color:var(--vp-c-text-1)}
+.promo-flyer-alert{font-size:12px;line-height:1.7;color:var(--vp-c-text-1);background:var(--vp-c-warning-soft);border-left:3px solid var(--vp-c-warning-1);border-radius:5px;padding:10px;margin:0}
+.promo-latest{font-size:11px;font-weight:700;color:var(--vp-c-brand-1);text-align:center;text-decoration:underline;text-underline-offset:3px}
 .promo-source{display:block;text-align:center;border:1px solid var(--vp-c-brand-1);border-radius:8px;color:var(--vp-c-brand-1);padding:9px 11px;font-weight:750;font-size:12px;text-decoration:none}
 .promo-card>small{font-size:10px;color:var(--vp-c-text-3)}
 .promo-empty{text-align:center;border:1px dashed var(--vp-c-divider);padding:25px 12px;border-radius:10px}

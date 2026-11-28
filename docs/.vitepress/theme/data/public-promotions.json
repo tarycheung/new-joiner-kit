@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "lastReviewed": "2026-11-29",
   "officialHub": "https://www.manulife.com.hk/zh-hk/individual/promotions/latest-customer-offers.html",
-  "sourceNote": "以下為2026-11-29核對宏利香港繁體中文公開網頁之摘要；網頁及PDF文件可能更新不同步，以當期公司正式文件、產品單張、適用合規要求與核准渠道核實。",
+  "sourceNote": "各卡直接連至宏利官網對應官方PDF；官網總覽及部分PDF推廣日期可能不同步。標示日期不一致的PDF只供識別和歷史參考，不可作現行優惠條款，請以當期公司正式文件確認。",
   "offers": [
     {
       "id": "q4-savings",
@@ -20,10 +20,11 @@
       "endDate": "2026-12-31",
       "featured": false,
       "notes": "以當期正式優惠單張核對適用產品及保費折扣，不以本頁推斷實際優惠。",
-      "sourceUrl": "https://www.manulife.com.hk/zh-hk/individual/promotions/latest-customer-offers.html",
+      "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/savings-retirement.pdf",
       "reviewedAt": "2026-11-29",
       "region": "香港／適用司法管轄區",
-      "kind": "official-public"
+      "kind": "official-public",
+      "flyerDateNote": "PDF列示推廣期：2026-07-20 至 2026-10-26"
     },
     {
       "id": "q4-critical",
@@ -39,10 +40,11 @@
       "endDate": "2026-12-31",
       "featured": false,
       "notes": "不可將優惠當作危疾保障的賠償或承保保證。",
-      "sourceUrl": "https://www.manulife.com.hk/zh-hk/individual/promotions/latest-customer-offers.html",
+      "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/critical-illness.pdf",
       "reviewedAt": "2026-11-29",
       "region": "香港／適用司法管轄區",
-      "kind": "official-public"
+      "kind": "official-public",
+      "flyerDateNote": "PDF列示推廣期：2026-07-20 至 2026-10-26"
     },
     {
       "id": "q4-medical",
@@ -58,10 +60,11 @@
       "endDate": "2026-12-31",
       "featured": false,
       "notes": "保障、等候期、除外及自付額以正式產品條款為準。",
-      "sourceUrl": "https://www.manulife.com.hk/zh-hk/individual/promotions/latest-customer-offers.html",
+      "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/medical.pdf",
       "reviewedAt": "2026-11-29",
       "region": "香港／適用司法管轄區",
-      "kind": "official-public"
+      "kind": "official-public",
+      "flyerDateNote": "PDF列示推廣期：2026-07-20 至 2026-10-26"
     },
     {
       "id": "q4-life",
@@ -76,10 +79,11 @@
       "endDate": "2026-12-31",
       "featured": false,
       "notes": "產品是否適合客戶須先完成財務需要分析。",
-      "sourceUrl": "https://www.manulife.com.hk/zh-hk/individual/promotions/latest-customer-offers.html",
+      "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/life.pdf",
       "reviewedAt": "2026-11-29",
       "region": "香港／適用司法管轄區",
-      "kind": "official-public"
+      "kind": "official-public",
+      "flyerDateNote": "PDF列示推廣期：2026-07-20 至 2026-10-26"
     },
     {
       "id": "cross-sell",
@@ -94,10 +98,11 @@
       "endDate": "2026-12-31",
       "featured": true,
       "notes": "只適用符合條款的組合、繳費期及申請；兩個百分比不能直接加成所有保單的優惠。",
-      "sourceUrl": "https://www.manulife.com.hk/zh-hk/individual/promotions/latest-customer-offers.html",
+      "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/cross-sell-combos.pdf",
       "reviewedAt": "2026-11-29",
       "region": "香港／適用司法管轄區",
-      "kind": "official-public"
+      "kind": "official-public",
+      "flyerDateNote": "PDF列示推廣期：2026-05-11 至 2026-06-30"
     },
     {
       "id": "advance4",
@@ -111,10 +116,11 @@
       "endDate": "2026-12-31",
       "featured": true,
       "notes": "此利息指合資格提前繳付保費的推廣安排，不是保單總回報率或保單保證IRR；須核對門檻和指定組合。",
-      "sourceUrl": "https://www.manulife.com.hk/zh-hk/individual/promotions/latest-customer-offers.html",
+      "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/4-year-advanced-premium.pdf",
       "reviewedAt": "2026-11-29",
       "region": "香港／適用司法管轄區",
-      "kind": "official-public"
+      "kind": "official-public",
+      "flyerDateNote": "PDF列示推廣期：2026-07-20 至 2026-10-26"
     },
     {
       "id": "advance23",
@@ -128,10 +134,11 @@
       "endDate": "2026-12-31",
       "featured": false,
       "notes": "優惠利息與保單現金價值、保證IRR及實際回本年數並非同一概念。",
-      "sourceUrl": "https://www.manulife.com.hk/zh-hk/individual/promotions/latest-customer-offers.html",
+      "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/apc.pdf",
       "reviewedAt": "2026-11-29",
       "region": "香港／適用司法管轄區",
-      "kind": "official-public"
+      "kind": "official-public",
+      "flyerDateNote": "PDF列示推廣期：2026-07-01 至 2026-07-19"
     },
     {
       "id": "coupon",
@@ -145,10 +152,11 @@
       "endDate": "2026-12-31",
       "featured": false,
       "notes": "需確認優惠券是否持有、有效、適用計劃及能否與其他優惠合用；部分官方PDF檔案顯示舊日期，使用前須索取最新版。",
-      "sourceUrl": "https://www.manulife.com.hk/zh-hk/individual/promotions/latest-customer-offers.html",
+      "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/heartfelt-sharing-coupon.pdf",
       "reviewedAt": "2026-11-29",
       "region": "香港／適用司法管轄區",
-      "kind": "official-public"
+      "kind": "official-public",
+      "flyerDateNote": "PDF列示推廣期：2026-08-08 至 2026-10-26"
     },
     {
       "id": "mcd",
@@ -162,10 +170,11 @@
       "endDate": "2026-12-31",
       "featured": false,
       "notes": "服務範圍及資格須按當期單張核對；不應推定檢測結果或其醫療效用。",
-      "sourceUrl": "https://www.manulife.com.hk/zh-hk/individual/promotions/latest-customer-offers.html",
+      "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/guardant-health-mcd-offer.pdf",
       "reviewedAt": "2026-11-29",
       "region": "香港／適用司法管轄區",
-      "kind": "official-public"
+      "kind": "official-public",
+      "flyerDateNote": ""
     },
     {
       "id": "tax-annuity",
@@ -179,10 +188,11 @@
       "endDate": "2026-12-31",
       "featured": true,
       "notes": "『高達25%』有指定繳費期和優惠安排，並非所有方案均享相同比例；稅務安排須另核對。",
-      "sourceUrl": "https://www.manulife.com.hk/zh-hk/individual/promotions/latest-customer-offers.html",
+      "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/manuleisure-deferred-annuity.pdf",
       "reviewedAt": "2026-11-29",
       "region": "香港／適用司法管轄區",
-      "kind": "official-public"
+      "kind": "official-public",
+      "flyerDateNote": ""
     },
     {
       "id": "harvest",
@@ -196,10 +206,11 @@
       "endDate": "2026-11-30",
       "featured": true,
       "notes": "優惠折扣不等於保單年化收益率；這項優惠將於2026年11月30日到期。",
-      "sourceUrl": "https://www.manulife.com.hk/zh-hk/individual/promotions/latest-customer-offers.html",
+      "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/harvest-saver-single-premium-3-year-maturity.pdf",
       "reviewedAt": "2026-11-29",
       "region": "香港／適用司法管轄區",
-      "kind": "official-public"
+      "kind": "official-public",
+      "flyerDateNote": "PDF列示推廣期：2026-08-04 至 2026-10-02（4.27%），與總覽列示2026-11-03至11-30（4.82%）不同"
     },
     {
       "id": "premium-class",
@@ -214,10 +225,11 @@
       "endDate": "2026-12-31",
       "featured": false,
       "notes": "不可承諾所有客戶可獲較低保費率或核保批准。",
-      "sourceUrl": "https://www.manulife.com.hk/zh-hk/individual/promotions/latest-customer-offers.html",
+      "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/wiop3-one-class-upgrade.pdf",
       "reviewedAt": "2026-11-29",
       "region": "香港／適用司法管轄區",
-      "kind": "official-public"
+      "kind": "official-public",
+      "flyerDateNote": ""
     },
     {
       "id": "accident",
@@ -231,10 +243,11 @@
       "endDate": "2026-12-31",
       "featured": false,
       "notes": "受保人居住地與合法銷售地域必須符合規定；不能因此推論可於中國內地推銷或招攬。",
-      "sourceUrl": "https://www.manulife.com.hk/zh-hk/individual/promotions/latest-customer-offers.html",
+      "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/thankful-care-residential-loading-discount.pdf",
       "reviewedAt": "2026-11-29",
       "region": "香港／適用司法管轄區",
-      "kind": "official-public"
+      "kind": "official-public",
+      "flyerDateNote": ""
     },
     {
       "id": "consult",
@@ -248,10 +261,11 @@
       "endDate": "2026-12-31",
       "featured": false,
       "notes": "不代表本網站提供稅務或法律意見；資格與服務條件須核對官方文件。",
-      "sourceUrl": "https://www.manulife.com.hk/zh-hk/individual/promotions/latest-customer-offers.html",
+      "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/tax-trust.pdf",
       "reviewedAt": "2026-11-29",
       "region": "香港／適用司法管轄區",
-      "kind": "official-public"
+      "kind": "official-public",
+      "flyerDateNote": ""
     }
   ]
 }
