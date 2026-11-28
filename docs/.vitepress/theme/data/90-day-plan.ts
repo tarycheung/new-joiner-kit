@@ -327,14 +327,14 @@ export const roadmapWeeks: RoadmapWeek[] = [
       {
         "id": "w10t3",
         "title": "學習續期、變更及保單查詢",
-        "detail": "只使用公司核准服務渠道，不把客戶資料放到私人雲端。",
-        "href": "/systems"
+        "detail": "以虛構情境理解續期付款、正式變更、提款與私隱處理。",
+        "href": "/policy-service"
       },
       {
         "id": "w10t4",
         "title": "熟悉客戶提問和投訴處理",
-        "detail": "知道何時需要交主管、核保或合規部門處理。",
-        "href": "/compliance"
+        "detail": "練習索償與投訴回應，知道何時交主管、理賠或合規部門。",
+        "href": "/policy-service"
       }
     ]
   },
