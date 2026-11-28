@@ -148,4 +148,6 @@
 - [宏利香港：ePOS 電子投保平台的官方公開描述](https://www.manulife.com.hk/zh-hk/individual/promotions/transferable-insurance-coupon/tnc.html)
 - [宏利香港：客戶數碼服務](https://www.manulife.com.hk/zh-hk/individual/services/digital-services.html)
 
+> **歷史資料提醒：** 上述「心傳心」保費優惠券計劃的推廣期已於 **2026年3月31日** 結束。該連結僅用作 ePOS 平台曾在宏利公開條款中被提及的參考，**不代表目前仍有該優惠**；任何現行投保活動須重新核對宏利最新正式通告。
+
 > **待核實：** 公司正式培訓系統名稱、eProposal／ePOS 操作畫面及登入地址、帳戶開通所需時間、設備支援清單、業績佣金查詢系統及內部支援渠道。這些目前沒有足夠可公開核實的資訊，故不作推測。
