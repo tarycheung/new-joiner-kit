@@ -9,12 +9,13 @@ outline: false
   <h1>New Joiner Kit<br><span>從入門，到專業。</span></h1>
   <p>一站式新人入門指南。從入職準備、工作工具，到業務基礎及常用資源，讓你快速找到需要的資訊。</p>
   <div class="nj-actions">
-    <a class="nj-button nj-primary" href="/new-joiner-kit/start">開始閱讀</a>
-    <a class="nj-button nj-secondary" href="/new-joiner-kit/faq">常見問題</a>
+    <a class="nj-button nj-primary" href="/new-joiner-kit/dashboard">查看我的學習進度</a>
+    <a class="nj-button nj-secondary" href="/new-joiner-kit/start">新人必讀</a>
   </div>
 </div>
 
 <div class="nj-features">
+  <a href="/new-joiner-kit/dashboard" class="nj-card"><span>📊</span><strong>新人學習總覽 Dashboard</strong><p>90天學習進度、IIQE練習、FNA、首單及異議演練的統一入口。</p></a>
   <a href="/new-joiner-kit/start" class="nj-card"><span>🧭</span><strong>新人必讀</strong><p>從入職前到第一週，先了解應該準備甚麼。</p></a>
   <a href="/new-joiner-kit/onboarding" class="nj-card"><span>📝</span><strong>考牌與入職</strong><p>考牌、牌照及入職流程的基礎指引。</p></a>
   <a href="/new-joiner-kit/apps" class="nj-card"><span>💻</span><strong>工作工具</strong><p>日常設備、APP、帳戶及系統準備。</p></a>
