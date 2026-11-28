@@ -23,3 +23,9 @@ jobs:
           grep -q 'nj-task-item' docs/.vitepress/dist/workflow.html
       - name: Validate every SOP checkbox
         run: python3 scripts/verify_checklists.py
+      - name: Verify first client training page
+        run: |
+          test -f docs/.vitepress/dist/first-client-simulation.html
+          grep -q '年輕家庭保障' docs/.vitepress/dist/first-client-simulation.html
+          grep -q '教育基金規劃' docs/.vitepress/dist/first-client-simulation.html
+          grep -q '退休現金流與舊保單' docs/.vitepress/dist/first-client-simulation.html
