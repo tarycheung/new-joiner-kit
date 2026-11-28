@@ -111,6 +111,6 @@ export default defineConfig({
     sidebarMenuLabel: '目錄',
     darkModeSwitchLabel: '外觀',
     lastUpdated: { text: '最近更新' },
-    footer: { message: '本網站提供一般入門資訊；公司政策以最新正式文件為準。請勿上傳客戶資料或公司機密文件。', copyright: 'New Joiner Kit · V1.0' }
+    footer: { message: '本網站提供一般入門資訊；公司政策以最新正式文件為準。請勿上傳客戶資料或公司機密文件。', copyright: 'New Joiner Kit · V1.0.1' }
   }
 })
