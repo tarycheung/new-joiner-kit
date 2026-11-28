@@ -19,7 +19,6 @@ outline: false
   <a href="/new-joiner-kit/start" class="nj-card"><span>🧭</span><strong>新人必讀</strong><p>從入職前到第一週，先了解應該準備甚麼。</p></a>
   <a href="/new-joiner-kit/onboarding" class="nj-card"><span>📝</span><strong>考牌與入職</strong><p>考牌、牌照及入職流程的基礎指引。</p></a>
   <a href="/new-joiner-kit/apps" class="nj-card"><span>💻</span><strong>工作工具</strong><p>日常設備、APP、帳戶及系統準備。</p></a>
-  <a href="/new-joiner-kit/income" class="nj-card"><span>📊</span><strong>收入及業績</strong><p>常見指標與津貼制度的閱讀方法。</p></a>
   <a href="/new-joiner-kit/products" class="nj-card"><span>📚</span><strong>產品入門與需求配對</strong><p>六大保險類別、三個模擬個案及七天學習路線。</p></a>
   <a href="/new-joiner-kit/90-day-plan" class="nj-card"><span>📅</span><strong>新人30／60／90天計劃</strong><p>13週52項任務、進度追蹤及主管階段驗收。</p></a>
   <a href="/new-joiner-kit/mentor-review" class="nj-card"><span>📋</span><strong>主管帶教與能力驗收</strong><p>每週1對1輔導、七項能力評估及階段學習回顧。</p></a>
