@@ -221,7 +221,7 @@
 ## 官方參考與版本邊界
 
 - [保監局：長期保險一般銷售程序／FNA／冷靜期](https://www.ia.org.hk/tc/participating_policy/sales_process.html)
-- [保監局：持牌代理人操守守則](https://www.ia.org.hk/en/supervision/reg_ins_intermediaries/insurance_agents.html)
+- [保監局：持牌代理人操守守則](https://www.ia.org.hk/tc/supervision/reg_ins_intermediaries/files/Agent_Code_Chi.pdf)
 - [保監局：GL27 轉保、GL30 財務需要分析等指引](https://www.ia.org.hk/tc/legislative_framework/guidelines.php)
 - [宏利香港：官方保費繳交方式](https://www.manulife.com.hk/zh-hk/individual/services/make-a-payment.html)
 - [宏利香港：電子付款方式與首期／續期適用情況](https://www.manulife.com.hk/zh-hk/individual/services/make-a-payment/electronic-payment.html)
