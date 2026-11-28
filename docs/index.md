@@ -24,6 +24,7 @@ outline: false
   <a href="/new-joiner-kit/mentor-review" class="nj-card"><span>📋</span><strong>主管帶教與能力驗收</strong><p>每週1對1輔導、七項能力評估及階段學習回顧。</p></a>
   <a href="/new-joiner-kit/objection-roleplay" class="nj-card"><span>💬</span><strong>客戶異議與溝通演練</strong><p>8種客戶疑問、3回合對話及合規風險回饋。</p></a>
   <a href="/new-joiner-kit/fna-interview" class="nj-card"><span>🗣️</span><strong>首次面談與 FNA 實戰</strong><p>3個虛構客戶、8回合提問與面談資料缺口檢討。</p></a>
+  <a href="/new-joiner-kit/service-faq" class="nj-card"><span>📝</span><strong>服務問題與回覆範例</strong><p>18個常見客戶問題、搜尋分類、教學回覆與官方核實要點。</p></a>
   <a href="/new-joiner-kit/policy-service" class="nj-card"><span>🗂️</span><strong>保單交付後與續保服務</strong><p>交付、續期保費、資料變更、提款、索償和投訴處理。</p></a>
   <a href="/new-joiner-kit/first-client-simulation" class="nj-card"><span>🧑‍💼</span><strong>虛擬客戶首單演練</strong><p>三個情境、十關決策、100分制回饋與錯題解析。</p></a>
   <a href="/new-joiner-kit/iiqe-paper1" class="nj-card"><span>🧩</span><strong>卷一線上模擬考</strong><p>75 題／120 分鐘模擬、七章練習與錯題重練。</p></a>
