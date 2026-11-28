@@ -40,4 +40,4 @@ jobs:
           test -f docs/.vitepress/dist/mentor-review.html
           grep -q '主管帶教與能力驗收' docs/.vitepress/dist/mentor-review.html
           grep -q '每週主管1對1' docs/.vitepress/dist/mentor-review.html
-          python3 -c "from pathlib import Path; s=Path('docs/.vitepress/theme/data/mentor-review.ts').read_text(); assert s.count('"href":') == 7; assert s.count('"prompt":') == 5"
+          python3 -c 'from pathlib import Path; s=Path("docs/.vitepress/theme/data/mentor-review.ts").read_text(); assert s.count(chr(34)+"href"+chr(34)) == 7; assert s.count(chr(34)+"prompt"+chr(34)) == 5'
