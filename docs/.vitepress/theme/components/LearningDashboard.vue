@@ -89,7 +89,7 @@ async function copySummary() {
         <div>
           <div class="ld-eyebrow">NEW JOINER KIT · LEARNING HOME</div>
           <h2>新人學習總覽</h2>
-          <p>把90天培訓、IIQE練習、虛擬首單、FNA面談及異議處理集中在一個入口。</p>
+          <p>把90天培訓、IIQE練習、虛擬首單、FNA面談、異議處理及售後服務集中在一個入口。</p>
         </div>
         <button type="button" class="ld-refresh" @click="readProgress" aria-label="重新讀取本機進度">↻ 更新進度</button>
       </div>
@@ -113,7 +113,7 @@ async function copySummary() {
         </div>
         <div class="ld-kpi">
           <span>有本機記錄的模組</span>
-          <strong>{{overview.savedModuleCount}}<small> / 6</small></strong>
+          <strong>{{overview.savedModuleCount}}<small> / 7</small></strong>
           <small>含進行中與最近一次結果</small>
         </div>
         <div class="ld-kpi">
@@ -185,7 +185,7 @@ async function copySummary() {
         <div class="ld-modules">
           <article v-for="(item,i) in modules" :key="item.id" class="ld-module">
             <div class="ld-module-head">
-              <div class="ld-icon">{{['Ⅰ','Ⅲ','問','案','答','教'][i]}}</div>
+              <div class="ld-icon">{{['Ⅰ','Ⅲ','問','案','答','服','教'][i]}}</div>
               <span class="ld-status" :class="statusType(item)">{{statusLabel(item)}}</span>
             </div>
             <small class="ld-category">{{item.group}}</small>
