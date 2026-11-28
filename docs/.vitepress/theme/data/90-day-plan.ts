@@ -438,5 +438,23 @@ export const roadmapWeeks: RoadmapWeek[] = [
     ]
   }
 ]
+// Calendar-day bounds are canonical: weeks 4 and 8 each span nine days,
+// while week 13 covers only days 89–90. Never assume seven-day weeks.
+export const roadmapWeekRanges = roadmapWeeks.map(week => {
+  const match = /^Day (\d+)–(\d+)$/.exec(week.days)
+  if (!match) throw Error('Invalid roadmap day range for ' + week.id)
+  return { start: Number(match[1]), end: Number(match[2]) }
+})
+if (roadmapWeekRanges[0]?.start !== 1 || roadmapWeekRanges.at(-1)?.end !== 90 ||
+  roadmapWeekRanges.some((range, index) => range.end < range.start ||
+    (index > 0 && range.start !== roadmapWeekRanges[index - 1].end + 1))) {
+  throw Error('Roadmap day ranges must cover days 1–90 without overlap or gaps')
+}
+export function roadmapWeekIndexForDay(day: number): number {
+  if (!Number.isFinite(day) || day < 1) return 0
+  const index = roadmapWeekRanges.findIndex(range => day >= range.start && day <= range.end)
+  return index >= 0 ? index : roadmapWeekRanges.length - 1
+}
+
 export const roadmapTasks = roadmapWeeks.flatMap(w => w.tasks)
 if (roadmapWeeks.length !== 13 || roadmapTasks.length !== 52 || new Set(roadmapTasks.map(t=>t.id)).size !== 52) throw Error('Roadmap must contain 13 unique weeks / 52 tasks')
