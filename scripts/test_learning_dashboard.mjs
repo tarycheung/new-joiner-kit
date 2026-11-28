@@ -17,6 +17,7 @@ try {
       first: 'docs/.vitepress/theme/data/first-client-scenarios.ts',
       fna: 'docs/.vitepress/theme/data/fna-interviews.ts',
       objection: 'docs/.vitepress/theme/data/objection-cases.ts',
+      service: 'docs/.vitepress/theme/data/service-scenarios.ts',
       roadmap: 'docs/.vitepress/theme/data/90-day-plan.ts'
     },
     outdir: tmp, outExtension: { '.js': '.mjs' },
@@ -25,8 +26,8 @@ try {
   const load = async (name) => import(pathToFileURL(join(tmp,name+'.mjs')).href)
   const {readLearningDashboard} = await load('dashboard')
   const [{practiceQuestions:p1},{practiceQuestions:p3},
-    {trainingScenarios},{fnaSteps},{objectionCases},{roadmapTasks}]=
-      await Promise.all(['paper1','paper3','first','fna','objection','roadmap'].map(load))
+    {trainingScenarios},{fnaSteps},{objectionCases},{serviceScenarios},{roadmapTasks}]=
+      await Promise.all(['paper1','paper3','first','fna','objection','service','roadmap'].map(load))
   const makeStore = obj => ({
     getItem(key) { return Object.hasOwn(obj,key) ? obj[key] : null },
     setItem() { throw new Error('Dashboard must never overwrite source storage') }
@@ -37,7 +38,7 @@ try {
   assert.equal(blank.roadmap.completed,0)
   assert.equal(blank.roadmap.total,52)
   assert.equal(blank.savedModuleCount,0)
-  assert.equal(blank.modules.length,6)
+  assert.equal(blank.modules.length,7)
   assert.ok(blank.roadmap.nextTask)
   assert.equal(blank.resume,null)
   const malformed = snapshot({'nj-90-day-plan-progress-v1':'{',
@@ -83,16 +84,33 @@ try {
   const roleplay=snapshot({'nj-objection-roleplay-v1':asJson({caseId:objection.id,screen:'review',answers:objectionAnswers})})
   assert.equal(roleplay.modules[4].score,'30/30（練習）')
 
+  const serviceScenario=serviceScenarios[0]
+  const serviceAnswers=Object.fromEntries(serviceScenario.steps.map((step,i)=>[i,step.options.findIndex(c=>c.points===10)]))
+  const policyService=snapshot({'nj-service-roleplay-v1':asJson({
+    scenarioId:serviceScenario.id,screen:'result',answers:serviceAnswers
+  })})
+  assert.equal(policyService.modules[5].score,'30/30（練習）')
+  assert.equal(policyService.modules[5].state,'recorded')
+  const inProgressService=snapshot({'nj-service-roleplay-v1':asJson({
+    scenarioId:serviceScenario.id,screen:'play',answers:{0:serviceAnswers[0]}
+  })})
+  assert.equal(inProgressService.modules[5].completed,1)
+  assert.equal(inProgressService.modules[5].state,'working')
+  const invalidService=snapshot({'nj-service-roleplay-v1':asJson({
+    scenarioId:'not-real',screen:'result',answers:{0:0,1:0,2:0}
+  })})
+  assert.equal(invalidService.modules[5].state,'idle')
+
   const mentor=snapshot({'nj-mentor-review-v1':asJson({
     ratings:{'0:qualification':3,'1:product':1,foo:99},agenda:{'1:review':true,'13:next':true}
   })})
   assert.equal(mentor.assessed,2)
   assert.equal(mentor.coachingAgenda,2)
-  assert.equal(mentor.modules[5].state,'working')
+  assert.equal(mentor.modules[6].state,'working')
   assert.equal(mentor.savedModuleCount,1)
   const invalid=snapshot({'nj-90-day-plan-progress-v1':asJson({startDate:'2026-02-31',checked:{}})})
   assert.equal(invalid.roadmap.startDate,'')
-  console.log('Verified dashboard: empty/corrupt data, 52 tasks, dates, IIQE x2, roleplays x3, mentor and no writes.')
+  console.log('Verified dashboard: empty/corrupt data, 52 tasks, dates, IIQE x2, roleplays x4, mentor and no writes.')
 } finally {
   rmSync(tmp,{recursive:true,force:true})
 }
