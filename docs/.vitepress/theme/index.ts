@@ -8,6 +8,7 @@ import FnaInterviewTrainer from './components/FnaInterviewTrainer.vue'
 import ObjectionRoleplay from './components/ObjectionRoleplay.vue'
 import LearningDashboard from './components/LearningDashboard.vue'
 import PolicyServiceTrainer from './components/PolicyServiceTrainer.vue'
+import ServiceReplyLibrary from './components/ServiceReplyLibrary.vue'
 import './custom.css'
 export default {
   extends: DefaultTheme,
@@ -21,5 +22,6 @@ export default {
     app.component('ObjectionRoleplay', ObjectionRoleplay)
     app.component('LearningDashboard', LearningDashboard)
     app.component('PolicyServiceTrainer', PolicyServiceTrainer)
+    app.component('ServiceReplyLibrary', ServiceReplyLibrary)
   }
 }

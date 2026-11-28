@@ -88,7 +88,8 @@ export default defineConfig({
           { text: '客戶異議與溝通演練', link: '/objection-roleplay' },
           { text: '第一張保單 SOP', link: '/workflow' },
           { text: '虛擬客戶首單演練', link: '/first-client-simulation' },
-          { text: '保單交付後與續保服務', link: '/policy-service' }
+          { text: '保單交付後與續保服務', link: '/policy-service' },
+          { text: '常見服務問題與回覆範例', link: '/service-faq' }
         ]
       },
       {
