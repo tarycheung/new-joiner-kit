@@ -1,0 +1,33 @@
+import { defineConfig } from 'vitepress'
+
+export default defineConfig({
+  lang: 'zh-Hant',
+  title: 'New Joiner Kit',
+  description: '新人入門指南 · 從入門，到專業',
+  base: '/new-joiner-kit/',
+  cleanUrls: true,
+  lastUpdated: true,
+  themeConfig: {
+    logo: '/logo.svg',
+    siteTitle: 'New Joiner Kit',
+    nav: [
+      { text: '首頁', link: '/' },
+      { text: '開始使用', link: '/start' },
+      { text: '常見問題', link: '/faq' }
+    ],
+    sidebar: [
+      { text: '快速開始', items: [{ text: '新人必讀 START HERE', link: '/start' }, { text: '考牌及入職', link: '/onboarding' }] },
+      { text: '工作準備', items: [{ text: '工作設備與 APP', link: '/apps' }, { text: '公司系統', link: '/systems' }] },
+      { text: '業務入門', items: [{ text: '津貼、佣金及業績', link: '/income' }, { text: '產品分類入門', link: '/products' }, { text: '投保及保單服務', link: '/workflow' }] },
+      { text: '日常資源', items: [{ text: '合規及風險管理', link: '/compliance' }, { text: '常用資源', link: '/resources' }, { text: '常見問題 FAQ', link: '/faq' }] }
+    ],
+    search: { provider: 'local', options: { translations: { button: { buttonText: '搜尋指南', buttonAriaLabel: '搜尋指南' }, modal: { noResultsText: '沒有找到相關內容', resetButtonTitle: '清除搜尋', footer: { selectText: '選取', navigateText: '切換', closeText: '關閉' } } } } },
+    outline: { label: '本頁目錄', level: [2, 3] },
+    docFooter: { prev: '上一頁', next: '下一頁' },
+    returnToTopLabel: '返回頂部',
+    sidebarMenuLabel: '目錄',
+    darkModeSwitchLabel: '外觀',
+    lastUpdated: { text: '最近更新' },
+    footer: { message: '本網站提供一般入門資訊；公司政策以最新正式文件為準。請勿上傳客戶資料或公司機密文件。', copyright: 'New Joiner Kit · V1.0' }
+  }
+})
