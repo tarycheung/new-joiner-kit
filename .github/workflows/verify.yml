@@ -49,3 +49,11 @@ jobs:
           grep -q '教育基金' docs/.vitepress/dist/fna-interview.html
           grep -q '退休安排' docs/.vitepress/dist/fna-interview.html
           python3 -c 'from pathlib import Path; s=Path("docs/.vitepress/theme/data/fna-interviews.ts").read_text(); assert s.count(chr(34)+"prompt"+chr(34)) == 8; assert s.count(chr(34)+"opening"+chr(34)) == 3'
+      - name: Verify objections communication practice
+        run: |
+          test -f docs/.vitepress/dist/objection-roleplay.html
+          grep -q '客戶異議處理與銷售溝通演練' docs/.vitepress/dist/objection-roleplay.html
+          grep -q '保費太貴' docs/.vitepress/dist/objection-roleplay.html
+          grep -q '我再考慮一下' docs/.vitepress/dist/objection-roleplay.html
+          grep -q '保險會不會拒賠' docs/.vitepress/dist/objection-roleplay.html
+          python3 -c 'from pathlib import Path; s=Path("docs/.vitepress/theme/data/objection-cases.ts").read_text(); assert s.count(chr(34)+"title"+chr(34)) >= 8; assert s.count(chr(34)+"question"+chr(34)) == 24; assert s.count(chr(34)+"feedback"+chr(34)) == 72'
