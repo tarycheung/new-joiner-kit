@@ -1,0 +1,28 @@
+---
+layout: doc
+title: 新人入門指南
+outline: false
+---
+
+<div class="nj-hero">
+  <div class="nj-eyebrow">TEAM ONBOARDING PORTAL</div>
+  <h1>New Joiner Kit<br><span>從入門，到專業。</span></h1>
+  <p>一站式新人入門指南。從入職準備、工作工具，到業務基礎及常用資源，讓你快速找到需要的資訊。</p>
+  <div class="nj-actions">
+    <a class="nj-button nj-primary" href="/new-joiner-kit/start">開始閱讀</a>
+    <a class="nj-button nj-secondary" href="/new-joiner-kit/faq">常見問題</a>
+  </div>
+</div>
+
+<div class="nj-features">
+  <a href="/new-joiner-kit/start" class="nj-card"><span>🧭</span><strong>新人必讀</strong><p>從入職前到第一週，先了解應該準備甚麼。</p></a>
+  <a href="/new-joiner-kit/onboarding" class="nj-card"><span>📝</span><strong>考牌與入職</strong><p>考牌、牌照及入職流程的基礎指引。</p></a>
+  <a href="/new-joiner-kit/apps" class="nj-card"><span>💻</span><strong>工作工具</strong><p>日常設備、APP、帳戶及系統準備。</p></a>
+  <a href="/new-joiner-kit/income" class="nj-card"><span>📊</span><strong>收入及業績</strong><p>常見指標與津貼制度的閱讀方法。</p></a>
+  <a href="/new-joiner-kit/products" class="nj-card"><span>📚</span><strong>產品入門</strong><p>認識保險產品類別及用途。</p></a>
+  <a href="/new-joiner-kit/compliance" class="nj-card"><span>🛡️</span><strong>合規與服務</strong><p>明白基本合規原則及保單服務流程。</p></a>
+</div>
+
+::: warning 內容狀態
+V1.0 是**公開版指南框架**。未經核實的公司政策、聯絡資料、系統登入網址及產品文件不會放在公開網站。
+:::
