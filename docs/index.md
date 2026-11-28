@@ -20,6 +20,7 @@ outline: false
   <a href="/new-joiner-kit/apps" class="nj-card"><span>💻</span><strong>工作工具</strong><p>日常設備、APP、帳戶及系統準備。</p></a>
   <a href="/new-joiner-kit/income" class="nj-card"><span>📊</span><strong>收入及業績</strong><p>常見指標與津貼制度的閱讀方法。</p></a>
   <a href="/new-joiner-kit/products" class="nj-card"><span>📚</span><strong>產品入門與需求配對</strong><p>六大保險類別、三個模擬個案及七天學習路線。</p></a>
+  <a href="/new-joiner-kit/first-client-simulation" class="nj-card"><span>🧑‍💼</span><strong>虛擬客戶首單演練</strong><p>三個情境、十關決策、100分制回饋與錯題解析。</p></a>
   <a href="/new-joiner-kit/iiqe-paper1" class="nj-card"><span>🧩</span><strong>卷一線上模擬考</strong><p>75 題／120 分鐘模擬、七章練習與錯題重練。</p></a>
   <a href="/new-joiner-kit/iiqe-paper3" class="nj-card"><span>🧠</span><strong>卷三線上模擬考</strong><p>50 題限時模擬、按章練習、答案解析與錯題回顧。</p></a>
   <a href="/new-joiner-kit/compliance" class="nj-card"><span>🛡️</span><strong>合規與服務</strong><p>明白基本合規原則及保單服務流程。</p></a>
