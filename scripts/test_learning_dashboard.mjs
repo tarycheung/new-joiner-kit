@@ -26,14 +26,14 @@ try {
   const load = async (name) => import(pathToFileURL(join(tmp,name+'.mjs')).href)
   const {readLearningDashboard} = await load('dashboard')
   const [{practiceQuestions:p1},{practiceQuestions:p3},
-    {trainingScenarios},{fnaSteps},{objectionCases},{serviceScenarios},{roadmapTasks}]=
+    {trainingScenarios},{fnaSteps},{objectionCases},{serviceScenarios},{roadmapTasks,roadmapWeeks,roadmapWeekRanges,roadmapWeekIndexForDay}]=
       await Promise.all(['paper1','paper3','first','fna','objection','service','roadmap'].map(load))
   const makeStore = obj => ({
     getItem(key) { return Object.hasOwn(obj,key) ? obj[key] : null },
     setItem() { throw new Error('Dashboard must never overwrite source storage') }
   })
   const asJson = obj => JSON.stringify(obj)
-  const snapshot = obj => readLearningDashboard(makeStore(obj),new Date(2026,10,28))
+  const snapshot = (obj, now=new Date(2026,10,28)) => readLearningDashboard(makeStore(obj),now)
   const blank = snapshot({})
   assert.equal(blank.roadmap.completed,0)
   assert.equal(blank.roadmap.total,52)
@@ -57,6 +57,44 @@ try {
   assert.equal(roadmap.roadmap.phases[0].done,2)
   assert.equal(roadmap.roadmap.milestones[0].day,30)
   assert.equal(roadmap.roadmap.nextTask.weekLabel,'第2週')
+  // Exact day boundaries must match the actual 13-week roadmap. Weeks 4 and 8
+  // span nine days, and week 13 spans only days 89-90.
+  assert.equal(roadmapWeeks.length,13)
+  assert.equal(roadmapWeeks[0].tasks.length,4)
+  assert.equal(roadmapWeekRanges.length,13)
+  assert.equal(roadmapWeekRanges.reduce((sum,range)=>sum+range.end-range.start+1,0),90)
+  const boundaries=[
+    [0,0],[1,0],[7,0],[8,1],[21,2],[22,3],[28,3],[29,3],[30,3],
+    [31,4],[37,4],[38,5],[44,5],[45,6],[51,6],
+    [52,7],[56,7],[57,7],[58,7],[59,7],[60,7],
+    [61,8],[67,8],[68,9],[74,9],[75,10],[81,10],
+    [82,11],[84,11],[85,11],[88,11],[89,12],[90,12],[91,12],[120,12]
+  ]
+  for(const [day,expected] of boundaries){
+    assert.equal(roadmapWeekIndexForDay(day),expected,'Roadmap should place Day '+day+' in week '+(expected+1))
+    const anchor=new Date(Date.UTC(2026,10,28))
+    anchor.setUTCDate(anchor.getUTCDate()-day+1)
+    const tested=snapshot({'nj-90-day-plan-progress-v1':asJson({
+      startDate:anchor.toISOString().slice(0,10),checked:{w1t1:true}
+    })})
+    assert.equal(tested.roadmap.todayDay,day,'Calendar day '+day)
+    assert.equal(tested.roadmap.currentWeekIndex,expected,'Dashboard week at Day '+day)
+    assert.equal(tested.roadmap.completed,1,'Existing checkbox must survive read')
+  }
+  // Every day of the program belongs to exactly one canonical week.
+  for(let day=1;day<=90;day++){
+    const matches=roadmapWeekRanges.filter(r=>day>=r.start&&day<=r.end)
+    assert.equal(matches.length,1,'Day '+day+' has one week')
+    assert.equal(roadmapWeekIndexForDay(day),roadmapWeekRanges.indexOf(matches[0]))
+  }
+  // Month-boundary and leap-day dates use calendar days, not elapsed hours.
+  const leap=snapshot({'nj-90-day-plan-progress-v1':asJson({
+    startDate:'2028-02-29',checked:{w1t1:true}
+  })},new Date(2028,2,29))
+  assert.equal(leap.roadmap.todayDay,30)
+  assert.equal(leap.roadmap.currentWeekIndex,3)
+  assert.equal(leap.roadmap.milestones[0].date.includes('03'),true)
+
   const allDone = Object.fromEntries(roadmapTasks.map(t=>[t.id,true]))
   assert.equal(snapshot({'nj-90-day-plan-progress-v1':asJson({checked:allDone})}).roadmap.nextTask,null)
 
@@ -110,7 +148,7 @@ try {
   assert.equal(mentor.savedModuleCount,1)
   const invalid=snapshot({'nj-90-day-plan-progress-v1':asJson({startDate:'2026-02-31',checked:{}})})
   assert.equal(invalid.roadmap.startDate,'')
-  console.log('Verified dashboard: empty/corrupt data, 52 tasks, dates, IIQE x2, roleplays x4, mentor and no writes.')
+  console.log('Verified dashboard: empty/corrupt data, 52 tasks, 90-day calendar boundaries, IIQE x2, roleplays x4, mentor and no writes.')
 } finally {
   rmSync(tmp,{recursive:true,force:true})
 }
