@@ -81,8 +81,8 @@ function resetFilters() {
       </div>
     </div>
 
-    <div v-if="reviewAge > 14" class="promo-stale" role="status">
-      本頁優惠摘要已超過14日未重新核實（截至 {{ today }}）。即使尚未到期，也可能提前更改或撤回；請先查閱<a :href="officialPromotionUrl" target="_blank" rel="noopener noreferrer">宏利官網</a>。
+    <div v-if="reviewAge > 30" class="promo-stale" role="status">
+      本頁優惠摘要已超過30日未重新核實（截至 {{ today }}）。即使尚未到期，也可能提前更改或撤回；請先查閱<a :href="officialPromotionUrl" target="_blank" rel="noopener noreferrer">宏利官網</a>。
     </div>
 
     <div class="promo-content">
