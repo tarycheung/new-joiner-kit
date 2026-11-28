@@ -55,7 +55,15 @@
   min-height: 27px;
   line-height: 1.8;
 }
-.vp-doc li.nj-task-item::marker { content: ''; }
+/* Explicitly override VitePress's own list marker rules for every
+   checklist, including the 3 separate checklist blocks in workflow.md. */
+.vp-doc ul > li.nj-task-item,
+.vp-doc ol > li.nj-task-item {
+  list-style: none !important;
+  list-style-type: none !important;
+}
+.vp-doc li.nj-task-item::marker { content: '' !important; }
+.vp-doc li.nj-task-item::before { content: none; }
 .vp-doc li.nj-task-item + li.nj-task-item { margin-top: 10px; }
 .vp-doc li.nj-task-item > p { margin: 0; }
 .vp-doc li.nj-task-item .nj-task-checkbox {
