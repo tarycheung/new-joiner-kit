@@ -5,7 +5,7 @@ outline: false
 ---
 
 <div class="nj-hero">
-  <div class="nj-eyebrow">TEAM ONBOARDING PORTAL</div>
+  <div class="nj-eyebrow">TEAM ONBOARDING PORTAL · V1.0.1</div>
   <h1>New Joiner Kit<br><span>從入門，到專業。</span></h1>
   <p>一站式新人入門指南。從入職準備、工作工具，到業務基礎及常用資源，讓你快速找到需要的資訊。</p>
   <div class="nj-actions">
