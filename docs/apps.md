@@ -44,9 +44,45 @@
 
 適合面談時展示已批准的官方資料、一般筆記與文件閱讀；是否可作完整投保裝置，必須以公司實際系統支援為準。
 
-## 02｜必備 APP 清單
+## 02｜宏利香港代理人官方工具（已核實）
 
-以下是**通用候選工具**，不是宏利官方必裝清單；公司專屬 APP 名稱、下載地址及登入方式，應由公司 IT／行政確認。
+> **核實時間：2026-11-28。** 公開資料可確認工具名稱及官方來源，**無法確認每名新人是否一律強制安裝**。下列「優先級」為本站新人配置建議，不等於公司正式必裝清單。
+
+### A｜代理人專用手機 APP
+
+| 官方名稱 | 平台與下載 | 用途 | 新人優先級 |
+| --- | --- | --- | --- |
+| **Manulife Distribution HK & MO（ManuTouch／宏利全接觸）** | [iPhone／iPad · App Store](https://apps.apple.com/hk/app/manulife-distribution-hk-mo/id1151381430) · [Android · Google Play](https://play.google.com/store/apps/details?id=com.manulife.agentsam) | 代理人流動平台；支援保安碼／生物認證登入、保單提示及公告推送、線上支援 | **高：建議新人優先確認安裝與開通** |
+
+- App Store 和 Google Play 均列明此程式由 **Manulife (International) Limited** 發行、專為宏利香港／澳門代理人而設。[iOS 官方頁](https://apps.apple.com/hk/app/manulife-distribution-hk-mo/id1151381430) · [Android 官方頁](https://play.google.com/store/apps/details?id=com.manulife.agentsam)
+- 先向招募／IT 確認帳戶啟用時間、登入方法、手機要求及可使用功能。**安裝成功不等於已取得代理人系統權限或保險牌照**。
+- 只由以上官方應用程式商店下載；不要透過群組不明連結安裝所謂「宏利代理人 APK」。
+
+### B｜官方可確認的工作系統（不是獨立下載 APP）
+
+宏利官方公開的系統維護公告列出以下系統及名稱：
+
+| 系統 | 常用中文名稱 | 分類 | 取得方式 |
+| --- | --- | --- | --- |
+| **ManuTouch 2.0 WEB & APP** | 宏利全接觸 2.0 | 代理人流動 APP ＋ 網頁平台 | 上方官方 APP 連結；網頁入口及權限由公司提供 |
+| **eProposal** | 計劃易 | 建議書／計劃工具 | 公司提供授權入口，不應自行搜尋第三方 APP |
+| **ePOS** | 投保易 | 電子投保系統 | 公司提供授權入口，不應自行搜尋第三方 APP |
+| **eRecruitment** | 招募工具 | 招募工作系統 | 視乎代理人職責，由公司授權 |
+| **O365／Manulife email** | 宏利電郵 | 公司通訊／Microsoft 365 | 公司啟用帳戶，並告知可用的電郵用戶端 |
+
+[來源：宏利香港官方系統維護公告](https://api.hkprod.manulife.com.hk/ext/hk-ado-maintenance-web-app/maintenance)。此公告可佐證名稱存在，**不是現時開通方法、員工必裝清單或操作手冊**。
+
+### C｜客戶使用的 APP，勿與代理人工具混淆
+
+**「宏利香港及澳門」（Manulife Hong Kong & Macau）**主要提供**保單持有人／客戶**查閱及管理保單、帳戶、索償等服務；它與代理人專用的 **ManuTouch** 不同。代理人可認識該客戶平台以便解答使用問題，但不能把它列為已證實的代理人必裝 APP。
+
+- [宏利官方客戶 APP 介紹](https://www.manulife.com.hk/zh-hk/individual/promotions/customer-platform/manulife-hk-app.html)
+- [客戶 APP · iPhone／iPad](https://apps.apple.com/hk/app/%E5%AE%8F%E5%88%A9%E9%A6%99%E6%B8%AF%E5%8F%8A%E6%BE%B3%E9%96%80/id645797935)
+- [客戶 APP · Android](https://play.google.com/store/apps/details?id=com.manulife.mpf)
+
+## 02A｜通用工作 APP（視乎公司規定）
+
+以下是通用候選工具，**不是宏利官方必裝清單**。
 
 | 類別 | 建議工具 | 主要用途 | 必須注意 |
 | --- | --- | --- | --- |
@@ -80,7 +116,8 @@
 
 - [ ] 手機與電腦升級至仍受支援的系統版本
 - [ ] 設定強密碼、螢幕鎖、自動鎖定及雙重驗證
-- [ ] 安裝公司正式指定的電郵、身份驗證及工作 APP
+- [ ] 從官方商店確認並安裝 **ManuTouch／Manulife Distribution HK & MO**（待公司開通權限）
+- [ ] 安裝公司正式指定的電郵、身份驗證及其他工作 APP
 - [ ] 開通並測試公司電郵和通訊渠道
 - [ ] 確認建議書／投保系統對目前電腦、瀏覽器的相容性
 - [ ] 安裝或確認可用的 PDF 閱讀及掃描方法
@@ -138,11 +175,12 @@
 ## 公司專屬內容待補充
 
 - [ ] 最新指定工作設備／作業系統與瀏覽器清單
-- [ ] 公司官方 APP 名稱、下載來源、必裝順序
+- [x] 已核實 ManuTouch 的官方名稱與 iOS／Android 下載入口
+- [ ] **公司確認** ManuTouch、O365 及其他工具的正式必裝規定與開通次序
 - [ ] 公司郵箱與雙重驗證設定
 - [ ] 建議書、電子投保、保單查詢系統的裝置要求
 - [ ] PDF 簽署及客戶文件提交的正式方式
 - [ ] IT／行政支援入口
 - [ ] 資料存放、跨境存取及 AI 使用規範
 
-> **版本說明：** 本章屬通用入門指引；具體公司系統、下載及資料處理流程未經核實，不應作為公司正式規定。
+> **版本說明：** 已核實 ManuTouch 的官方商店入口，並從宏利網站確認 eProposal、ePOS、eRecruitment、O365 等系統名稱；正式必裝要求、系統權限及登入流程仍需由公司確認。本指南不應被誤解為公司正式 IT 政策。
