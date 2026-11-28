@@ -2,6 +2,9 @@
 
 ## 公開官方入口
 
+- [宏利香港｜最新客戶推廣優惠（繁體中文）](https://www.manulife.com.hk/zh-hk/individual/promotions/latest-customer-offers.html)
+- [本站｜最新產品優惠公告板](/promotions)（人工維護，並非實時同步）
+
 - [香港保險業監管局](https://www.ia.org.hk/)
 - [香港政府一站通](https://www.gov.hk/)
 - [香港個人資料私隱專員公署](https://www.pcpd.org.hk/)

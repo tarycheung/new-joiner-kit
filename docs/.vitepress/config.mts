@@ -45,6 +45,7 @@ export default defineConfig({
       { text: '首頁', link: '/' },
       { text: '開始使用', link: '/start' },
       { text: '學習總覽', link: '/dashboard' },
+      { text: '最新產品優惠', link: '/promotions' },
       { text: '90天培訓計劃', link: '/90-day-plan' },
       { text: '考牌練習', items: [
         { text: '卷一｜保險原理及實務', link: '/iiqe-paper1' },
@@ -84,6 +85,7 @@ export default defineConfig({
         collapsed: true,
         items: [
           { text: '產品入門與需求配對', link: '/products' },
+          { text: '最新產品優惠（官方公開）', link: '/promotions' },
           { text: '首次面談與 FNA 實戰', link: '/fna-interview' },
           { text: '客戶異議與溝通演練', link: '/objection-roleplay' },
           { text: '第一張保單 SOP', link: '/workflow' },

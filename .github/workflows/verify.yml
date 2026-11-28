@@ -84,3 +84,10 @@ jobs:
         run: python3 scripts/verify_source_language.py
       - name: Verify V1.0.1 release consistency and 90-day task IDs
         run: python3 scripts/verify_release_consistency.py
+      - name: Verify official product promotions noticeboard
+        run: |
+          test -f docs/.vitepress/dist/promotions.html
+          grep -q '最新產品優惠與推廣活動' docs/.vitepress/dist/promotions.html
+          grep -q '官方公開' docs/.vitepress/dist/promotions.html
+          grep -q '2026-11-29' docs/.vitepress/dist/promotions.html
+          node scripts/test_promotions.mjs
