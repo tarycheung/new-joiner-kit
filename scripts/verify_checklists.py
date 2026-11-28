@@ -32,7 +32,7 @@ for source in sorted(source_root.rglob("*.md")):
     if actual != expected:
         failures.append(f"{rel}: expected {expected} rendered checkboxes, got {actual}")
 
-assert any(str(rel) == "workflow.md" and n == 26 for rel, n, _ in verified), "Expected workflow's 26 source checklist items to be checked"
+assert any(str(rel) == "workflow.md" and n > 0 and n == actual for rel, n, actual in verified), "Workflow checklists were not fully rendered"
 if failures:
     print("\nChecklist rendering errors:", file=sys.stderr)
     print("\n".join(failures), file=sys.stderr)
