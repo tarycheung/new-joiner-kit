@@ -21,7 +21,7 @@
 | **O365／Manulife email** | 公司電郵：通知、日曆及工作通訊 | 入職後每日使用 | 按公司 IT 開通與設定 |
 | **eRecruitment** | 招募工作系統 | 涉及招募／管理工作時 | 按職責申請權限 |
 
-**可核實的公開來源：** [宏利香港官方系統維護資訊](https://api.hkprod.manulife.com.hk/ext/hk-ado-maintenance-web-app/maintenance) 列出 ManuTouch、eProposal、eRecruitment 等工具；[宏利官方保險活動條款](https://www.manulife.com.hk/en/individual/promotions/transferable-insurance-coupon/tnc.html) 明確提及 **ePOS 是電子投保申請平台**。公開資料不能證明每項工具對所有新人一律必裝，也不等於現時每個功能均已開通。
+**可核實的公開來源：** [宏利香港官方系統維護資訊](https://api.hkprod.manulife.com.hk/ext/hk-ado-maintenance-web-app/maintenance) 列出 ManuTouch、eProposal、eRecruitment 等工具；[宏利官方保險活動條款](https://www.manulife.com.hk/zh-hk/individual/promotions/transferable-insurance-coupon/tnc.html) 明確提及 **ePOS 是電子投保申請平台**。公開資料不能證明每項工具對所有新人一律必裝，也不等於現時每個功能均已開通。
 
 ### ManuTouch 官方 APP 下載
 
@@ -145,7 +145,7 @@
 - [Apple App Store：Manulife Distribution HK & MO](https://apps.apple.com/hk/app/manulife-distribution-hk-mo/id1151381430)
 - [Google Play：Manulife Distribution HK & MO](https://play.google.com/store/apps/details?id=com.manulife.agentsam)
 - [宏利香港：系統維護資訊](https://api.hkprod.manulife.com.hk/ext/hk-ado-maintenance-web-app/maintenance)
-- [宏利香港：ePOS 電子投保平台的官方公開描述](https://www.manulife.com.hk/en/individual/promotions/transferable-insurance-coupon/tnc.html)
-- [宏利香港：客戶數碼服務](https://www.manulife.com.hk/en/individual/services/digital-services.html)
+- [宏利香港：ePOS 電子投保平台的官方公開描述](https://www.manulife.com.hk/zh-hk/individual/promotions/transferable-insurance-coupon/tnc.html)
+- [宏利香港：客戶數碼服務](https://www.manulife.com.hk/zh-hk/individual/services/digital-services.html)
 
 > **待核實：** 公司正式培訓系統名稱、eProposal／ePOS 操作畫面及登入地址、帳戶開通所需時間、設備支援清單、業績佣金查詢系統及內部支援渠道。這些目前沒有足夠可公開核實的資訊，故不作推測。
