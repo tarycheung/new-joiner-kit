@@ -200,9 +200,9 @@ export const roadmapWeeks: RoadmapWeek[] = [
       },
       {
         "id": "w6t4",
-        "title": "整理客戶常見問題的合規答案",
-        "detail": "用通用條款而非未核准回報資料回覆。",
-        "href": "/faq"
+        "title": "練習客戶異議與合規回應",
+        "detail": "選擇一項常見顧慮，練習釐清原因與正確解釋，不以催促成交為目的。",
+        "href": "/objection-roleplay"
       }
     ]
   },
@@ -353,9 +353,9 @@ export const roadmapWeeks: RoadmapWeek[] = [
       },
       {
         "id": "w11t2",
-        "title": "模擬5分鐘需求及方案說明",
-        "detail": "用清楚、無誤導的語言說明主要利益、限制與風險。",
-        "href": "/products"
+        "title": "模擬5分鐘方案與異議溝通",
+        "detail": "向虛構客戶清楚說明主要利益、限制與風險，再回應一項顧慮。",
+        "href": "/objection-roleplay"
       },
       {
         "id": "w11t3",

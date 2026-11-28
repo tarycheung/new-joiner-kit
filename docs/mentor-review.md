@@ -67,7 +67,7 @@ outline: [2, 3]
 4. **iPad 上找不到簽署功能，可否代客貼上簽名？** 不可以。應停止操作，確認 ePOS／電子簽署的公司核准程序。
 5. **新人 IIQE 已合格但牌照待批，能否正式見客推銷？** 不可以把考試合格等同獲准展業；必須核實實際牌照、委任與相關法律及公司授權。
 
-相關教材：[卷一／卷三考牌](/onboarding) · [產品與需求配對](/products) · [首次面談與 FNA 提問實戰](/fna-interview) · [虛擬客戶演練](/first-client-simulation) · [第一張保單 SOP](/workflow)。
+相關教材：[卷一／卷三考牌](/onboarding) · [產品與需求配對](/products) · [首次面談與 FNA 提問實戰](/fna-interview) · [客戶異議處理與溝通演練](/objection-roleplay) · [虛擬客戶演練](/first-client-simulation) · [第一張保單 SOP](/workflow)。
 
 ## 05｜哪些事不應放入公開評核表？
 
