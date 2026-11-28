@@ -1,0 +1,60 @@
+// Regression tests for the public promotions noticeboard: original source data,
+// Hong Kong date-only lifecycle, official-source restrictions and review age.
+import assert from 'node:assert/strict'
+import { readFileSync, mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { build } from 'esbuild'
+
+const tmp=mkdtempSync(join(tmpdir(),'nj-offer-status-'))
+try {
+  await build({
+    entryPoints:['docs/.vitepress/theme/data/promotion-status.ts'],
+    outfile:join(tmp,'status.mjs'),bundle:true,platform:'node',format:'esm',logLevel:'warning'
+  })
+  const {hongKongISODate,daysUntil,promotionStatus,requiresSourceReview}=
+    await import(pathToFileURL(join(tmp,'status.mjs')).href)
+  const data=JSON.parse(readFileSync('docs/.vitepress/theme/data/public-promotions.json','utf8'))
+  assert.equal(data.schemaVersion,1)
+  assert.equal(data.lastReviewed,'2026-11-29')
+  assert.equal(data.offers.length,14)
+  assert.ok(data.officialHub.startsWith('https://www.manulife.com.hk/zh-hk/'))
+  assert.equal(new Set(data.offers.map(o=>o.id)).size,data.offers.length)
+  assert.ok(new Set(data.offers.map(o=>o.category)).size>=5)
+  const date=/^\d{4}-\d{2}-\d{2}$/
+  for(const o of data.offers) {
+    assert.equal(o.kind,'official-public',o.id)
+    assert.ok(o.title.length>4 && o.summary.length>25 && o.notes.length>15,o.id)
+    assert.ok(o.products.length>0,o.id)
+    assert.ok(o.sourceUrl.startsWith('https://www.manulife.com.hk/zh-hk/'),o.id)
+    assert.ok(date.test(o.endDate) && date.test(o.reviewedAt),o.id)
+    assert.ok(o.startDate===null||(date.test(o.startDate) && o.startDate<=o.endDate),o.id)
+    assert.equal(o.reviewedAt,data.lastReviewed,o.id)
+    assert.ok(o.endDate>=data.lastReviewed,'Cannot publish an expired promo as new: '+o.id)
+  }
+  assert.equal(hongKongISODate(new Date('2026-11-28T15:59:59Z')),'2026-11-28')
+  assert.equal(hongKongISODate(new Date('2026-11-28T16:00:00Z')),'2026-11-29')
+  assert.equal(daysUntil('2026-11-29','2026-11-30'),1)
+  assert.equal(promotionStatus('2026-11-29','2026-11-03','2026-11-30'),'ending')
+  assert.equal(promotionStatus('2026-11-30','2026-11-03','2026-11-30'),'ending')
+  assert.equal(promotionStatus('2026-12-01','2026-11-03','2026-11-30'),'expired')
+  assert.equal(promotionStatus('2026-12-24',null,'2026-12-31'),'ending')
+  assert.equal(promotionStatus('2026-12-31',null,'2026-12-31'),'ending')
+  assert.equal(promotionStatus('2027-01-01',null,'2026-12-31'),'expired')
+  assert.equal(promotionStatus('2026-11-29','2026-12-01','2026-12-31'),'upcoming')
+  assert.equal(promotionStatus('2026-11-29',null,'2026-12-31'),'current')
+  assert.equal(requiresSourceReview('2026-12-13','2026-11-29'),false)
+  assert.equal(requiresSourceReview('2026-12-14','2026-11-29'),true)
+  assert.equal(data.offers.filter(o=>promotionStatus('2026-11-29',o.startDate,o.endDate)==='ending').length,1)
+  assert.equal(data.offers.filter(o=>promotionStatus('2027-01-01',o.startDate,o.endDate)==='expired').length,14)
+
+  const src=readFileSync('docs/.vitepress/theme/components/OfficialPromotions.vue','utf8')
+  assert.ok(src.includes('promotionStatus(today.value,o.startDate,o.endDate)'))
+  assert.ok(src.includes('requiresSourceReview(today.value,data.lastReviewed)'))
+  assert.ok(src.includes('data.officialHub'))
+  assert.ok(!src.includes('localStorage') && !src.includes('fetch('))
+  const conf=readFileSync('docs/.vitepress/config.mts','utf8')
+  assert.ok(conf.includes("link: '/promotions'"))
+  console.log('Verified 14 official offers, HK date boundaries, expiry, manual review ageing and public-only sources.')
+} finally {rmSync(tmp,{recursive:true,force:true})}
