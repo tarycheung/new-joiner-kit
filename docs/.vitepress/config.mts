@@ -84,6 +84,7 @@ export default defineConfig({
         collapsed: true,
         items: [
           { text: '產品入門與需求配對', link: '/products' },
+          { text: '最新產品優惠｜Promotions Hub', link: '/promotions' },
           { text: '首次面談與 FNA 實戰', link: '/fna-interview' },
           { text: '客戶異議與溝通演練', link: '/objection-roleplay' },
           { text: '第一張保單 SOP', link: '/workflow' },
