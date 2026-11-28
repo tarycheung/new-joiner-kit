@@ -6,6 +6,7 @@ import { practiceQuestions as paper3Questions } from './paper3-questions'
 import { trainingScenarios } from './first-client-scenarios'
 import { fnaCases, fnaSteps } from './fna-interviews'
 import { objectionCases } from './objection-cases'
+import { serviceScenarios } from './service-scenarios'
 import { mentorCompetencies, weeklyAgenda } from './mentor-review'
 
 export interface StorageReader { getItem(key: string): string | null }
@@ -170,6 +171,23 @@ function readObjection(store: StorageReader): LearningModule {
   }
   return {...base,state:'working',completed:count,total:3,detail:'進行中 · '+s.title+' · '+count+'/3回合'}
 }
+function readService(store: StorageReader): LearningModule {
+  const base = {id:'service',title:'保單交付後與續保服務',href:'/policy-service',
+    group:'保單服務',description:'3個服務決策回合 · 顯示最近一次虛構情境'}
+  const saved = safeRead(store,'nj-service-roleplay-v1')
+  const s = serviceScenarios.find(x=>x.id===saved?.scenarioId)
+  if(!s || !['play','result'].includes(saved?.screen))
+    return {...base,state:'idle',detail:'尚無進行中的售後服務練習',completed:0,total:3}
+  const answers=record(saved.answers)
+  const count=s.steps.filter((step,i)=>choice(answers[i],step.options.length)).length
+  if(count===3 && saved.screen==='result'){
+    const score=s.steps.reduce((n,step,i)=>n+step.options[answers[i] as number].points,0)
+    return {...base,state:'recorded',detail:'最近一次已完成 · '+s.title,
+      completed:3,total:3,score:score+'/30（練習）'}
+  }
+  return {...base,state:'working',detail:'進行中 · '+s.title+' · '+count+'/3回合',
+    completed:count,total:3}
+}
 function readMentor(store: StorageReader): {module:LearningModule;assessed:number;agenda:number} {
   const saved=safeRead(store,'nj-mentor-review-v1')
   const ratings=record(saved?.ratings)
@@ -187,7 +205,7 @@ export function readLearningDashboard(store: StorageReader, now=new Date()):Dash
   const mentor=readMentor(store)
   const modules=[
     readQuiz(store,1),readQuiz(store,3),readFna(store),
-    readFirstClient(store),readObjection(store),mentor.module
+    readFirstClient(store),readObjection(store),readService(store),mentor.module
   ]
   return {roadmap,modules,assessed:mentor.assessed,coachingAgenda:mentor.agenda,
     savedModuleCount:modules.filter(m=>m.state!=='idle').length,
