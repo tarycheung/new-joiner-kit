@@ -7,6 +7,7 @@ import MentorReview from './components/MentorReview.vue'
 import FnaInterviewTrainer from './components/FnaInterviewTrainer.vue'
 import ObjectionRoleplay from './components/ObjectionRoleplay.vue'
 import LearningDashboard from './components/LearningDashboard.vue'
+import PolicyServiceTrainer from './components/PolicyServiceTrainer.vue'
 import './custom.css'
 export default {
   extends: DefaultTheme,
@@ -19,5 +20,6 @@ export default {
     app.component('FnaInterviewTrainer', FnaInterviewTrainer)
     app.component('ObjectionRoleplay', ObjectionRoleplay)
     app.component('LearningDashboard', LearningDashboard)
+    app.component('PolicyServiceTrainer', PolicyServiceTrainer)
   }
 }
