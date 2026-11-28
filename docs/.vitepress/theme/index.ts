@@ -6,6 +6,7 @@ import Onboarding90Day from './components/Onboarding90Day.vue'
 import MentorReview from './components/MentorReview.vue'
 import FnaInterviewTrainer from './components/FnaInterviewTrainer.vue'
 import ObjectionRoleplay from './components/ObjectionRoleplay.vue'
+import LearningDashboard from './components/LearningDashboard.vue'
 import './custom.css'
 export default {
   extends: DefaultTheme,
@@ -17,5 +18,6 @@ export default {
     app.component('MentorReview', MentorReview)
     app.component('FnaInterviewTrainer', FnaInterviewTrainer)
     app.component('ObjectionRoleplay', ObjectionRoleplay)
+    app.component('LearningDashboard', LearningDashboard)
   }
 }
