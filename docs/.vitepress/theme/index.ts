@@ -3,6 +3,7 @@ import Paper3Quiz from './components/Paper3Quiz.vue'
 import Paper1Quiz from './components/Paper1Quiz.vue'
 import FirstClientSimulator from './components/FirstClientSimulator.vue'
 import Onboarding90Day from './components/Onboarding90Day.vue'
+import MentorReview from './components/MentorReview.vue'
 import './custom.css'
 export default {
   extends: DefaultTheme,
@@ -11,5 +12,6 @@ export default {
     app.component('Paper1Quiz', Paper1Quiz)
     app.component('FirstClientSimulator', FirstClientSimulator)
     app.component('Onboarding90Day', Onboarding90Day)
+    app.component('MentorReview', MentorReview)
   }
 }
