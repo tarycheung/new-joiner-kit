@@ -1,34 +1,20 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import data from '../data/public-promotions.json'
+import { hongKongISODate, promotionStatus, daysUntil, requiresSourceReview, type PromotionStatus } from '../data/promotion-status'
 
 type Offer = (typeof data.offers)[number]
-type OfferState = 'upcoming' | 'current' | 'ending' | 'expired'
 
 const category = ref('全部')
 const display = ref('current')
 const search = ref('')
-const today = ref(hongKongDate())
-function hongKongDate(): string {
-  // Use the HK calendar date even if the visitor is elsewhere. Date-only
-  // comparisons avoid UTC/daylight saving errors at campaign boundaries.
-  const parts = new Intl.DateTimeFormat('en-GB',{
-    timeZone:'Asia/Hong_Kong',year:'numeric',month:'2-digit',day:'2-digit'
-  }).formatToParts(new Date())
-  const map = Object.fromEntries(parts.map(x => [x.type,x.value]))
-  return map.year+'-'+map.month+'-'+map.day
-}
-onMounted(()=>{today.value=hongKongDate()})
-const daysTo=(date:string)=>Math.round((Date.parse(date+'T00:00:00Z')-Date.parse(today.value+'T00:00:00Z'))/86400000)
-function status(o:Offer):OfferState{
-  if(today.value > o.endDate)return 'expired'
-  if(o.startDate && today.value < o.startDate)return 'upcoming'
-  return daysTo(o.endDate)<=7?'ending':'current'
-}
+const today = ref(hongKongISODate(new Date()))
+onMounted(()=>{today.value=hongKongISODate(new Date())})
+const status=(o:Offer):PromotionStatus=>promotionStatus(today.value,o.startDate,o.endDate)
 const categories=computed(()=>['全部',...new Set(data.offers.map(x=>x.category))])
 const currentCount=computed(()=>data.offers.filter(o=>status(o)==='current'||status(o)==='ending').length)
 const endingCount=computed(()=>data.offers.filter(o=>status(o)==='ending').length)
-const stale=computed(()=>daysTo(data.lastReviewed)<-14)
+const stale=computed(()=>requiresSourceReview(today.value,data.lastReviewed))
 const visible=computed(()=>{
   const term=search.value.trim().toLocaleLowerCase('zh-HK')
   return data.offers.filter(o=>{
@@ -56,7 +42,7 @@ function statusName(o:Offer){
     <div class="promo-hero">
       <div class="promo-eyebrow">PUBLIC OFFERS · MANULIFE HONG KONG</div>
       <h2>最新產品優惠公告</h2>
-      <p>將宏利香港**官方公開**的客戶推廣集中成可搜尋的索引，協助新人了解優惠類別、期限和適用產品；不是本團隊的獨立報價或推廣承諾。</p>
+      <p>將宏利香港<strong>官方公開</strong>的客戶推廣集中成可搜尋的索引，協助新人了解優惠類別、期限和適用產品；不是本團隊的獨立報價或推廣承諾。</p>
       <div class="promo-stats">
         <div><strong>{{currentCount}}</strong><span>官方頁列示期內</span></div>
         <div><strong>{{endingCount}}</strong><span>7天內到期</span></div>
@@ -111,7 +97,7 @@ function statusName(o:Offer){
         <p>如需了解最新活動，請直接查看宏利官方繁體中文推廣頁。</p>
         <button type="button" @click="reset">顯示所有期間內公告</button>
       </div>
-      <p class="promo-footnote">網站僅按香港日期比對所載活動起止日，**不是即時優惠有效性查詢**；「期間內」不代表公司仍接受申請、所有客戶均合資格或最新 PDF 已完成更新。不要將本頁的推廣利息當作保單 IRR、提款收益或保證回報。</p>
+      <p class="promo-footnote">網站僅按香港日期比對所載活動起止日，<strong>不是即時優惠有效性查詢</strong>；「期間內」不代表公司仍接受申請、所有客戶均合資格或最新 PDF 已完成更新。不要將本頁的推廣利息當作保單 IRR、提款收益或保證回報。</p>
     </div>
   </div>
 </template>
