@@ -22,6 +22,8 @@ outline: [2, 3]
 
 <ObjectionRoleplay />
 
+本機演練的最近一次狀態，也可以從 [**新人學習總覽 Dashboard**](/dashboard) 找到。
+
 ## 一｜新人最常遇到的八類異議
 
 | 客戶說法 | 先理解甚麼 | 不能怎樣回覆 |
