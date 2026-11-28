@@ -51,7 +51,7 @@ outline: [2, 3]
 
 不要以**簽單日、付款日或保單編號產生日期**代替正式送達紀錄。客戶如有取消意向，應及時提供適用的正式取消途徑，不能拖延或以佣金、業績為由施壓客戶。
 
-**官方：** [保監局｜一般銷售流程與冷靜期](https://www.ia.org.hk/en/participating_policy/sales_process.html) · [保監局｜相關指引（包括GL29）](https://www.ia.org.hk/en/legislative_framework/guidelines.php)
+**官方：** [保監局｜一般銷售流程與冷靜期](https://www.ia.org.hk/tc/participating_policy/sales_process.html) · [保監局｜相關指引（包括GL29）](https://www.ia.org.hk/tc/legislative_framework/guidelines.php)
 
 ### B. 續期保費與失效風險
 
@@ -68,31 +68,31 @@ outline: [2, 3]
 保監局提醒，代理人接收保費必須具有相應授權；客戶應盡量依保險公司指定的**正式渠道直接繳款**。
 
 
-**官方：** [保監局｜代理人處理保費的守則與提示](https://www.ia.org.hk/en/legislative_framework/Conduct_in_Focus_Issue_01_01.html) · [宏利香港｜電子付款（注意所列續期保費適用範圍）](https://www.manulife.com.hk/en/individual/services/make-a-payment/electronic-payment.html)
+**官方：** [保監局｜代理人處理保費的守則與提示](https://www.ia.org.hk/tc/legislative_framework/Conduct_in_Focus_Issue_01_01.html) · [宏利香港｜電子付款（注意所列續期保費適用範圍）](https://www.manulife.com.hk/zh-hk/individual/services/make-a-payment/electronic-payment.html)
 
 ### C. 更改聯絡方式及付款模式
 
 請客戶使用公司認可程序完成身份核實、必要授權和資料提交；核對**變更申請狀態、正式生效日期及通知**。尤其是更改自動轉帳，若新安排尚未生效，不能假設下期一定已能扣款。
 
-**官方：** [宏利香港｜保單管理及付款模式變更](https://www.manulife.com.hk/en/individual/services/manage-your-account/policy-management.html)
+**官方：** [宏利香港｜保單管理及付款模式變更](https://www.manulife.com.hk/zh-hk/individual/services/manage-your-account/policy-management.html)
 
 ### D. 住院及其他索償協助
 
 代理人可以協助客戶了解**索償程序、文件、限期和正式處理狀態**，但不能代替保險公司作承保或索償決定，更不能承諾「一定全賠」。醫療索償可能涉及保單限額、自付額、除外、等候期等條款。
 
-**官方：** [保監局｜醫療保險索償處理期望](https://www.ia.org.hk/en/legislative_framework/Conduct_in_Focus_Issue_07_%28Special_Supplement_02%29.html)
+**官方：** [保監局｜醫療保險索償處理期望](https://www.ia.org.hk/tc/legislative_framework/Conduct_in_Focus_Issue_07_%28Special_Supplement_02%29.html)
 
 ### E. 提取、保單貸款及退保
 
 遇到客戶表示急需資金時，先了解**用款時間、金額、其他流動資產及保單選項**。按該份保單正式文件，分開核對部分提取、貸款、退保的費用、利息、保證與非保證價值以及保障變化。
 
-不能承諾任何提取都無成本，也不應阻止客戶合法退保。若同時涉及更換新保單，應先查核適用的[保單替換規定 GL27](https://www.ia.org.hk/en/supervision/reg_ins_intermediaries/regulatory_instruments.html)。
+不能承諾任何提取都無成本，也不應阻止客戶合法退保。若同時涉及更換新保單，應先查核適用的[保單替換規定 GL27](https://www.ia.org.hk/tc/supervision/reg_ins_intermediaries/regulatory_instruments.html)。
 
 ### F. 投訴、服務爭議及升級處理
 
 新人應聆聽問題、記錄**公司核准渠道內的必要事實**、提供正式客服及投訴途徑，並依程序向主管或相關部門跟進。**不能擅自承認尚未核實的賠償責任、作出時間或結果保證，亦不可阻礙客戶正式投訴。**
 
-**官方：** [保監局｜如何投訴保險公司或持牌中介](https://www.ia.org.hk/en/consumer/lodge_a_complaint.html) · [保監局｜保險投訴的最新觀察（2026）](https://www.ia.org.hk/en/legislative_framework/Conduct_in_Focus_Issue_13_01.html)
+**官方：** [保監局｜如何投訴保險公司或持牌中介](https://www.ia.org.hk/tc/consumer/lodge_a_complaint.html) · [保監局｜保險投訴的最新觀察（2026）](https://www.ia.org.hk/tc/legislative_framework/Conduct_in_Focus_Issue_13_01.html)
 
 ## 04｜新人一頁售後服務檢查表
 
@@ -127,6 +127,6 @@ outline: [2, 3]
 
 本頁並不提供宏利公司特定的**內部處理時限、保單存續率計算、代理人業績、正式系統畫面、核賠細則、個別保單寬限日數或個人付款資料**。這些內容須日後以公司允許使用的正式文件在適當受控平台處理。
 
-官方資料可先閱讀 [保監局｜持牌保險代理人操守守則](https://www.ia.org.hk/en/supervision/reg_ins_intermediaries/files/CodeofConductforLicensedInsuranceAgents.pdf) 及 [宏利香港｜保單管理](https://www.manulife.com.hk/en/individual/services/manage-your-account/policy-management.html)。
+官方資料可先閱讀 [保監局｜持牌保險代理人操守守則](https://www.ia.org.hk/tc/supervision/reg_ins_intermediaries/files/Agent_Code_Chi.pdf) 及 [宏利香港｜保單管理](https://www.manulife.com.hk/zh-hk/individual/services/manage-your-account/policy-management.html)。
 
 **學習提示：** 完成這一章後，新人應能說明「**先核實、再解釋、走正式渠道、確認結果、留下受控紀錄**」五個原則，但並不代表獲得正式公司系統權限或可獨立處理任何保單。

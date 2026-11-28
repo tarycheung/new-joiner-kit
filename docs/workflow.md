@@ -63,7 +63,7 @@
 - 如客戶不願提供足夠資料，或產品與其財務需要明顯不符，應暫停推薦並按公司合規要求處理。
 - **不是所有保險都適用同一份 FNA 表格或流程**，須按產品及現行要求確認。
 
-**官方參考：** [保監局：一般銷售流程與 FNA 說明](https://www.ia.org.hk/en/participating_policy/sales_process.html) · [保監局：長期保險財務需要分析指引 GL30](https://www.ia.org.hk/en/legislative_framework/guidelines.php)
+**官方參考：** [保監局：一般銷售流程與 FNA 說明](https://www.ia.org.hk/tc/participating_policy/sales_process.html) · [保監局：長期保險財務需要分析指引 GL30](https://www.ia.org.hk/tc/legislative_framework/guidelines.php)
 
 ## 03｜選擇方案：能說出「為甚麼適合」
 
@@ -127,7 +127,7 @@
 
 宏利香港官方網頁列有不同保費繳付渠道；部分**網上銀行／FPS／PPS 的公開操作說明只列為續期保費**，不能自行推定可用於首期付款。官方電匯說明有列明首期保費用途，但亦註明不接受第三方付款。**實際首期適用方式由 ePOS／公司最新指引確定**。
 
-[宏利官方：付款方式總覽](https://www.manulife.com.hk/en/individual/services/make-a-payment.html) · [宏利官方：電子付款說明](https://www.manulife.com.hk/en/individual/services/make-a-payment/electronic-payment.html)
+[宏利官方：付款方式總覽](https://www.manulife.com.hk/zh-hk/individual/services/make-a-payment.html) · [宏利官方：電子付款說明](https://www.manulife.com.hk/zh-hk/individual/services/make-a-payment/electronic-payment.html)
 
 ::: danger 保費安全底線
 **不要**指示客戶把保費轉往代理人、朋友、中介或陌生第三方的私人銀行帳戶；不要自行安排分拆、代收代付、墊款、換匯或不明來源資金來繞過付款審核。任何特殊付款方式先交公司確認，保留正式紀錄。
@@ -161,7 +161,7 @@
 4. 提醒客戶保留保單及正式付款證明。
 5. 不向客戶施壓放棄冷靜期；若客戶考慮取消，按公司正式程序及時協助。
 
-[保監局：冷靜期與一般銷售流程](https://www.ia.org.hk/en/participating_policy/sales_process.html)
+[保監局：冷靜期與一般銷售流程](https://www.ia.org.hk/tc/participating_policy/sales_process.html)
 
 ::: tip 延伸實戰｜保單生效後怎樣服務客戶？
 可前往 [**保單交付後與續保服務 →**](/policy-service)，透過六個虛構個案練習續期保費、保單變更、提款、索償及投訴處理。
@@ -174,7 +174,7 @@
 - **首個月：** 確認保單在公司系統顯示正確，核對後續供款安排及正式自動轉帳授權（如適用）。
 - **長期：** 依客戶同意及公司規定，提醒續保、保障檢視、聯絡資料更新、保單服務與索償渠道。
 
-宏利客戶可透過 [宏利香港客戶網站及 APP](https://www.manulife.com.hk/en/individual/services/digital-services.html) 查看保單資訊及部分服務；這與代理人使用的 ManuTouch 不同。
+宏利客戶可透過 [宏利香港客戶網站及 APP](https://www.manulife.com.hk/zh-hk/individual/services/digital-services.html) 查看保單資訊及部分服務；這與代理人使用的 ManuTouch 不同。
 
 ## 新人一頁檢查表
 
@@ -220,12 +220,12 @@
 
 ## 官方參考與版本邊界
 
-- [保監局：長期保險一般銷售程序／FNA／冷靜期](https://www.ia.org.hk/en/participating_policy/sales_process.html)
-- [保監局：持牌代理人操守守則](https://www.ia.org.hk/en/supervision/reg_ins_intermediaries/insurance_agents.html)
-- [保監局：GL27 轉保、GL30 財務需要分析等指引](https://www.ia.org.hk/en/legislative_framework/guidelines.php)
-- [宏利香港：官方保費繳交方式](https://www.manulife.com.hk/en/individual/services/make-a-payment.html)
-- [宏利香港：電子付款方式與首期／續期適用情況](https://www.manulife.com.hk/en/individual/services/make-a-payment/electronic-payment.html)
-- [宏利香港：客戶數碼服務](https://www.manulife.com.hk/en/individual/services/digital-services.html)
+- [保監局：長期保險一般銷售程序／FNA／冷靜期](https://www.ia.org.hk/tc/participating_policy/sales_process.html)
+- [保監局：持牌代理人操守守則](https://www.ia.org.hk/tc/supervision/reg_ins_intermediaries/files/Agent_Code_Chi.pdf)
+- [保監局：GL27 轉保、GL30 財務需要分析等指引](https://www.ia.org.hk/tc/legislative_framework/guidelines.php)
+- [宏利香港：官方保費繳交方式](https://www.manulife.com.hk/zh-hk/individual/services/make-a-payment.html)
+- [宏利香港：電子付款方式與首期／續期適用情況](https://www.manulife.com.hk/zh-hk/individual/services/make-a-payment/electronic-payment.html)
+- [宏利香港：客戶數碼服務](https://www.manulife.com.hk/zh-hk/individual/services/digital-services.html)
 
 ::: info 公司專屬流程仍待核實
 ePOS 具體畫面、簽署順序、內部首期保費付款方式、客戶身份及 AML 文件清單、核保補件系統、保單交付時間要求及主管審核節點，均須由宏利最新正式指引補充。本文不提供假設的系統按鈕、內部網址或審批時限。

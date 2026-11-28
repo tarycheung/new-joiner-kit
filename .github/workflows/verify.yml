@@ -80,3 +80,5 @@ jobs:
           grep -q '下次幾時需要交保費' docs/.vitepress/dist/service-faq.html
           grep -q '我的索償被拒' docs/.vitepress/dist/service-faq.html
           node scripts/test_service_replies.mjs
+      - name: Verify Traditional Chinese official source preference
+        run: python3 scripts/verify_source_language.py

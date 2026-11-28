@@ -55,9 +55,9 @@ outline: [2, 3]
 
 官方資料來源：
 
-- [保監局：保險中介人監管規則、操守守則及 GL30（財務需要分析）、GL27（長期保單替換）](https://www.ia.org.hk/en/supervision/reg_ins_intermediaries/regulatory_instruments.html)
-- [保監局：GL16 長期保險核保指引（2026版本）](https://www.ia.org.hk/en/legislative_framework/files/GL16_2026_EN.pdf)
-- [保監局：選擇分紅保單時應注意的事項](https://www.ia.org.hk/en/participating_policy/how_to_choose_participating_policy.html)
+- [保監局：保險中介人監管規則、操守守則及 GL30（財務需要分析）、GL27（長期保單替換）](https://www.ia.org.hk/tc/supervision/reg_ins_intermediaries/regulatory_instruments.html)
+- [保監局：GL16 長期保險核保指引（2026版本）](https://www.ia.org.hk/tc/legislative_framework/files/GL16_2026_CH.pdf)
+- [保監局：選擇分紅保單時應注意的事項](https://www.ia.org.hk/tc/participating_policy/how_to_choose_participating_policy.html)
 
 ## 版本與私隱
 

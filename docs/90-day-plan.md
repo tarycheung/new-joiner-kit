@@ -135,6 +135,6 @@ outline: [2, 3]
 
 **30／60／90天學習計劃是團隊建議框架，不是公司正式津貼條款、最低產能要求、培訓合格證明或持牌審批流程。** 這一版沒有使用未公開的宏利內部合約、佣金指標、考核表或個人資料。
 
-官方參考：[保監局持牌人資格及考試要求](https://www.ia.org.hk/en/supervision/reg_ins_intermediaries/insurance_intermediaries_qualifying_examination.html) · [持續專業培訓 CPD](https://www.ia.org.hk/en/supervision/reg_ins_intermediaries/cpd.html) · [保險中介人監管規則](https://www.ia.org.hk/en/supervision/reg_ins_intermediaries/regulatory_instruments.html) · [PEAK IIQE](https://www.peak.edu.hk/exam/en/iiqe)。
+官方參考：[保監局持牌人資格及考試要求](https://www.ia.org.hk/tc/supervision/reg_ins_intermediaries/insurance_intermediaries_qualifying_examination.html) · [持續專業培訓 CPD](https://www.ia.org.hk/tc/supervision/reg_ins_intermediaries/cpd.html) · [保險中介人監管規則](https://www.ia.org.hk/tc/supervision/reg_ins_intermediaries/regulatory_instruments.html) · [PEAK IIQE](https://www.peak.edu.hk/exam/en/iiqe)。
 
 待日後取得並核對可合法使用的公司內部文件，再在**私人知識庫**加入真正的培訓平台、指定課程、負責部門、入職津貼、評核及個人授權程序。

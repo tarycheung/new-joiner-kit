@@ -55,7 +55,7 @@ outline: [2, 3]
 - [PEAK 2026 年 9 月 IIQE 考試常見問題（繁體中文）](https://www.peak.edu.hk/exam/en/doc/website%20FAQ_IIQE_MPFE_chi_202609.pdf)
 - [PEAK 卷一官方考綱（自2025年2月17日起適用）](https://www.peak.edu.hk/exam/en/doc/syllabus_P1_eng_2024.pdf)
 - [PEAK IIQE 研習資料與報名資訊](https://www.peak.edu.hk/exam/en/iiqe)
-- [保監局 IIQE 資格及研習資料](https://www.ia.org.hk/en/supervision/reg_ins_intermediaries/insurance_intermediaries_qualifying_examination.html)
+- [保監局 IIQE 資格及研習資料](https://www.ia.org.hk/tc/supervision/reg_ins_intermediaries/insurance_intermediaries_qualifying_examination.html)
 
 ---
 

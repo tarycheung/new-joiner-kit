@@ -22,7 +22,7 @@
 
 > 類別並非互斥：部分危疾、壽險或年金產品可能具有儲蓄元素；不能只靠產品名稱推斷賠付方式或保證回報。
 
-**參考：** [保監局保險教育網站（各類保險）](https://education.ia.org.hk/en/index.html) · [宏利香港官方產品分類](https://www.manulife.com.hk/en/individual/products.html)
+**參考：** [保監局保險教育網站（各類保險）](https://education.ia.org.hk/en/index.html) · [宏利香港官方產品分類](https://www.manulife.com.hk/zh-hk/individual/products.html)
 
 ## 02｜新人必須能說清楚的四組差異
 
@@ -34,7 +34,7 @@
 | 常見給付 | 按保額及條款支付利益 | 通常按條款提供約定危疾利益 | 一般按合資格費用與限額計算 |
 | 新人易犯錯 | 認為所有人壽都有儲蓄價值 | 認為只要診斷出某疾病名稱便必賠 | 認為所有住院費都能全數報銷 |
 
-醫療和危疾**不互相完全取代**：兩者通常處理不同財務風險。詳見 [宏利香港：危疾保險](https://www.manulife.com.hk/en/individual/products/health/critical-illness-protection.html) 與 [醫療保險](https://www.manulife.com.hk/en/individual/products/health/quality-medical-care.html)。
+醫療和危疾**不互相完全取代**：兩者通常處理不同財務風險。詳見 [宏利香港：危疾保險](https://www.manulife.com.hk/zh-hk/individual/products/health/critical-illness-protection.html) 與 [醫療保險](https://www.manulife.com.hk/zh-hk/individual/products/health/quality-medical-care.html)。
 
 ### 保證利益 vs 非保證利益
 
@@ -50,7 +50,7 @@
 - [ ] 幣種、匯率風險、非保證回報不確定性及利益演示假設
 - [ ] 適用的冷靜期、合約條款及公司核准產品資料
 
-保監局亦提醒消費者核對利益演示中的**保證／非保證退保價值及身故利益**，並了解提早退保的潛在損失。[保監局：如何閱讀利益演示](https://www.ia.org.hk/en/participating_policy/benefit.html) · [如何挑選分紅保單](https://www.ia.org.hk/en/participating_policy/how_to_choose_participating_policy.html)
+保監局亦提醒消費者核對利益演示中的**保證／非保證退保價值及身故利益**，並了解提早退保的潛在損失。[保監局：如何閱讀利益演示](https://www.ia.org.hk/tc/participating_policy/benefit.html) · [如何挑選分紅保單](https://www.ia.org.hk/tc/participating_policy/how_to_choose_participating_policy.html)
 
 ### 供款期 vs 保障期 vs 回本時間
 
@@ -127,12 +127,12 @@
 ## 07｜常用官方參考與下一步
 
 - [保監局：保險產品教育](https://education.ia.org.hk/en/index.html)
-- [保監局：分紅保單利益演示](https://www.ia.org.hk/en/participating_policy/benefit.html)
-- [保監局：分紅保單履行比率及限制](https://www.ia.org.hk/en/fulfillment_ratio/index.html)
-- [宏利香港：最新產品分類](https://www.manulife.com.hk/en/individual/products.html)
-- [宏利香港：儲蓄保險](https://www.manulife.com.hk/en/individual/products/save/savings.html)
-- [宏利香港：危疾保險](https://www.manulife.com.hk/en/individual/products/health/critical-illness-protection.html)
-- [宏利香港：醫療保障](https://www.manulife.com.hk/en/individual/products/health/quality-medical-care.html)
+- [保監局：分紅保單利益演示](https://www.ia.org.hk/tc/participating_policy/benefit.html)
+- [保監局：分紅保單履行比率及限制](https://www.ia.org.hk/tc/fulfillment_ratio/index.html)
+- [宏利香港：最新產品分類](https://www.manulife.com.hk/zh-hk/individual/products.html)
+- [宏利香港：儲蓄保險](https://www.manulife.com.hk/zh-hk/individual/products/save/savings.html)
+- [宏利香港：危疾保險](https://www.manulife.com.hk/zh-hk/individual/products/health/critical-illness-protection.html)
+- [宏利香港：醫療保障](https://www.manulife.com.hk/zh-hk/individual/products/health/quality-medical-care.html)
 
 完成本章後，建議先透過 [**首次面談與 FNA 提問實戰**](/fna-interview) 練習開場、提問與需求核對，再使用 [**虛擬客戶首單演練**](/first-client-simulation) 練習決策，再按 [第一張保單完整操作 SOP](/workflow) 熟悉「需求分析 → 建議書 → 簽單 → 核保 → 保單交付」。
 

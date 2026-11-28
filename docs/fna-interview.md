@@ -96,10 +96,10 @@ outline: [2, 3]
 
 ## 官方參考與版本邊界
 
-- [保監局：金融需要分析指引 GL30 等官方監管指引索引](https://www.ia.org.hk/en/legislative_framework/guidelines.php)
-- [保監局：長期保險核保指引 GL16（2026版）](https://www.ia.org.hk/en/legislative_framework/files/GL16_2026_EN.pdf)
-- [保監局：如何選擇分紅保單及 FNA／支付能力的提醒](https://www.ia.org.hk/en/participating_policy/how_to_choose_participating_policy.html)
-- [保監局：長期保險保單替換 GL27](https://www.ia.org.hk/en/supervision/reg_ins_intermediaries/regulatory_instruments.html)
-- [保監局：數碼銷售中的 FNA、適合性與保單替換考慮](https://www.ia.org.hk/en/legislative_framework/Conduct_in_Focus_Issue_11_06.html)
+- [保監局：金融需要分析指引 GL30 等官方監管指引索引](https://www.ia.org.hk/tc/legislative_framework/guidelines.php)
+- [保監局：長期保險核保指引 GL16（2026版）](https://www.ia.org.hk/tc/legislative_framework/files/GL16_2026_CH.pdf)
+- [保監局：如何選擇分紅保單及 FNA／支付能力的提醒](https://www.ia.org.hk/tc/participating_policy/how_to_choose_participating_policy.html)
+- [保監局：長期保險保單替換 GL27](https://www.ia.org.hk/tc/supervision/reg_ins_intermediaries/regulatory_instruments.html)
+- [保監局：數碼銷售中的 FNA、適合性與保單替換考慮](https://www.ia.org.hk/tc/legislative_framework/Conduct_in_Focus_Issue_11_06.html)
 
 以上官方連結提供監管背景；本頁提問例子及八回合評分均為本站設計，**並非保監局或宏利官方考核內容**。真正的資料收集、適合性評估、產品推介、申請及簽署，必須以最新正式規範為準。

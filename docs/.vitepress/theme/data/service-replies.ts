@@ -37,7 +37,7 @@ export const replyEntries:ReplyEntry[]=[
     "avoid": "不要只憑記憶保證到期日期或寬限日數。",
     "source": {
       "title": "宏利｜保費繳交",
-      "url": "https://www.manulife.com.hk/en/individual/services/make-a-payment.html"
+      "url": "https://www.manulife.com.hk/zh-hk/individual/services/make-a-payment.html"
     },
     "learnHref": "/policy-service"
   },
@@ -54,7 +54,7 @@ export const replyEntries:ReplyEntry[]=[
     "avoid": "不能單憑截圖承諾保單已續保，也不應隨意要求重付。",
     "source": {
       "title": "宏利｜保費繳交",
-      "url": "https://www.manulife.com.hk/en/individual/services/make-a-payment.html"
+      "url": "https://www.manulife.com.hk/zh-hk/individual/services/make-a-payment.html"
     },
     "learnHref": "/policy-service"
   },
@@ -71,7 +71,7 @@ export const replyEntries:ReplyEntry[]=[
     "avoid": "不要保證所有產品都有相同寬限期或補款後一定復效。",
     "source": {
       "title": "宏利｜保費繳交",
-      "url": "https://www.manulife.com.hk/en/individual/services/make-a-payment.html"
+      "url": "https://www.manulife.com.hk/zh-hk/individual/services/make-a-payment.html"
     },
     "learnHref": "/policy-service"
   },
@@ -88,7 +88,7 @@ export const replyEntries:ReplyEntry[]=[
     "avoid": "不要說提交當天必定生效，也不要索取OTP或密碼。",
     "source": {
       "title": "宏利｜保單管理",
-      "url": "https://www.manulife.com.hk/en/individual/services/manage-your-account/policy-management.html"
+      "url": "https://www.manulife.com.hk/zh-hk/individual/services/manage-your-account/policy-management.html"
     },
     "learnHref": "/policy-service"
   },
@@ -105,7 +105,7 @@ export const replyEntries:ReplyEntry[]=[
     "avoid": "不可提供代理人或朋友私人帳戶代收，也不可保證第三方付款一定被接受。",
     "source": {
       "title": "宏利｜保費繳交",
-      "url": "https://www.manulife.com.hk/en/individual/services/make-a-payment.html"
+      "url": "https://www.manulife.com.hk/zh-hk/individual/services/make-a-payment.html"
     },
     "learnHref": "/policy-service"
   },
@@ -122,7 +122,7 @@ export const replyEntries:ReplyEntry[]=[
     "avoid": "不要把批核日或簽署日說成實際交付日。",
     "source": {
       "title": "宏利｜保單管理",
-      "url": "https://www.manulife.com.hk/en/individual/services/manage-your-account/policy-management.html"
+      "url": "https://www.manulife.com.hk/zh-hk/individual/services/manage-your-account/policy-management.html"
     },
     "learnHref": "/policy-service"
   },
@@ -139,7 +139,7 @@ export const replyEntries:ReplyEntry[]=[
     "avoid": "不要將簽單、繳費或核保日期一律當作冷靜期起點。",
     "source": {
       "title": "保監局｜冷靜期",
-      "url": "https://www.ia.org.hk/en/participating_policy/sales_process.html"
+      "url": "https://www.ia.org.hk/tc/participating_policy/sales_process.html"
     },
     "learnHref": "/policy-service"
   },
@@ -156,7 +156,7 @@ export const replyEntries:ReplyEntry[]=[
     "avoid": "不要拖延、施壓客戶放棄權利，或保證私人訊息一定有效。",
     "source": {
       "title": "保監局｜冷靜期",
-      "url": "https://www.ia.org.hk/en/participating_policy/sales_process.html"
+      "url": "https://www.ia.org.hk/tc/participating_policy/sales_process.html"
     },
     "learnHref": "/policy-service"
   },
@@ -173,7 +173,7 @@ export const replyEntries:ReplyEntry[]=[
     "avoid": "不要要求在公開群組、GitHub或私人雲端存放證件。",
     "source": {
       "title": "宏利｜保單管理",
-      "url": "https://www.manulife.com.hk/en/individual/services/manage-your-account/policy-management.html"
+      "url": "https://www.manulife.com.hk/zh-hk/individual/services/manage-your-account/policy-management.html"
     },
     "learnHref": "/policy-service"
   },
@@ -190,7 +190,7 @@ export const replyEntries:ReplyEntry[]=[
     "avoid": "不要承諾所有保單都能立即改受益人或代理人可代簽。",
     "source": {
       "title": "宏利｜保單管理",
-      "url": "https://www.manulife.com.hk/en/individual/services/manage-your-account/policy-management.html"
+      "url": "https://www.manulife.com.hk/zh-hk/individual/services/manage-your-account/policy-management.html"
     },
     "learnHref": "/policy-service"
   },
@@ -207,7 +207,7 @@ export const replyEntries:ReplyEntry[]=[
     "avoid": "不能把預期紅利當作可無損提取的保證金額。",
     "source": {
       "title": "宏利｜保單管理",
-      "url": "https://www.manulife.com.hk/en/individual/services/manage-your-account/policy-management.html"
+      "url": "https://www.manulife.com.hk/zh-hk/individual/services/manage-your-account/policy-management.html"
     },
     "learnHref": "/policy-service"
   },
@@ -224,7 +224,7 @@ export const replyEntries:ReplyEntry[]=[
     "avoid": "不要稱保單貸款免息、沒有成本或永遠不用償還。",
     "source": {
       "title": "宏利｜保單管理",
-      "url": "https://www.manulife.com.hk/en/individual/services/manage-your-account/policy-management.html"
+      "url": "https://www.manulife.com.hk/zh-hk/individual/services/manage-your-account/policy-management.html"
     },
     "learnHref": "/policy-service"
   },
@@ -241,7 +241,7 @@ export const replyEntries:ReplyEntry[]=[
     "avoid": "不要要求客戶把完整病歷放到公開平台或私人雲端。",
     "source": {
       "title": "宏利｜索償程序",
-      "url": "https://www.manulife.com.hk/en/individual/services/file-a-claim.html"
+      "url": "https://www.manulife.com.hk/zh-hk/individual/services/file-a-claim.html"
     },
     "learnHref": "/policy-service"
   },
@@ -258,7 +258,7 @@ export const replyEntries:ReplyEntry[]=[
     "avoid": "不要承諾固定批核日或文件齊全便必定賠付。",
     "source": {
       "title": "宏利｜索償程序",
-      "url": "https://www.manulife.com.hk/en/individual/services/file-a-claim.html"
+      "url": "https://www.manulife.com.hk/zh-hk/individual/services/file-a-claim.html"
     },
     "learnHref": "/policy-service"
   },
@@ -275,7 +275,7 @@ export const replyEntries:ReplyEntry[]=[
     "avoid": "不要保證一定可以推翻拒賠，亦不應先行指責任何一方。",
     "source": {
       "title": "宏利｜索償程序",
-      "url": "https://www.manulife.com.hk/en/individual/services/file-a-claim.html"
+      "url": "https://www.manulife.com.hk/zh-hk/individual/services/file-a-claim.html"
     },
     "learnHref": "/policy-service"
   },
@@ -292,7 +292,7 @@ export const replyEntries:ReplyEntry[]=[
     "avoid": "不可承諾所有住院、治療及病症一律全額賠付。",
     "source": {
       "title": "宏利｜索償程序",
-      "url": "https://www.manulife.com.hk/en/individual/services/file-a-claim.html"
+      "url": "https://www.manulife.com.hk/zh-hk/individual/services/file-a-claim.html"
     },
     "learnHref": "/policy-service"
   },
@@ -309,7 +309,7 @@ export const replyEntries:ReplyEntry[]=[
     "avoid": "不要責怪客戶、刪除紀錄或私下承諾賠償。",
     "source": {
       "title": "宏利｜客戶意見與投訴",
-      "url": "https://www.manulife.com.hk/en/individual/services/customer-feedback.html"
+      "url": "https://www.manulife.com.hk/zh-hk/individual/services/customer-feedback.html"
     },
     "learnHref": "/policy-service"
   },
@@ -326,7 +326,7 @@ export const replyEntries:ReplyEntry[]=[
     "avoid": "不可阻撓客戶正式投訴，或要求刪除必要紀錄。",
     "source": {
       "title": "宏利｜客戶意見與投訴",
-      "url": "https://www.manulife.com.hk/en/individual/services/customer-feedback.html"
+      "url": "https://www.manulife.com.hk/zh-hk/individual/services/customer-feedback.html"
     },
     "learnHref": "/policy-service"
   }

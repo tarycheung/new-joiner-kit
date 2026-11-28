@@ -61,11 +61,11 @@ outline: [2, 3]
 
 以下為宏利香港及保監局公開資料；**實際權利義務以保單、當期正式通知及適用法規為準**：
 
-- [宏利香港｜保費繳交方式](https://www.manulife.com.hk/en/individual/services/make-a-payment.html) — 官方付款方式與入帳查詢。
-- [宏利香港｜保單管理](https://www.manulife.com.hk/en/individual/services/manage-your-account/policy-management.html) — 聯絡資料、受益人、付款方式等服務。
-- [宏利香港｜索償程序及查詢](https://www.manulife.com.hk/en/individual/services/file-a-claim.html) — 索償文件、適用渠道與查詢方式。
-- [宏利香港｜客戶意見及投訴](https://www.manulife.com.hk/en/individual/services/customer-feedback.html) — 正式服務及投訴渠道。
-- [保監局｜一般銷售流程與冷靜期](https://www.ia.org.hk/en/participating_policy/sales_process.html) — 個人長期保單冷靜期一般原則。
-- [保監局｜投訴保險公司及中介](https://www.ia.org.hk/en/consumer/lodge_a_complaint.html) — 監管機構投訴處理的職權範圍。
+- [宏利香港｜保費繳交方式](https://www.manulife.com.hk/zh-hk/individual/services/make-a-payment.html) — 官方付款方式與入帳查詢。
+- [宏利香港｜保單管理](https://www.manulife.com.hk/zh-hk/individual/services/manage-your-account/policy-management.html) — 聯絡資料、受益人、付款方式等服務。
+- [宏利香港｜索償程序及查詢](https://www.manulife.com.hk/zh-hk/individual/services/file-a-claim.html) — 索償文件、適用渠道與查詢方式。
+- [宏利香港｜客戶意見及投訴](https://www.manulife.com.hk/zh-hk/individual/services/customer-feedback.html) — 正式服務及投訴渠道。
+- [保監局｜一般銷售流程與冷靜期](https://www.ia.org.hk/tc/participating_policy/sales_process.html) — 個人長期保單冷靜期一般原則。
+- [保監局｜投訴保險公司及中介](https://www.ia.org.hk/tc/consumer/lodge_a_complaint.html) — 監管機構投訴處理的職權範圍。
 
 **版本邊界：** 本頁沒有收入／佣金／業績資料，也不展示宏利內部核保規則、系統操作畫面、內部回覆時限、正式投訴模板或真實客戶文件。若日後有經公司授權的內部資料，可另行補充至受控知識庫，但不可將私人資料複製進公開版。
