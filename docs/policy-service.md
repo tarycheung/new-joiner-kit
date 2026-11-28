@@ -68,7 +68,7 @@ outline: [2, 3]
 保監局提醒，代理人接收保費必須具有相應授權；客戶應盡量依保險公司指定的**正式渠道直接繳款**。
 
 
-**官方：** [保監局｜代理人處理保費的守則與提示](https://www.ia.org.hk/en/legislative_framework/Conduct_in_Focus_Issue_01_01.html) · [宏利香港｜電子付款（注意所列續期保費適用範圍）](https://www.manulife.com.hk/zh-hk/individual/services/make-a-payment/electronic-payment.html)
+**官方：** [保監局｜代理人處理保費的守則與提示](https://www.ia.org.hk/tc/legislative_framework/Conduct_in_Focus_Issue_01_01.html) · [宏利香港｜電子付款（注意所列續期保費適用範圍）](https://www.manulife.com.hk/zh-hk/individual/services/make-a-payment/electronic-payment.html)
 
 ### C. 更改聯絡方式及付款模式
 
