@@ -29,3 +29,9 @@ jobs:
           grep -q '年輕家庭保障' docs/.vitepress/dist/first-client-simulation.html
           grep -q '教育基金規劃' docs/.vitepress/dist/first-client-simulation.html
           grep -q '退休現金流與舊保單' docs/.vitepress/dist/first-client-simulation.html
+      - name: Verify 90-day onboarding module
+        run: |
+          test -f docs/.vitepress/dist/90-day-plan.html
+          grep -q '新人90天學習進度表' docs/.vitepress/dist/90-day-plan.html
+          grep -q '第1週' docs/.vitepress/dist/90-day-plan.html
+          python3 -c "import pathlib,re; s=pathlib.Path('docs/.vitepress/theme/data/90-day-plan.ts').read_text(); assert len(re.findall(r'\"id\": \"w[0-9]+t[0-9]+\"', s)) == 52"
