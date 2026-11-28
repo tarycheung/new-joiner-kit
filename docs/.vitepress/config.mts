@@ -24,7 +24,7 @@ export default defineConfig({
           const firstText = inline?.type === 'inline' ? inline.children?.[0] : undefined
           if (!firstText || firstText.type !== 'text') continue
 
-          const marker = firstText.content.match(/^\\[([ xX])\\](?:\\s+|$)/)
+          const marker = firstText.content.match(/^\[([ xX])\](?:\s+|$)/)
           if (!marker) continue
 
           firstText.content = firstText.content.slice(marker[0].length)
