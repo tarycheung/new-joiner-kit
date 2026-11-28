@@ -5,7 +5,7 @@ outline: false
 ---
 
 <div class="nj-hero">
-  <div class="nj-eyebrow">TEAM ONBOARDING PORTAL</div>
+  <div class="nj-eyebrow">TEAM ONBOARDING PORTAL · V1.0.1</div>
   <h1>New Joiner Kit<br><span>從入門，到專業。</span></h1>
   <p>一站式新人入門指南。從入職準備、工作工具，到業務基礎及常用資源，讓你快速找到需要的資訊。</p>
   <div class="nj-actions">
@@ -33,5 +33,5 @@ outline: false
 </div>
 
 ::: warning 內容狀態
-V1.0 是**公開版指南框架**。未經核實的公司政策、聯絡資料、系統登入網址及產品文件不會放在公開網站。
+**V1.0.1 公開培訓版**已包括90天學習路線、模擬考、虛擬個案與售後服務教材；練習記錄只存放在目前瀏覽器。未經核實的公司政策、系統登入網址及非公開文件不會放在本網站。
 :::

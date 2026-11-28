@@ -1,5 +1,7 @@
 # New Joiner Kit
 
+**公開網站版本：V1.0.1**（2026-11-29）
+
 公開版新人入門指南，採用 VitePress，部署於 GitHub Pages：
 https://tarycheung.github.io/new-joiner-kit/
 
@@ -20,7 +22,7 @@ npm run docs:dev
 4. 在 GitHub Repository → Settings → Pages → Build and deployment → Source，選擇 **GitHub Actions**。
 5. 合併後由 `.github/workflows/deploy.yml` 自動發佈。
 
-VitePress 設定了 `base: '/new-joiner-kit/'`。
+VitePress 設定了 `base: '/new-joiner-kit/'`。GitHub Pages 正式版本僅由 `docs/` 內的 VitePress 文件構建，舊單頁 HTML 原型已移除。
 
 **資料安全：** 本 Repository 為公開內容，嚴禁提交客戶私隱、公司內部合約、佣金表、憑證及未批准公開的內部資料。
 

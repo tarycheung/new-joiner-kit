@@ -1,6 +1,6 @@
 // Shared read-only dashboard adapter for existing local-only training tools.
 // It NEVER writes, migrates or deletes the source tools' localStorage keys.
-import { roadmapTasks, roadmapWeeks } from './90-day-plan'
+import { roadmapTasks, roadmapWeeks, roadmapWeekIndexForDay } from './90-day-plan'
 import { practiceQuestions as paper1Questions } from './paper1-questions'
 import { practiceQuestions as paper3Questions } from './paper3-questions'
 import { trainingScenarios } from './first-client-scenarios'
@@ -83,8 +83,9 @@ function roadmapOverview(store: StorageReader, now: Date): RoadmapOverview {
   const done = new Set(Object.entries(checked).filter(([id,v])=>validIds.has(id)&&v===true).map(([id])=>id))
   const startDate = validDate(saved?.startDate)
   const todayDay = dayNumber(startDate,now)
-  const index = todayDay === null ? Math.max(0,roadmapWeeks.findIndex(w=>w.tasks.some(t=>!done.has(t.id)))) :
-    Math.max(0,Math.min(12, Math.floor((Math.max(1,todayDay)-1)/7)))
+  const index = todayDay === null
+    ? Math.max(0, roadmapWeeks.findIndex(w => w.tasks.some(t => !done.has(t.id))))
+    : roadmapWeekIndexForDay(todayDay)
   const week = roadmapWeeks[index] || roadmapWeeks[0]
   const current = week.tasks.find(t=>!done.has(t.id))
   const fallback = roadmapWeeks.flatMap(w=>w.tasks.map(t=>({week:w,task:t}))).find(x=>!done.has(x.task.id))

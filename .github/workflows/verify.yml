@@ -82,3 +82,5 @@ jobs:
           node scripts/test_service_replies.mjs
       - name: Verify Traditional Chinese official source preference
         run: python3 scripts/verify_source_language.py
+      - name: Verify V1.0.1 release consistency and 90-day task IDs
+        run: python3 scripts/verify_release_consistency.py
