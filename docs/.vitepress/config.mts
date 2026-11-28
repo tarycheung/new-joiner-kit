@@ -13,12 +13,15 @@ export default defineConfig({
     nav: [
       { text: '首頁', link: '/' },
       { text: '開始使用', link: '/start' },
-      { text: '卷三模擬考', link: '/iiqe-paper3' },
+      { text: '考牌練習', items: [
+        { text: '卷一｜保險原理及實務', link: '/iiqe-paper1' },
+        { text: '卷三｜長期保險', link: '/iiqe-paper3' }
+      ] },
       { text: '常見問題', link: '/faq' },
       { text: '內部資料', link: '/internal' }
     ],
     sidebar: [
-      { text: '快速開始', items: [{ text: '新人必讀 START HERE', link: '/start' }, { text: '考牌及入職', link: '/onboarding' }, { text: '卷三線上模擬考', link: '/iiqe-paper3' }] },
+      { text: '快速開始', items: [{ text: '新人必讀 START HERE', link: '/start' }, { text: '考牌及入職', link: '/onboarding' }, { text: '卷一線上模擬考', link: '/iiqe-paper1' }, { text: '卷三線上模擬考', link: '/iiqe-paper3' }] },
       { text: '工作準備', items: [{ text: '工作設備與 APP', link: '/apps' }, { text: '公司系統', link: '/systems' }] },
       { text: '業務入門', items: [{ text: '津貼、佣金及業績', link: '/income' }, { text: '產品分類入門', link: '/products' }, { text: '投保及保單服務', link: '/workflow' }] },
       { text: '日常資源', items: [{ text: '合規及風險管理', link: '/compliance' }, { text: '常用資源', link: '/resources' }, { text: '常見問題 FAQ', link: '/faq' }, { text: '內部資料入口', link: '/internal' }] }
