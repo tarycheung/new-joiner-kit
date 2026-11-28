@@ -57,3 +57,10 @@ jobs:
           grep -q '我再考慮一下' docs/.vitepress/dist/objection-roleplay.html
           grep -q '保險會不會拒賠' docs/.vitepress/dist/objection-roleplay.html
           python3 -c 'from pathlib import Path; s=Path("docs/.vitepress/theme/data/objection-cases.ts").read_text(); assert s.count(chr(34)+"title"+chr(34)) >= 8; assert s.count(chr(34)+"question"+chr(34)) == 24; assert s.count(chr(34)+"feedback"+chr(34)) == 72'
+      - name: Verify learning dashboard integration
+        run: |
+          test -f docs/.vitepress/dist/dashboard.html
+          grep -q '新人學習總覽 Dashboard' docs/.vitepress/dist/dashboard.html
+          grep -q '我的學習進度' docs/.vitepress/dist/dashboard.html
+          grep -q 'LearningDashboard' docs/.vitepress/theme/index.ts
+          node scripts/test_learning_dashboard.mjs
