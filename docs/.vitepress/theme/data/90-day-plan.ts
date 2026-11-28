@@ -90,8 +90,8 @@ export const roadmapWeeks: RoadmapWeek[] = [
       {
         "id": "w3t2",
         "title": "學習 FNA 的提問邏輯",
-        "detail": "能解釋保障目標、收入、現有保障與供款能力的關係。",
-        "href": "/products"
+        "detail": "透過虛構客戶練習開放式提問、收入、保障與供款能力的探索。",
+        "href": "/fna-interview"
       },
       {
         "id": "w3t3",
@@ -150,8 +150,8 @@ export const roadmapWeeks: RoadmapWeek[] = [
       {
         "id": "w5t1",
         "title": "練習 FNA 案例訪談",
-        "detail": "使用虛構個案了解預算、家庭責任、保障缺口和風險承受。",
-        "href": "/first-client-simulation"
+        "detail": "完成八回合虛擬面談，整理已知資料、風險及仍待查核的缺口。",
+        "href": "/fna-interview"
       },
       {
         "id": "w5t2",

@@ -22,6 +22,7 @@ outline: false
   <a href="/new-joiner-kit/products" class="nj-card"><span>📚</span><strong>產品入門與需求配對</strong><p>六大保險類別、三個模擬個案及七天學習路線。</p></a>
   <a href="/new-joiner-kit/90-day-plan" class="nj-card"><span>📅</span><strong>新人30／60／90天計劃</strong><p>13週52項任務、進度追蹤及主管階段驗收。</p></a>
   <a href="/new-joiner-kit/mentor-review" class="nj-card"><span>📋</span><strong>主管帶教與能力驗收</strong><p>每週1對1輔導、七項能力評估及階段學習回顧。</p></a>
+  <a href="/new-joiner-kit/fna-interview" class="nj-card"><span>🗣️</span><strong>首次面談與 FNA 實戰</strong><p>3個虛構客戶、8回合提問與面談資料缺口檢討。</p></a>
   <a href="/new-joiner-kit/first-client-simulation" class="nj-card"><span>🧑‍💼</span><strong>虛擬客戶首單演練</strong><p>三個情境、十關決策、100分制回饋與錯題解析。</p></a>
   <a href="/new-joiner-kit/iiqe-paper1" class="nj-card"><span>🧩</span><strong>卷一線上模擬考</strong><p>75 題／120 分鐘模擬、七章練習與錯題重練。</p></a>
   <a href="/new-joiner-kit/iiqe-paper3" class="nj-card"><span>🧠</span><strong>卷三線上模擬考</strong><p>50 題限時模擬、按章練習、答案解析與錯題回顧。</p></a>
