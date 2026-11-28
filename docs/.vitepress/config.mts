@@ -13,13 +13,14 @@ export default defineConfig({
     nav: [
       { text: '首頁', link: '/' },
       { text: '開始使用', link: '/start' },
-      { text: '常見問題', link: '/faq' }
+      { text: '常見問題', link: '/faq' },
+      { text: '內部資料', link: '/internal' }
     ],
     sidebar: [
       { text: '快速開始', items: [{ text: '新人必讀 START HERE', link: '/start' }, { text: '考牌及入職', link: '/onboarding' }] },
       { text: '工作準備', items: [{ text: '工作設備與 APP', link: '/apps' }, { text: '公司系統', link: '/systems' }] },
       { text: '業務入門', items: [{ text: '津貼、佣金及業績', link: '/income' }, { text: '產品分類入門', link: '/products' }, { text: '投保及保單服務', link: '/workflow' }] },
-      { text: '日常資源', items: [{ text: '合規及風險管理', link: '/compliance' }, { text: '常用資源', link: '/resources' }, { text: '常見問題 FAQ', link: '/faq' }] }
+      { text: '日常資源', items: [{ text: '合規及風險管理', link: '/compliance' }, { text: '常用資源', link: '/resources' }, { text: '常見問題 FAQ', link: '/faq' }, { text: '內部資料入口', link: '/internal' }] }
     ],
     search: { provider: 'local', options: { translations: { button: { buttonText: '搜尋指南', buttonAriaLabel: '搜尋指南' }, modal: { noResultsText: '沒有找到相關內容', resetButtonTitle: '清除搜尋', footer: { selectText: '選取', navigateText: '切換', closeText: '關閉' } } } } },
     outline: { label: '本頁目錄', level: [2, 3] },
