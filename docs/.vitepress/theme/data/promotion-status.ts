@@ -16,6 +16,6 @@ export function promotionStatus(today:string,startDate:string|null,endDate:strin
   if(startDate&&today<startDate)return 'upcoming'
   return daysUntil(today,endDate)<=7?'ending':'current'
 }
-export function requiresSourceReview(today:string,lastReviewed:string,maxDays=14):boolean{
+export function requiresSourceReview(today:string,lastReviewed:string,maxDays=30):boolean{
   return daysUntil(lastReviewed,today)>maxDays
 }
