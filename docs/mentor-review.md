@@ -93,3 +93,8 @@ outline: [2, 3]
 與 [90天培訓進度表](/90-day-plan) 及 [首單虛擬客戶演練](/first-client-simulation) 配合使用：新人先學習與練習，主管每週觀察、示範及反饋，於第30、60、90天分別作能力檢討。
 
 正式持牌、CPD、公司訓練及業務操守要求，請參照 [保監局保險中介人監管資料](https://www.ia.org.hk/tc/supervision/reg_ins_intermediaries/regulatory_instruments.html) 及公司最新授權文件。
+
+
+## 首單實戰延伸學習
+
+[首單實戰操作指南](/first-case-playbook)：來港準備、銀行開戶、合規繳費、簽單檢查表及首三單陪跑。此為補充教材，不新增或重置既有學習進度。

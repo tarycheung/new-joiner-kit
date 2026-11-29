@@ -144,3 +144,8 @@ FNA 面談、虛擬首單、異議處理及售後服務會分別安排在**後�
 官方參考：[保監局持牌人資格及考試要求](https://www.ia.org.hk/tc/supervision/reg_ins_intermediaries/insurance_intermediaries_qualifying_examination.html) · [持續專業培訓 CPD](https://www.ia.org.hk/tc/supervision/reg_ins_intermediaries/cpd.html) · [保險中介人監管規則](https://www.ia.org.hk/tc/supervision/reg_ins_intermediaries/regulatory_instruments.html) · [PEAK IIQE](https://www.peak.edu.hk/exam/en/iiqe)。
 
 待日後取得並核對可合法使用的公司內部文件，再在**私人知識庫**加入真正的培訓平台、指定課程、負責部門、入職津貼、評核及個人授權程序。
+
+
+## 首單實戰延伸學習
+
+[首單實戰操作指南](/first-case-playbook)：來港準備、銀行開戶、合規繳費、簽單檢查表及首三單陪跑。此為補充教材，不新增或重置既有學習進度。
