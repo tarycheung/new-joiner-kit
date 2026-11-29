@@ -49,10 +49,10 @@ function statusName(o:Offer){
         <div><strong>{{data.offers.length}}</strong><span>已編製參考公告</span></div>
       </div>
       <div class="promo-dates">
-        <span>資料最後人工核對：<strong>{{data.lastReviewed}}</strong></span>
+        <span>宏利官網優惠總覽核對：<strong>{{data.lastReviewed}}</strong></span>
         <span>判斷日期（香港時間）：<strong>{{today}}</strong></span>
       </div>
-      <p v-if="stale" class="promo-stale" role="status">距離上次人工核實已超過14天。即使卡片日期尚未結束，也須先查看宏利官網及當期正式條款；本頁不會自動同步官方網站。</p>
+      <p v-if="stale" class="promo-stale" role="status">距離上次人工核實已超過30天。即使卡片日期尚未結束，也須先查看宏利官網及當期正式條款；本頁不會自動同步官方網站。</p>
     </div>
 
     <div class="promo-main">
