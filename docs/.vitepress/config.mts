@@ -4,7 +4,7 @@ export default defineConfig({
   lang: 'zh-Hant',
   title: 'New Joiner Kit',
   description: '新人入門指南 · 從入門，到專業',
-  base: '/new-joiner-kit/',
+  base: '/',
   cleanUrls: true,
   lastUpdated: true,
   markdown: {

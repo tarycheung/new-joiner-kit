@@ -9,29 +9,29 @@ outline: false
   <h1>New Joiner Kit<br><span>從入門，到專業。</span></h1>
   <p>一站式新人入門指南。從入職準備、工作工具，到業務基礎及常用資源，讓你快速找到需要的資訊。</p>
   <div class="nj-actions">
-    <a class="nj-button nj-primary" href="/new-joiner-kit/dashboard">查看我的學習進度</a>
-    <a class="nj-button nj-secondary" href="/new-joiner-kit/start">新人必讀</a>
+    <a class="nj-button nj-primary" href="/dashboard">查看我的學習進度</a>
+    <a class="nj-button nj-secondary" href="/start">新人必讀</a>
   </div>
 </div>
 
 <div class="nj-features">
-  <a href="/new-joiner-kit/dashboard" class="nj-card"><span>📊</span><strong>新人學習總覽 Dashboard</strong><p>90天學習進度、IIQE練習、FNA、首單及異議演練的統一入口。</p></a>
-  <a href="/new-joiner-kit/start" class="nj-card"><span>🧭</span><strong>新人必讀</strong><p>從入職前到第一週，先了解應該準備甚麼。</p></a>
-  <a href="/new-joiner-kit/onboarding" class="nj-card"><span>📝</span><strong>考牌與入職</strong><p>考牌、牌照及入職流程的基礎指引。</p></a>
-  <a href="/new-joiner-kit/apps" class="nj-card"><span>💻</span><strong>工作工具</strong><p>日常設備、APP、帳戶及系統準備。</p></a>
-  <a href="/new-joiner-kit/promotions" class="nj-card"><span>📣</span><strong>最新產品優惠與推廣</strong><p>官方公開優惠、到期提醒及繁體中文資料來源；不包含內部折扣。</p></a>
-  <a href="/new-joiner-kit/products" class="nj-card"><span>📚</span><strong>產品入門與需求配對</strong><p>六大保險類別、三個模擬個案及七天學習路線。</p></a>
-  <a href="/new-joiner-kit/90-day-plan" class="nj-card"><span>📅</span><strong>新人30／60／90天計劃</strong><p>13週52項任務、進度追蹤及主管階段驗收。</p></a>
-  <a href="/new-joiner-kit/mentor-review" class="nj-card"><span>📋</span><strong>主管帶教與能力驗收</strong><p>每週1對1輔導、七項能力評估及階段學習回顧。</p></a>
-  <a href="/new-joiner-kit/objection-roleplay" class="nj-card"><span>💬</span><strong>客戶異議與溝通演練</strong><p>8種客戶疑問、3回合對話及合規風險回饋。</p></a>
-  <a href="/new-joiner-kit/fna-interview" class="nj-card"><span>🗣️</span><strong>首次面談與 FNA 實戰</strong><p>3個虛構客戶、8回合提問與面談資料缺口檢討。</p></a>
-  <a href="/new-joiner-kit/service-faq" class="nj-card"><span>📝</span><strong>服務問題與回覆範例</strong><p>18個常見客戶問題、搜尋分類、教學回覆與官方核實要點。</p></a>
-  <a href="/new-joiner-kit/policy-service" class="nj-card"><span>🗂️</span><strong>保單交付後與續保服務</strong><p>交付、續期保費、資料變更、提款、索償和投訴處理。</p></a>
-  <a href="/new-joiner-kit/first-case-playbook" class="nj-card"><span>🧭</span><strong>首單實戰操作指南</strong><p>來港接待、銀行開戶、合規繳費、簽單清單及首三單陪跑。</p></a>
-  <a href="/new-joiner-kit/first-client-simulation" class="nj-card"><span>🧑‍💼</span><strong>虛擬客戶首單演練</strong><p>三個情境、十關決策、100分制回饋與錯題解析。</p></a>
-  <a href="/new-joiner-kit/iiqe-paper1" class="nj-card"><span>🧩</span><strong>卷一線上模擬考</strong><p>75 題／120 分鐘模擬、七章練習與錯題重練。</p></a>
-  <a href="/new-joiner-kit/iiqe-paper3" class="nj-card"><span>🧠</span><strong>卷三線上模擬考</strong><p>50 題限時模擬、按章練習、答案解析與錯題回顧。</p></a>
-  <a href="/new-joiner-kit/compliance" class="nj-card"><span>🛡️</span><strong>合規與服務</strong><p>明白基本合規原則及保單服務流程。</p></a>
+  <a href="/dashboard" class="nj-card"><span>📊</span><strong>新人學習總覽 Dashboard</strong><p>90天學習進度、IIQE練習、FNA、首單及異議演練的統一入口。</p></a>
+  <a href="/start" class="nj-card"><span>🧭</span><strong>新人必讀</strong><p>從入職前到第一週，先了解應該準備甚麼。</p></a>
+  <a href="/onboarding" class="nj-card"><span>📝</span><strong>考牌與入職</strong><p>考牌、牌照及入職流程的基礎指引。</p></a>
+  <a href="/apps" class="nj-card"><span>💻</span><strong>工作工具</strong><p>日常設備、APP、帳戶及系統準備。</p></a>
+  <a href="/promotions" class="nj-card"><span>📣</span><strong>最新產品優惠與推廣</strong><p>官方公開優惠、到期提醒及繁體中文資料來源；不包含內部折扣。</p></a>
+  <a href="/products" class="nj-card"><span>📚</span><strong>產品入門與需求配對</strong><p>六大保險類別、三個模擬個案及七天學習路線。</p></a>
+  <a href="/90-day-plan" class="nj-card"><span>📅</span><strong>新人30／60／90天計劃</strong><p>13週52項任務、進度追蹤及主管階段驗收。</p></a>
+  <a href="/mentor-review" class="nj-card"><span>📋</span><strong>主管帶教與能力驗收</strong><p>每週1對1輔導、七項能力評估及階段學習回顧。</p></a>
+  <a href="/objection-roleplay" class="nj-card"><span>💬</span><strong>客戶異議與溝通演練</strong><p>8種客戶疑問、3回合對話及合規風險回饋。</p></a>
+  <a href="/fna-interview" class="nj-card"><span>🗣️</span><strong>首次面談與 FNA 實戰</strong><p>3個虛構客戶、8回合提問與面談資料缺口檢討。</p></a>
+  <a href="/service-faq" class="nj-card"><span>📝</span><strong>服務問題與回覆範例</strong><p>18個常見客戶問題、搜尋分類、教學回覆與官方核實要點。</p></a>
+  <a href="/policy-service" class="nj-card"><span>🗂️</span><strong>保單交付後與續保服務</strong><p>交付、續期保費、資料變更、提款、索償和投訴處理。</p></a>
+  <a href="/first-case-playbook" class="nj-card"><span>🧭</span><strong>首單實戰操作指南</strong><p>來港接待、銀行開戶、合規繳費、簽單清單及首三單陪跑。</p></a>
+  <a href="/first-client-simulation" class="nj-card"><span>🧑‍💼</span><strong>虛擬客戶首單演練</strong><p>三個情境、十關決策、100分制回饋與錯題解析。</p></a>
+  <a href="/iiqe-paper1" class="nj-card"><span>🧩</span><strong>卷一線上模擬考</strong><p>75 題／120 分鐘模擬、七章練習與錯題重練。</p></a>
+  <a href="/iiqe-paper3" class="nj-card"><span>🧠</span><strong>卷三線上模擬考</strong><p>50 題限時模擬、按章練習、答案解析與錯題回顧。</p></a>
+  <a href="/compliance" class="nj-card"><span>🛡️</span><strong>合規與服務</strong><p>明白基本合規原則及保單服務流程。</p></a>
 </div>
 
 ::: warning 內容狀態
