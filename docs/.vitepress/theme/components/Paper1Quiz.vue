@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
+import QuestionBankView from './QuestionBankView.vue'
 import { practiceQuestions as originalQuestions, chapterNames, type PracticeQuestion } from '../data/paper1-questions'
 
 type Mode = 'full' | 'quick' | 'chapter'
-const props = defineProps<{ importedQuestions?: PracticeQuestion[] }>()
-const practiceQuestions = props.importedQuestions ?? originalQuestions
-const isCompanyBank = Boolean(props.importedQuestions)
+const props = defineProps<{ companyBank?: { edition: string; questions: PracticeQuestion[] } }>()
+const practiceQuestions = props.companyBank?.questions ?? originalQuestions
+const isCompanyBank = Boolean(props.companyBank)
 type RecordAnswer = Record<string, number>
 const mode = ref<Mode>('full')
 const chapter = ref(1)
@@ -18,7 +19,9 @@ const index = ref(0)
 const deadline = ref(0)
 const remaining = ref(0)
 const reviewWrongOnly = ref(false)
-const storageKey = 'new-joiner-paper1-mock-v1'
+const storageKey = props.companyBank
+  ? `new-joiner-paper1-company-${props.companyBank.edition}`
+  : 'new-joiner-paper1-mock-v1'
 let timer: ReturnType<typeof setInterval> | undefined
 
 function shuffle<T>(items: T[]): T[] {
@@ -45,7 +48,7 @@ const wrongIds = computed(() => questions.value.filter(q => answers.value[q.id] 
 const progress = computed(() => questions.value.length ? (answeredCount.value / questions.value.length) * 100 : 0)
 
 function save() {
-  if (isCompanyBank || typeof window === 'undefined') return
+  if (typeof window === 'undefined') return
   try {
     window.localStorage.setItem(storageKey, JSON.stringify({
       mode: mode.value, chapter: chapter.value, active: active.value, finished: finished.value,
@@ -147,7 +150,6 @@ function retryWrong() {
   startWithIds(wrongIds.value, Math.max(10, Math.round(wrongIds.value.length * 1.5)))
 }
 onMounted(() => {
-  if (isCompanyBank) return
   try {
     const item = window.localStorage.getItem(storageKey)
     if (item) {
@@ -173,12 +175,13 @@ onUnmounted(stopTimer)
 </script>
 
 <template>
+  <QuestionBankView :questions="practiceQuestions" :chapters="chapterNames" :in-exam="active && !finished">
   <div class="paper1-wrap">
     <div v-if="!active" class="paper1-setup">
       <div class="paper1-intro">
         <span class="paper1-kicker">IIQE · PAPER I</span>
         <h2>保險原理及實務｜線上模擬考</h2>
-        <p v-if="isCompanyBank">已匯入 <strong>{{ practiceQuestions.length }} 題</strong>公司模擬練習。作答及題目只在此分頁使用。</p>
+        <p v-if="isCompanyBank">教材 {{ props.companyBank?.edition }} 版，共 <strong>{{ practiceQuestions.length }} 題</strong>。選擇練習方式即可開始。</p>
         <p v-else>按七章主題練習，支援計時、選項作答、自動評分、錯題回顧。題庫共 <strong>{{ practiceQuestions.length }} 題</strong>原創練習。全卷模擬按章隨機抽題。</p>
       </div>
       <div class="paper1-modes">
@@ -198,7 +201,7 @@ onUnmounted(stopTimer)
         <div><strong>70%</strong><span>正式合格標準</span></div>
       </div>
       <button class="paper1-main-btn" type="button" @click="start">開始 {{ mode === 'full' ? '全卷模擬考' : '練習' }}</button>
-      <p v-if="!isCompanyBank" class="paper1-small">答題進度只保存在本機瀏覽器；中途關閉再開啟可恢復，計時不會暫停。答案於交卷後顯示。</p>
+      <p class="paper1-small">答題進度只保存在本機瀏覽器；中途關閉再開啟可恢復，計時不會暫停。答案於交卷後顯示。</p>
     </div>
 
     <div v-else class="paper1-exam">
@@ -260,6 +263,7 @@ onUnmounted(stopTimer)
       </div>
     </div>
   </div>
+  </QuestionBankView>
 </template>
 
 <style scoped>
