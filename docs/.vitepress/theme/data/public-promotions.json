@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "lastReviewed": "2026-11-29",
+  "lastReviewed": "2026-11-30",
   "officialHub": "https://www.manulife.com.hk/zh-hk/individual/promotions/latest-customer-offers.html",
-  "sourceNote": "各項公告直接連結宏利官網對應官方 PDF；文件可能被網站營運方更新，請開啟後核對文件實際顯示的推廣日期、版本及條款，再確認當期資格。",
+  "sourceNote": "2026-11-30 已按宏利香港公開優惠總覽覆核活動日期、概要及產品索引；直接連結的官方 PDF 版本或顯示日期可能與總覽不同。請打開 PDF 核實實際條款，若有不一致須向公司確認正式適用版本，不能把日期標示當作優惠已獲核准或必定可申請。",
   "offers": [
     {
       "id": "q4-savings",
@@ -21,7 +21,7 @@
       "featured": false,
       "notes": "以當期正式優惠單張核對適用產品及保費折扣，不以本頁推斷實際優惠。",
       "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/savings-retirement.pdf",
-      "reviewedAt": "2026-11-29",
+      "reviewedAt": "2026-11-30",
       "region": "香港／適用司法管轄區",
       "kind": "official-public"
     },
@@ -31,16 +31,20 @@
       "title": "指定危疾保險計劃限時優惠",
       "summary": "宏利官網列出多款指定危疾保險計劃的保費優惠，實際計劃、保費期及條件須核實。",
       "products": [
+        "宏健守護危疾入息保險計劃",
+        "宏伴護航危疾入息保險計劃",
         "活耀人生危疾保險計劃 PRO",
         "活耀人生危疾保險計劃2",
-        "守護無間危疾保險計劃"
+        "活耀人生危疾保險計劃2（加強版）",
+        "守護無間危疾保險計劃",
+        "守護無間危疾保險計劃（保寶未來）"
       ],
       "startDate": null,
       "endDate": "2026-12-31",
       "featured": false,
       "notes": "不可將優惠當作危疾保障的賠償或承保保證。",
       "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/critical-illness.pdf",
-      "reviewedAt": "2026-11-29",
+      "reviewedAt": "2026-11-30",
       "region": "香港／適用司法管轄區",
       "kind": "official-public"
     },
@@ -52,14 +56,15 @@
       "products": [
         "宏利全護航自願醫保靈活計劃",
         "宏利晉悅自願醫保靈活計劃",
-        "宏利晉逸自願醫保附加保障"
+        "宏利晉逸自願醫保附加保障",
+        "倍康醫療加保計劃"
       ],
       "startDate": null,
       "endDate": "2026-12-31",
       "featured": false,
       "notes": "保障、等候期、除外及自付額以正式產品條款為準。",
       "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/medical.pdf",
-      "reviewedAt": "2026-11-29",
+      "reviewedAt": "2026-11-30",
       "region": "香港／適用司法管轄區",
       "kind": "official-public"
     },
@@ -77,7 +82,7 @@
       "featured": false,
       "notes": "產品是否適合客戶須先完成財務需要分析。",
       "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/life.pdf",
-      "reviewedAt": "2026-11-29",
+      "reviewedAt": "2026-11-30",
       "region": "香港／適用司法管轄區",
       "kind": "official-public"
     },
@@ -95,7 +100,7 @@
       "featured": true,
       "notes": "只適用符合條款的組合、繳費期及申請；兩個百分比不能直接加成所有保單的優惠。",
       "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/cross-sell-combos.pdf",
-      "reviewedAt": "2026-11-29",
+      "reviewedAt": "2026-11-30",
       "region": "香港／適用司法管轄區",
       "kind": "official-public"
     },
@@ -105,14 +110,17 @@
       "title": "5年繳儲蓄計劃：預繳4年保費推廣",
       "summary": "按宏利當前官網介紹，符合條件的美元合資格儲蓄計劃提前繳付4個保單年度保費，可享高達連續4年每年5.5%的保證利息（涉及額外指定計劃條件）。",
       "products": [
-        "指定5年繳美元儲蓄保險"
+        "宏摯傳承保險計劃",
+        "宏摯家傳承保險計劃",
+        "宏浚傳承保險計劃",
+        "赤霞珠終身壽險保險計劃2"
       ],
       "startDate": "2026-10-27",
       "endDate": "2026-12-31",
       "featured": true,
       "notes": "此利息指合資格提前繳付保費的推廣安排，不是保單總回報率或保單保證IRR；須核對門檻和指定組合。",
       "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/4-year-advanced-premium.pdf",
-      "reviewedAt": "2026-11-29",
+      "reviewedAt": "2026-11-30",
       "region": "香港／適用司法管轄區",
       "kind": "official-public"
     },
@@ -122,14 +130,16 @@
       "title": "2／3年繳儲蓄計劃：預繳保費推廣",
       "summary": "官網列出符合條件的美元2年／3年繳儲蓄計劃，提前繳付保費可享高達連續2年每年4.5%保證利息。",
       "products": [
-        "指定美元儲蓄保險（2／3年繳）"
+        "宏摯傳承保險計劃",
+        "宏摯家傳承保險計劃",
+        "宏浚傳承保險計劃"
       ],
       "startDate": "2026-10-27",
       "endDate": "2026-12-31",
       "featured": false,
       "notes": "優惠利息與保單現金價值、保證IRR及實際回本年數並非同一概念。",
       "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/apc.pdf",
-      "reviewedAt": "2026-11-29",
+      "reviewedAt": "2026-11-30",
       "region": "香港／適用司法管轄區",
       "kind": "official-public"
     },
@@ -146,7 +156,7 @@
       "featured": false,
       "notes": "需確認優惠券是否持有、有效、適用計劃及能否與其他優惠合用；部分官方PDF檔案顯示舊日期，使用前須索取最新版。",
       "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/heartfelt-sharing-coupon.pdf",
-      "reviewedAt": "2026-11-29",
+      "reviewedAt": "2026-11-30",
       "region": "香港／適用司法管轄區",
       "kind": "official-public"
     },
@@ -156,14 +166,20 @@
       "title": "合資格申請尊享一次多種癌症檢測",
       "summary": "符合指定保險計劃及保費要求的客戶，可按官方推廣條款獲一次指定多種癌症檢測服務。",
       "products": [
-        "合資格指定保險計劃"
+        "盈傳創富保險計劃3",
+        "盈傳創富保險計劃3 - 優選版",
+        "宏瑞終身即期年金保險計劃",
+        "財摯宏耀保險計劃",
+        "宏摯家傳承保險計劃",
+        "宏摯傳承保險計劃",
+        "宏浚傳承保險計劃"
       ],
       "startDate": "2026-10-27",
       "endDate": "2026-12-31",
       "featured": false,
       "notes": "服務範圍及資格須按當期單張核對；不應推定檢測結果或其醫療效用。",
       "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/guardant-health-mcd-offer.pdf",
-      "reviewedAt": "2026-11-29",
+      "reviewedAt": "2026-11-30",
       "region": "香港／適用司法管轄區",
       "kind": "official-public"
     },
@@ -180,7 +196,7 @@
       "featured": true,
       "notes": "『高達25%』有指定繳費期和優惠安排，並非所有方案均享相同比例；稅務安排須另核對。",
       "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/manuleisure-deferred-annuity.pdf",
-      "reviewedAt": "2026-11-29",
+      "reviewedAt": "2026-11-30",
       "region": "香港／適用司法管轄區",
       "kind": "official-public"
     },
@@ -195,9 +211,9 @@
       "startDate": "2026-11-03",
       "endDate": "2026-11-30",
       "featured": true,
-      "notes": "優惠折扣不等於保單年化收益率；這項優惠將於2026年11月30日到期。",
+      "notes": "此優惠截至2026年11月30日；優惠折扣不等於保單年化收益率，是否接受申請以正式文件及公司安排為準。",
       "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/harvest-saver-single-premium-3-year-maturity.pdf",
-      "reviewedAt": "2026-11-29",
+      "reviewedAt": "2026-11-30",
       "region": "香港／適用司法管轄區",
       "kind": "official-public"
     },
@@ -215,7 +231,7 @@
       "featured": false,
       "notes": "不可承諾所有客戶可獲較低保費率或核保批准。",
       "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/wiop3-one-class-upgrade.pdf",
-      "reviewedAt": "2026-11-29",
+      "reviewedAt": "2026-11-30",
       "region": "香港／適用司法管轄區",
       "kind": "official-public"
     },
@@ -232,7 +248,7 @@
       "featured": false,
       "notes": "受保人居住地與合法銷售地域必須符合規定；不能因此推論可於中國內地推銷或招攬。",
       "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/thankful-care-residential-loading-discount.pdf",
-      "reviewedAt": "2026-11-29",
+      "reviewedAt": "2026-11-30",
       "region": "香港／適用司法管轄區",
       "kind": "official-public"
     },
@@ -242,14 +258,17 @@
       "title": "指定產品免費一般稅務諮詢／備用信託服務",
       "summary": "符合指定計劃及條件的投保人士，可獲一次一小時一般稅務諮詢或備用信託設立服務（按推廣條款）。",
       "products": [
-        "指定人壽及儲蓄保險計劃"
+        "盈傳創富保險計劃3",
+        "盈傳創富保險計劃3 - 優選版",
+        "財摯宏耀保險計劃",
+        "宏摯家傳承保險計劃"
       ],
       "startDate": "2026-07-20",
       "endDate": "2026-12-31",
       "featured": false,
       "notes": "不代表本網站提供稅務或法律意見；資格與服務條件須核對官方文件。",
       "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/tax-trust.pdf",
-      "reviewedAt": "2026-11-29",
+      "reviewedAt": "2026-11-30",
       "region": "香港／適用司法管轄區",
       "kind": "official-public"
     }
