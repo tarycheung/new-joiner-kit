@@ -88,9 +88,8 @@ function statusName(o:Offer){
             <span>截至：<strong>{{formatDate(o.endDate)}}</strong></span>
           </div>
           <p class="promo-caution"><strong>核實重點：</strong>{{o.notes}}</p>
-          <p v-if="o.flyerDateNote" class="promo-flyer-alert" role="note"><strong>⚠ 單張日期與官網總覽不一致：</strong>{{o.flyerDateNote}}。此 PDF 可能是舊版，僅供識別及歷史參考，<strong>不可用於現行報價或優惠承諾</strong>。</p>
-          <a class="promo-source" :href="o.sourceUrl" target="_blank" rel="noopener noreferrer">{{o.flyerDateNote?'開啟對應官方優惠 PDF（舊版參考） ↗':'開啟對應官方優惠 PDF ↗'}}</a>
-          <a class="promo-latest" :href="data.officialHub" target="_blank" rel="noopener noreferrer">核對現行活動及最新官方總覽 ↗</a>
+          <a class="promo-source" :href="o.sourceUrl" target="_blank" rel="noopener noreferrer">開啟對應宏利官方優惠 PDF ↗</a>
+          <a class="promo-latest" :href="data.officialHub" target="_blank" rel="noopener noreferrer">查閱宏利優惠總覽 ↗</a>
           <small>人工核對 {{o.reviewedAt}} · 官方公開資料索引 · 並非正式報價</small>
         </article>
       </div>
@@ -99,7 +98,7 @@ function statusName(o:Offer){
         <p>如需了解最新活動，請直接查看宏利官方繁體中文推廣頁。</p>
         <button type="button" @click="reset">顯示所有期間內公告</button>
       </div>
-      <p class="promo-footnote">網站僅按香港日期比對所載活動起止日，<strong>不是即時優惠有效性查詢</strong>；「期間內」不代表公司仍接受申請、所有客戶均合資格或最新 PDF 已完成更新。不要將本頁的推廣利息當作保單 IRR、提款收益或保證回報。</p>
+      <p class="promo-footnote">請開啟 PDF 後直接核對文件實際版本及活動期限；網站僅按香港日期比對所載活動起止日，<strong>不是即時優惠有效性查詢</strong>；「期間內」不代表公司仍接受申請、所有客戶均合資格或最新 PDF 已完成更新。不要將本頁的推廣利息當作保單 IRR、提款收益或保證回報。</p>
     </div>
   </div>
 </template>
@@ -149,7 +148,6 @@ function statusName(o:Offer){
 .promo-meta strong{color:var(--vp-c-text-1)}
 .promo-caution{margin:0;font-size:12px;line-height:1.7;color:var(--vp-c-text-2);flex:1}
 .promo-caution strong{color:var(--vp-c-text-1)}
-.promo-flyer-alert{font-size:12px;line-height:1.7;color:var(--vp-c-text-1);background:var(--vp-c-warning-soft);border-left:3px solid var(--vp-c-warning-1);border-radius:5px;padding:10px;margin:0}
 .promo-latest{font-size:11px;font-weight:700;color:var(--vp-c-brand-1);text-align:center;text-decoration:underline;text-underline-offset:3px}
 .promo-source{display:block;text-align:center;border:1px solid var(--vp-c-brand-1);border-radius:8px;color:var(--vp-c-brand-1);padding:9px 11px;font-weight:750;font-size:12px;text-decoration:none}
 .promo-card>small{font-size:10px;color:var(--vp-c-text-3)}
