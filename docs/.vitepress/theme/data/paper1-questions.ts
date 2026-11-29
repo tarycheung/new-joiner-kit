@@ -16,6 +16,8 @@ export interface PracticeQuestion {
   options: string[]
   answer: number
   explanation: string
+  sourceNumber?: number
+  pageNumber?: number
 }
 export const chapterNames = [
   '風險與保險',
@@ -28,7 +30,7 @@ export const chapterNames = [
 ]
 const groups: DraftQuestion[][] = [chapter1, chapter2, chapter3, chapter4, chapter5, chapter6, chapter7]
 export const chapterQuestionCounts = groups.map(g => g.length)
-const expectedCounts = [10, 12, 22, 9, 6, 9, 7]
+const expectedCounts = [14, 16, 26, 13, 10, 13, 11]
 if (chapterQuestionCounts.some((n, i) => n !== expectedCounts[i])) {
   throw Error('Unexpected Paper I question count by chapter')
 }
@@ -65,4 +67,3 @@ function reorder(raw: DraftQuestion, chapter: number, idx: number): PracticeQues
 }
 
 export const practiceQuestions: PracticeQuestion[] = groups.flatMap((group, c) => group.map((draft, i) => reorder(draft, c, i)))
-if (practiceQuestions.length !== 75) throw Error('Paper I must contain exactly 75 original practice questions')

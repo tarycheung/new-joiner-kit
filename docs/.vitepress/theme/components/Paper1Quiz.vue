@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { practiceQuestions, chapterNames, type PracticeQuestion } from '../data/paper1-questions'
+import { practiceQuestions as originalQuestions, chapterNames, type PracticeQuestion } from '../data/paper1-questions'
 
 type Mode = 'full' | 'quick' | 'chapter'
+const props = defineProps<{ importedQuestions?: PracticeQuestion[] }>()
+const practiceQuestions = props.importedQuestions ?? originalQuestions
+const isCompanyBank = Boolean(props.importedQuestions)
 type RecordAnswer = Record<string, number>
 const mode = ref<Mode>('full')
 const chapter = ref(1)
@@ -42,7 +45,7 @@ const wrongIds = computed(() => questions.value.filter(q => answers.value[q.id] 
 const progress = computed(() => questions.value.length ? (answeredCount.value / questions.value.length) * 100 : 0)
 
 function save() {
-  if (typeof window === 'undefined') return
+  if (isCompanyBank || typeof window === 'undefined') return
   try {
     window.localStorage.setItem(storageKey, JSON.stringify({
       mode: mode.value, chapter: chapter.value, active: active.value, finished: finished.value,
@@ -80,11 +83,19 @@ function startWithIds(ids: string[], minutes: number) {
   startTimer()
   save()
 }
+const fullExamChapterCounts = isCompanyBank ? [9, 12, 22, 7, 4, 16, 5] : [10, 12, 22, 9, 6, 9, 7]
+
 function start() {
   let ids: string[]
-  if (mode.value === 'full') ids = practiceQuestions.map(q => q.id)
-  else if (mode.value === 'chapter') ids = practiceQuestions.filter(q => q.chapter === chapter.value).map(q => q.id)
-  else ids = chapterNames.flatMap((_, i) => shuffle(practiceQuestions.filter(q => q.chapter === i + 1)).slice(0, [2, 2, 5, 2, 1, 2, 1][i]).map(q => q.id))
+  if (mode.value === 'chapter') {
+    const chapterQuestions = practiceQuestions.filter(q => q.chapter === chapter.value)
+    ids = (isCompanyBank ? shuffle(chapterQuestions).slice(0, 20) : chapterQuestions).map(q => q.id)
+  } else {
+    const chapterCounts = mode.value === 'full' ? fullExamChapterCounts : [2, 2, 5, 2, 1, 2, 1]
+    ids = chapterCounts.flatMap((count, i) =>
+      shuffle(practiceQuestions.filter(q => q.chapter === i + 1)).slice(0, count).map(q => q.id)
+    )
+  }
   startWithIds(ids, mode.value === 'full' ? 120 : mode.value === 'quick' ? 25 : Math.max(10, Math.ceil(ids.length * 1.6)))
 }
 function answer(optionIndex: number) {
@@ -136,6 +147,7 @@ function retryWrong() {
   startWithIds(wrongIds.value, Math.max(10, Math.round(wrongIds.value.length * 1.5)))
 }
 onMounted(() => {
+  if (isCompanyBank) return
   try {
     const item = window.localStorage.getItem(storageKey)
     if (item) {
@@ -164,18 +176,19 @@ onUnmounted(stopTimer)
   <div class="paper1-wrap">
     <div v-if="!active" class="paper1-setup">
       <div class="paper1-intro">
-        <span class="paper1-kicker">IIQE · PAPER III</span>
+        <span class="paper1-kicker">IIQE · PAPER I</span>
         <h2>保險原理及實務｜線上模擬考</h2>
-        <p>按五章主題練習，支援計時、選項作答、自動評分、錯題回顧。所有題目均為原創練習，<strong>不是官方真題</strong>。</p>
+        <p v-if="isCompanyBank">已匯入 <strong>{{ practiceQuestions.length }} 題</strong>公司模擬練習。作答及題目只在此分頁使用。</p>
+        <p v-else>按七章主題練習，支援計時、選項作答、自動評分、錯題回顧。題庫共 <strong>{{ practiceQuestions.length }} 題</strong>原創練習。全卷模擬按章隨機抽題。</p>
       </div>
       <div class="paper1-modes">
         <label :class="{ picked: mode === 'full' }"><input v-model="mode" type="radio" value="full"><strong>全卷模擬</strong><small>75 題 · 120 分鐘</small></label>
         <label :class="{ picked: mode === 'quick' }"><input v-model="mode" type="radio" value="quick"><strong>快速練習</strong><small>15 題 · 25 分鐘</small></label>
-        <label :class="{ picked: mode === 'chapter' }"><input v-model="mode" type="radio" value="chapter"><strong>按章練習</strong><small>6–22 題 · 按題量計時</small></label>
+        <label :class="{ picked: mode === 'chapter' }"><input v-model="mode" type="radio" value="chapter"><strong>按章練習</strong><small>{{ isCompanyBank ? '20 題 · 按章抽題' : '10–26 題 · 按題量計時' }}</small></label>
       </div>
       <div v-if="mode === 'chapter'" class="paper1-chapter">
-        <label for="p3-chapter">選擇章節</label>
-        <select id="p3-chapter" v-model.number="chapter">
+        <label :for="isCompanyBank ? 'p1-company-chapter' : 'p1-chapter'">選擇章節</label>
+        <select :id="isCompanyBank ? 'p1-company-chapter' : 'p1-chapter'" v-model.number="chapter">
           <option v-for="(name, i) in chapterNames" :key="i" :value="i+1">第{{ i+1 }}章｜{{ name }}</option>
         </select>
       </div>
@@ -185,7 +198,7 @@ onUnmounted(stopTimer)
         <div><strong>70%</strong><span>正式合格標準</span></div>
       </div>
       <button class="paper1-main-btn" type="button" @click="start">開始 {{ mode === 'full' ? '全卷模擬考' : '練習' }}</button>
-      <p class="paper1-small">答題進度只保存在本機瀏覽器；中途關閉再開啟可恢復，計時不會暫停。答案於交卷後顯示。</p>
+      <p v-if="!isCompanyBank" class="paper1-small">答題進度只保存在本機瀏覽器；中途關閉再開啟可恢復，計時不會暫停。答案於交卷後顯示。</p>
     </div>
 
     <div v-else class="paper1-exam">
@@ -231,6 +244,7 @@ onUnmounted(stopTimer)
         <div v-if="finished" class="paper1-explain">
           <strong>正確答案：{{ String.fromCharCode(65 + current.answer) }}</strong>
           <p>{{ current.explanation }}</p>
+          <small v-if="current.pageNumber">原始 PDF 第 {{ current.pageNumber }} 頁 · 第 {{ current.sourceNumber }} 題</small>
         </div>
       </div>
       <div class="paper1-controls">
@@ -252,6 +266,7 @@ onUnmounted(stopTimer)
 .paper1-wrap{margin:20px 0 34px;border:1px solid var(--vp-c-divider);border-radius:16px;background:var(--vp-c-bg);overflow:hidden;color:var(--vp-c-text-1)}
 .paper1-setup,.paper1-exam{padding:26px}
 .paper1-intro{background:var(--vp-c-bg-soft);margin:-26px -26px 24px;padding:25px 26px;border-bottom:1px solid var(--vp-c-divider)}
+.paper1-question h3,.paper1-explain p{white-space:pre-line}
 .paper1-kicker{display:block;color:var(--vp-c-brand-1);font-weight:750;font-size:11px;letter-spacing:.09em;margin-bottom:6px}
 .paper1-intro h2{border:0;padding:0;margin:0 0 9px;font-size:24px}
 .paper1-intro p,.paper1-result p{margin:0;font-size:14px;color:var(--vp-c-text-2);line-height:1.65}

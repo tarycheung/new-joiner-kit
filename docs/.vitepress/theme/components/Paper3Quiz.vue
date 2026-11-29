@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { practiceQuestions, chapterNames, type PracticeQuestion } from '../data/paper3-questions'
+import { practiceQuestions as originalQuestions, chapterNames, type PracticeQuestion } from '../data/paper3-questions'
 
 type Mode = 'full' | 'quick' | 'chapter'
+const props = defineProps<{ importedQuestions?: PracticeQuestion[] }>()
+const practiceQuestions = props.importedQuestions ?? originalQuestions
+const isCompanyBank = Boolean(props.importedQuestions)
 type RecordAnswer = Record<string, number>
 const mode = ref<Mode>('full')
 const chapter = ref(1)
@@ -42,7 +45,7 @@ const wrongIds = computed(() => questions.value.filter(q => answers.value[q.id] 
 const progress = computed(() => questions.value.length ? (answeredCount.value / questions.value.length) * 100 : 0)
 
 function save() {
-  if (typeof window === 'undefined') return
+  if (isCompanyBank || typeof window === 'undefined') return
   try {
     window.localStorage.setItem(storageKey, JSON.stringify({
       mode: mode.value, chapter: chapter.value, active: active.value, finished: finished.value,
@@ -80,11 +83,19 @@ function startWithIds(ids: string[], minutes: number) {
   startTimer()
   save()
 }
+const fullExamChapterCounts = [5, 10, 12, 12, 11]
+
 function start() {
   let ids: string[]
-  if (mode.value === 'full') ids = practiceQuestions.map(q => q.id)
-  else if (mode.value === 'chapter') ids = practiceQuestions.filter(q => q.chapter === chapter.value).map(q => q.id)
-  else ids = [1, 2, 3, 4, 5].flatMap(n => shuffle(practiceQuestions.filter(q => q.chapter === n)).slice(0, 2).map(q => q.id))
+  if (mode.value === 'chapter') {
+    const chapterQuestions = practiceQuestions.filter(q => q.chapter === chapter.value)
+    ids = (isCompanyBank ? shuffle(chapterQuestions).slice(0, 20) : chapterQuestions).map(q => q.id)
+  } else {
+    const chapterCounts = mode.value === 'full' ? fullExamChapterCounts : [2, 2, 2, 2, 2]
+    ids = chapterCounts.flatMap((count, i) =>
+      shuffle(practiceQuestions.filter(q => q.chapter === i + 1)).slice(0, count).map(q => q.id)
+    )
+  }
   startWithIds(ids, mode.value === 'full' ? 75 : mode.value === 'quick' ? 15 : 30)
 }
 function answer(optionIndex: number) {
@@ -136,6 +147,7 @@ function retryWrong() {
   startWithIds(wrongIds.value, Math.max(10, Math.round(wrongIds.value.length * 1.5)))
 }
 onMounted(() => {
+  if (isCompanyBank) return
   try {
     const item = window.localStorage.getItem(storageKey)
     if (item) {
@@ -166,16 +178,17 @@ onUnmounted(stopTimer)
       <div class="paper3-intro">
         <span class="paper3-kicker">IIQE · PAPER III</span>
         <h2>長期保險｜線上模擬考</h2>
-        <p>按五章主題練習，支援計時、選項作答、自動評分、錯題回顧。所有題目均為原創練習，<strong>不是官方真題</strong>。</p>
+        <p v-if="isCompanyBank">已匯入 <strong>{{ practiceQuestions.length }} 題</strong>公司模擬練習。作答及題目只在此分頁使用。</p>
+        <p v-else>按五章主題練習，支援計時、選項作答、自動評分、錯題回顧。題庫共 <strong>{{ practiceQuestions.length }} 題</strong>原創練習。全卷模擬按章隨機抽題。</p>
       </div>
       <div class="paper3-modes">
         <label :class="{ picked: mode === 'full' }"><input v-model="mode" type="radio" value="full"><strong>全卷模擬</strong><small>50 題 · 75 分鐘</small></label>
         <label :class="{ picked: mode === 'quick' }"><input v-model="mode" type="radio" value="quick"><strong>快速練習</strong><small>10 題 · 15 分鐘</small></label>
-        <label :class="{ picked: mode === 'chapter' }"><input v-model="mode" type="radio" value="chapter"><strong>按章練習</strong><small>5–12 題 · 30 分鐘</small></label>
+        <label :class="{ picked: mode === 'chapter' }"><input v-model="mode" type="radio" value="chapter"><strong>按章練習</strong><small>{{ isCompanyBank ? '20 題 · 按章抽題' : '9–16 題 · 30 分鐘' }}</small></label>
       </div>
       <div v-if="mode === 'chapter'" class="paper3-chapter">
-        <label for="p3-chapter">選擇章節</label>
-        <select id="p3-chapter" v-model.number="chapter">
+        <label :for="isCompanyBank ? 'p3-company-chapter' : 'p3-chapter'">選擇章節</label>
+        <select :id="isCompanyBank ? 'p3-company-chapter' : 'p3-chapter'" v-model.number="chapter">
           <option v-for="(name, i) in chapterNames" :key="i" :value="i+1">第{{ i+1 }}章｜{{ name }}</option>
         </select>
       </div>
@@ -185,7 +198,7 @@ onUnmounted(stopTimer)
         <div><strong>70%</strong><span>正式合格標準</span></div>
       </div>
       <button class="paper3-main-btn" type="button" @click="start">開始 {{ mode === 'full' ? '全卷模擬考' : '練習' }}</button>
-      <p class="paper3-small">答題進度只保存在本機瀏覽器；中途關閉再開啟可恢復，計時不會暫停。答案於交卷後顯示。</p>
+      <p v-if="!isCompanyBank" class="paper3-small">答題進度只保存在本機瀏覽器；中途關閉再開啟可恢復，計時不會暫停。答案於交卷後顯示。</p>
     </div>
 
     <div v-else class="paper3-exam">
@@ -231,6 +244,7 @@ onUnmounted(stopTimer)
         <div v-if="finished" class="paper3-explain">
           <strong>正確答案：{{ String.fromCharCode(65 + current.answer) }}</strong>
           <p>{{ current.explanation }}</p>
+          <small v-if="current.pageNumber">原始 PDF 第 {{ current.pageNumber }} 頁 · 第 {{ current.sourceNumber }} 題</small>
         </div>
       </div>
       <div class="paper3-controls">
@@ -252,6 +266,7 @@ onUnmounted(stopTimer)
 .paper3-wrap{margin:20px 0 34px;border:1px solid var(--vp-c-divider);border-radius:16px;background:var(--vp-c-bg);overflow:hidden;color:var(--vp-c-text-1)}
 .paper3-setup,.paper3-exam{padding:26px}
 .paper3-intro{background:var(--vp-c-bg-soft);margin:-26px -26px 24px;padding:25px 26px;border-bottom:1px solid var(--vp-c-divider)}
+.paper3-question h3,.paper3-explain p{white-space:pre-line}
 .paper3-kicker{display:block;color:var(--vp-c-brand-1);font-weight:750;font-size:11px;letter-spacing:.09em;margin-bottom:6px}
 .paper3-intro h2{border:0;padding:0;margin:0 0 9px;font-size:24px}
 .paper3-intro p,.paper3-result p{margin:0;font-size:14px;color:var(--vp-c-text-2);line-height:1.65}
