@@ -3,7 +3,7 @@
 **公開網站版本：V1.0.1**（2026-11-29）
 
 公開版新人入門指南，採用 VitePress，部署於 GitHub Pages：
-https://tarycheung.github.io/new-joiner-kit/
+https://join.tarycheung.com/
 
 ## 本地使用
 
@@ -22,7 +22,7 @@ npm run docs:dev
 4. 在 GitHub Repository → Settings → Pages → Build and deployment → Source，選擇 **GitHub Actions**。
 5. 合併後由 `.github/workflows/deploy.yml` 自動發佈。
 
-VitePress 設定了 `base: '/new-joiner-kit/'`。GitHub Pages 正式版本僅由 `docs/` 內的 VitePress 文件構建，舊單頁 HTML 原型已移除。
+VitePress 已設定 `base: '/'` 以供自訂網域 `join.tarycheung.com` 使用。GitHub Pages 的自訂網域須在 Repository → Settings → Pages 填寫 `join.tarycheung.com`；DNS 建立 `join` CNAME 指向 `tarycheung.github.io`。本專案透過 GitHub Actions 發布，不需要另建 CNAME 檔案。網站正式版本僅由 `docs/` 構建。\n\nDNS 驗證與 HTTPS 憑證準備完成前，勿假設自訂網域已可安全使用；必要時在 GitHub Pages 勾選 Enforce HTTPS。
 
 **資料安全：** 本 Repository 為公開內容，嚴禁提交客戶私隱、公司內部合約、佣金表、憑證及未批准公開的內部資料。
 
