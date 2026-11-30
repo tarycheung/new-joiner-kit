@@ -31,7 +31,7 @@ outline: false
   <a href="/first-client-simulation" class="nj-card"><span>🧑‍💼</span><strong>虛擬客戶首單演練</strong><p>三個情境、十關決策、100分制回饋與錯題解析。</p></a>
   <a href="/iiqe-paper1" class="nj-card"><span>🧩</span><strong>卷一線上模擬練習</strong><p>75 題／120 分鐘模擬、七章練習與錯題重練。</p></a>
   <a href="/iiqe-paper3" class="nj-card"><span>🧠</span><strong>卷三線上模擬練習</strong><p>50 題限時模擬、按章練習、答案解析與錯題回顧。</p></a>
-  <a href="/iiqe-paper5" class="nj-card"><span>📈</span><strong>卷五｜投資相連長期保險</strong><p>30 題原創公開練習、五個主題、限時作答與錯題回顧。</p></a>
+  <a href="/iiqe-paper5" class="nj-card"><span>📈</span><strong>卷五｜投資相連長期保險</strong><p>宏利公司題庫723題＋30題原創練習、限時作答與錯題回顧。</p></a>
   <a href="/compliance" class="nj-card"><span>🛡️</span><strong>合規與服務</strong><p>明白基本合規原則及保單服務流程。</p></a>
 </div>
 
