@@ -61,7 +61,7 @@ for (const question of raw) {
 // Exclude conflicting answers from the public quiz rather than choosing
 // one source silently. They can be investigated against the source PDF.
 const conflictBases = new Set([...byStemAndChoices].filter(([, answers]) => answers.size > 1).map(([key]) => key))
-const questions = [...byExact].filter(([key]) => {
+const questions = [...byExact].filter(([, value]) => {
   const stem = normalize(value.question)
   const choices = value.options.map(normalize)
   const baseKey = stem + '|' + [...choices].sort().join('|')
