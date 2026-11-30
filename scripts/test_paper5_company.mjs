@@ -17,9 +17,9 @@ try {
   assert.equal(bank.edition, 'ML-P5-2025-01', 'Preserve existing learner record key')
   assert.equal(audit.imported, 1610)
   assert.equal(audit.excludedMalformed, 12)
-  assert.equal(audit.duplicatesRemoved, 121)
+  assert.equal(audit.duplicatesRemoved, 141)
   assert.equal(audit.answerConflictGroups, 0)
-  assert.equal(audit.available, 1477)
+  assert.equal(audit.available, 1457)
   assert.equal(bank.questions.length, audit.available)
   const norm = s => String(s).normalize('NFKC')
     .replace(/[\s\u200b\u200c\u200d\u3000，。！？：；、「」『』（）()《》·•_\-—–]/g, '')
@@ -36,8 +36,7 @@ try {
     assert.equal(q.options.length, 4, q.id)
     assert.ok(q.options.every(x => x.trim().length >= 2), q.id)
     assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4, q.id)
-    const key = norm(q.question) + '|' +
-      q.options.map(norm).sort().join('|') + '|' + norm(q.options[q.answer])
+    const key = norm(q.question) + '|' + norm(q.options[q.answer])
     assert.ok(!exact.has(key), 'Duplicate question + options + correct answer: ' + q.id)
     exact.add(key)
   }
