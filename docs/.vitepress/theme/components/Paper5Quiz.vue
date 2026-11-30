@@ -187,18 +187,18 @@ onUnmounted(stopTimer)
       <div class="paper5-modes">
         <label :class="{ picked: mode === 'full' }"><input v-model="mode" type="radio" value="full"><strong>全卷模擬</strong><small>30 題 · 45 分鐘</small></label>
         <label :class="{ picked: mode === 'quick' }"><input v-model="mode" type="radio" value="quick"><strong>快速練習</strong><small>10 題 · 15 分鐘</small></label>
-        <label :class="{ picked: mode === 'chapter' }"><input v-model="mode" type="radio" value="chapter"><strong>按章練習</strong><small>{{ isCompanyBank ? '20 題 · 按章抽題' : '9–16 題 · 30 分鐘' }}</small></label>
+        <label :class="{ picked: mode === 'chapter' }"><input v-model="mode" type="radio" value="chapter"><strong>按章練習</strong><small>{{ isCompanyBank ? '20 題 · 按章抽題' : '6 題 · 20 分鐘' }}</small></label>
       </div>
       <div v-if="mode === 'chapter'" class="paper5-chapter">
-        <label :for="isCompanyBank ? 'p3-company-chapter' : 'p3-chapter'">選擇章節</label>
-        <select :id="isCompanyBank ? 'p3-company-chapter' : 'p3-chapter'" v-model.number="chapter">
+        <label :for="isCompanyBank ? 'p5-company-chapter' : 'p5-chapter'">選擇章節</label>
+        <select :id="isCompanyBank ? 'p5-company-chapter' : 'p5-chapter'" v-model.number="chapter">
           <option v-for="(name, i) in chapterNames" :key="i" :value="i+1">第{{ i+1 }}章｜{{ name }}</option>
         </select>
       </div>
       <div class="paper5-exam-info">
         <div><strong>30</strong><span>本模組全卷題數</span></div>
         <div><strong>45 分鐘</strong><span>本模組全卷時限</span></div>
-        <div><strong>70%</strong><span>正式合格標準</span></div>
+        <div><strong>70%</strong><span>練習參考目標</span></div>
       </div>
       <button class="paper5-main-btn" type="button" @click="start">開始 {{ mode === 'full' ? '全卷模擬考' : '練習' }}</button>
       <p class="paper5-small">答題進度只保存在本機瀏覽器；中途關閉再開啟可恢復，計時不會暫停。答案於交卷後顯示。</p>
