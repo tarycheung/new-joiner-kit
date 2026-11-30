@@ -21,7 +21,7 @@ const raw: PracticeQuestion[] = [
 ]
 
 // Ignore spacing and punctuation variations, but never infer that similar concepts
-// are the same question. Match the question text, all four choices AND correct answer.
+// are the same question. Match the question text AND its correct answer text; distractor variants can be duplicates.
 const normalize = (s: string) =>
   String(s || '').normalize('NFKC')
     .replace(/[\s\u200b\u200c\u200d\u3000，。！？：；、「」『』（）()《》·•_\-—–]/g, '')
@@ -47,7 +47,7 @@ for (const question of raw) {
   }
   const baseKey = stem + '|' + [...choices].sort().join('|')
   const correctText = choices[question.answer]
-  const exactKey = baseKey + '|' + correctText
+  const exactKey = stem + '|' + correctText
   const known = byStemAndChoices.get(baseKey) ?? new Set<string>()
   known.add(correctText)
   byStemAndChoices.set(baseKey, known)
@@ -62,8 +62,10 @@ for (const question of raw) {
 // one source silently. They can be investigated against the source PDF.
 const conflictBases = new Set([...byStemAndChoices].filter(([, answers]) => answers.size > 1).map(([key]) => key))
 const questions = [...byExact].filter(([key]) => {
-  const lastSep = key.lastIndexOf('|')
-  return !conflictBases.has(key.slice(0, lastSep))
+  const stem = normalize(value.question)
+  const choices = value.options.map(normalize)
+  const baseKey = stem + '|' + [...choices].sort().join('|')
+  return !conflictBases.has(baseKey)
 }).map(([, value]) => value)
 
 export const mergeAudit = {
