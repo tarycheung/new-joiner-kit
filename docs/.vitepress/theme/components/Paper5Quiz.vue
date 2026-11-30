@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import QuestionBankView from './QuestionBankView.vue'
-import { practiceQuestions as originalQuestions, chapterNames, type PracticeQuestion } from '../data/paper5-questions'
+import { practiceQuestions as originalQuestions, chapterNames as originalChapterNames, type PracticeQuestion } from '../data/paper5-questions'
 
 type Mode = 'full' | 'quick' | 'chapter'
 const props = defineProps<{ companyBank?: { edition: string; questions: PracticeQuestion[] } }>()
 const practiceQuestions = props.companyBank?.questions ?? originalQuestions
 const isCompanyBank = Boolean(props.companyBank)
+const chapterNames = isCompanyBank
+  ? ['投資相連長期保單簡介', '投資', '投資資產', '投資相連長期保單', '香港的規管架構']
+  : originalChapterNames
 type RecordAnswer = Record<string, number>
 const mode = ref<Mode>('full')
 const chapter = ref(1)
@@ -86,7 +89,7 @@ function startWithIds(ids: string[], minutes: number) {
   startTimer()
   save()
 }
-const fullExamChapterCounts = [6, 6, 6, 6, 6]
+const fullExamChapterCounts = isCompanyBank ? [5, 12, 16, 12, 5] : [6, 6, 6, 6, 6]
 
 function start() {
   let ids: string[]
@@ -99,7 +102,7 @@ function start() {
       shuffle(practiceQuestions.filter(q => q.chapter === i + 1)).slice(0, count).map(q => q.id)
     )
   }
-  startWithIds(ids, mode.value === 'full' ? 45 : mode.value === 'quick' ? 15 : 20)
+  startWithIds(ids, mode.value === 'full' ? (isCompanyBank ? 75 : 45) : mode.value === 'quick' ? 15 : (isCompanyBank ? 30 : 20))
 }
 function answer(optionIndex: number) {
   if (finished.value || !current.value) return
@@ -181,13 +184,13 @@ onUnmounted(stopTimer)
       <div class="paper5-intro">
         <span class="paper5-kicker">IIQE · PAPER V</span>
         <h2>投資相連長期保險｜線上模擬練習</h2>
-        <p v-if="isCompanyBank">教材 {{ props.companyBank?.edition }} 版，共 <strong>{{ practiceQuestions.length }} 題</strong>。選擇練習方式即可開始。</p>
+        <p v-if="isCompanyBank">宏利教材 {{ props.companyBank?.edition }}，可用 <strong>{{ practiceQuestions.length }} 題</strong>。選擇練習方式即可開始。</p>
         <p v-else>按五章主題練習，支援計時、選項作答、自動評分、錯題回顧。題庫共 <strong>{{ practiceQuestions.length }} 題</strong>原創練習。全卷模擬按章隨機抽題。</p>
       </div>
       <div class="paper5-modes">
-        <label :class="{ picked: mode === 'full' }"><input v-model="mode" type="radio" value="full"><strong>全卷模擬</strong><small>30 題 · 45 分鐘</small></label>
+        <label :class="{ picked: mode === 'full' }"><input v-model="mode" type="radio" value="full"><strong>全卷模擬</strong><small>{{ isCompanyBank ? '50 題 · 75 分鐘' : '30 題 · 45 分鐘' }}</small></label>
         <label :class="{ picked: mode === 'quick' }"><input v-model="mode" type="radio" value="quick"><strong>快速練習</strong><small>10 題 · 15 分鐘</small></label>
-        <label :class="{ picked: mode === 'chapter' }"><input v-model="mode" type="radio" value="chapter"><strong>按章練習</strong><small>{{ isCompanyBank ? '20 題 · 按章抽題' : '6 題 · 20 分鐘' }}</small></label>
+        <label :class="{ picked: mode === 'chapter' }"><input v-model="mode" type="radio" value="chapter"><strong>按章練習</strong><small>{{ isCompanyBank ? '最多 20 題 · 30 分鐘' : '6 題 · 20 分鐘' }}</small></label>
       </div>
       <div v-if="mode === 'chapter'" class="paper5-chapter">
         <label :for="isCompanyBank ? 'p5-company-chapter' : 'p5-chapter'">選擇章節</label>
@@ -196,8 +199,8 @@ onUnmounted(stopTimer)
         </select>
       </div>
       <div class="paper5-exam-info">
-        <div><strong>30</strong><span>本模組全卷題數</span></div>
-        <div><strong>45 分鐘</strong><span>本模組全卷時限</span></div>
+        <div><strong>{{ isCompanyBank ? 50 : 30 }}</strong><span>本模組全卷題數</span></div>
+        <div><strong>{{ isCompanyBank ? '75 分鐘' : '45 分鐘' }}</strong><span>本模組全卷時限</span></div>
         <div><strong>70%</strong><span>練習參考目標</span></div>
       </div>
       <button class="paper5-main-btn" type="button" @click="start">開始 {{ mode === 'full' ? '全卷模擬練習' : '練習' }}</button>
@@ -247,7 +250,7 @@ onUnmounted(stopTimer)
         <div v-if="finished" class="paper5-explain">
           <strong>正確答案：{{ String.fromCharCode(65 + current.answer) }}</strong>
           <p>{{ current.explanation }}</p>
-          <small v-if="current.pageNumber">原始 PDF 第 {{ current.pageNumber }} 頁 · 第 {{ current.sourceNumber }} 題</small>
+          <small v-if="current.pageNumber">宏利來源 PDF 第 {{ current.pageNumber }} 頁 · 第 {{ current.sourceNumber }} 題</small>
         </div>
       </div>
       <div class="paper5-controls">
