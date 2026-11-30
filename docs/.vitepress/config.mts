@@ -48,9 +48,9 @@ export default defineConfig({
       { text: '最新產品優惠', link: '/promotions' },
       { text: '90天培訓計劃', link: '/90-day-plan' },
       { text: '考牌練習', items: [
-        { text: '卷一｜保險原理及實務', link: '/iiqe-paper1' },
-        { text: '卷三｜長期保險', link: '/iiqe-paper3' },
-        { text: '卷五｜投資相連長期保險', link: '/iiqe-paper5' }
+        { text: '卷一｜保險原理及實務模擬練習', link: '/iiqe-paper1' },
+        { text: '卷三｜長期保險模擬練習', link: '/iiqe-paper3' },
+        { text: '卷五｜投資相連長期保險模擬練習', link: '/iiqe-paper5' }
       ] },
       { text: '常見問題', link: '/faq' },
       { text: '內部資料', link: '/internal' }
@@ -69,8 +69,8 @@ export default defineConfig({
         collapsed: true,
         items: [
           { text: '考牌及入職指南', link: '/onboarding' },
-          { text: '卷一線上模擬考', link: '/iiqe-paper1' },
-          { text: '卷三線上模擬考', link: '/iiqe-paper3' },
+          { text: '卷一線上模擬練習', link: '/iiqe-paper1' },
+          { text: '卷三線上模擬練習', link: '/iiqe-paper3' },
           { text: '卷五線上模擬練習', link: '/iiqe-paper5' }
         ]
       },
