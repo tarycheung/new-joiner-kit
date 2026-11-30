@@ -22,7 +22,7 @@ try {
   assert.equal(audit.available, 1477)
   assert.equal(bank.questions.length, audit.available)
   const norm = s => String(s).normalize('NFKC')
-    .replace(/[\\s\\u200b\\u200c\\u200d\\u3000，。！？：；、「」『』（）()《》·•_\\-—–]/g, '')
+    .replace(/[\s\u200b\u200c\u200d\u3000，。！？：；、「」『』（）()《》·•_\-—–]/g, '')
     .toLowerCase()
   const ids = new Set()
   const exact = new Set()
