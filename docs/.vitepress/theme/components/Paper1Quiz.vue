@@ -180,7 +180,7 @@ onUnmounted(stopTimer)
     <div v-if="!active" class="paper1-setup">
       <div class="paper1-intro">
         <span class="paper1-kicker">IIQE · PAPER I</span>
-        <h2>保險原理及實務｜線上模擬考</h2>
+        <h2>保險原理及實務｜線上模擬練習</h2>
         <p v-if="isCompanyBank">教材 {{ props.companyBank?.edition }} 版，共 <strong>{{ practiceQuestions.length }} 題</strong>。選擇練習方式即可開始。</p>
         <p v-else>按七章主題練習，支援計時、選項作答、自動評分、錯題回顧。題庫共 <strong>{{ practiceQuestions.length }} 題</strong>原創練習。全卷模擬按章隨機抽題。</p>
       </div>
@@ -200,7 +200,7 @@ onUnmounted(stopTimer)
         <div><strong>120 分鐘</strong><span>正式考試時間</span></div>
         <div><strong>70%</strong><span>正式合格標準</span></div>
       </div>
-      <button class="paper1-main-btn" type="button" @click="start">開始 {{ mode === 'full' ? '全卷模擬考' : '練習' }}</button>
+      <button class="paper1-main-btn" type="button" @click="start">開始 {{ mode === 'full' ? '全卷模擬練習' : '練習' }}</button>
       <p class="paper1-small">答題進度只保存在本機瀏覽器；中途關閉再開啟可恢復，計時不會暫停。答案於交卷後顯示。</p>
     </div>
 
