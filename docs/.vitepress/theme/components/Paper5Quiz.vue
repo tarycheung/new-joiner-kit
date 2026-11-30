@@ -200,7 +200,7 @@ onUnmounted(stopTimer)
         <div><strong>45 分鐘</strong><span>本模組全卷時限</span></div>
         <div><strong>70%</strong><span>練習參考目標</span></div>
       </div>
-      <button class="paper5-main-btn" type="button" @click="start">開始 {{ mode === 'full' ? '全卷模擬考' : '練習' }}</button>
+      <button class="paper5-main-btn" type="button" @click="start">開始 {{ mode === 'full' ? '全卷模擬練習' : '練習' }}</button>
       <p class="paper5-small">答題進度只保存在本機瀏覽器；中途關閉再開啟可恢復，計時不會暫停。答案於交卷後顯示。</p>
     </div>
 
