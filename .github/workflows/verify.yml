@@ -14,6 +14,8 @@ jobs:
           node-version: '22'
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Verify merged Paper V company question bank
+        run: node scripts/test_paper5_company.mjs
       - name: Build docs
         run: npm run docs:build
       - name: Verify interactive checklist HTML
