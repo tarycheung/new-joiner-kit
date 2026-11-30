@@ -5,6 +5,12 @@
 公開版新人入門指南，採用 VitePress，部署於 GitHub Pages：
 https://join.tarycheung.com/
 
+## 維護公司模擬題庫
+
+[卷一 JSON](docs/.vitepress/theme/data/company-quiz/paper1.json) 和 [卷三 JSON](docs/.vitepress/theme/data/company-quiz/paper3.json) 是公司題庫的唯一資料來源。直接編輯相應檔案並合併到 `main`，網站會自動發布；線上模擬及即時背題共用同一份資料。
+
+修訂已有題目時請保留 `id`。四個選項按 A 至 D 排列，`answer` 依次填 0、1、2、3。例如正確答案為 C，請填 `"answer": 2`。新增題目時，請使用該卷內唯一的 `id`。
+
 ## 本地使用
 
 需要 Node.js 20+。
