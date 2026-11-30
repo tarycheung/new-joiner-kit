@@ -184,7 +184,7 @@ onUnmounted(stopTimer)
       <div class="paper5-intro">
         <span class="paper5-kicker">IIQE · PAPER V</span>
         <h2>投資相連長期保險｜線上模擬練習</h2>
-        <p v-if="isCompanyBank">宏利教材 {{ props.companyBank?.edition }}，可用 <strong>{{ practiceQuestions.length }} 題</strong>。選擇練習方式即可開始。</p>
+        <p v-if="isCompanyBank">合併公司題庫（{{ practiceQuestions.length }} 題）｜教材版本 {{ props.companyBank?.edition }}，可用 <strong>{{ practiceQuestions.length }} 題</strong>。選擇練習方式即可開始。</p>
         <p v-else>按五章主題練習，支援計時、選項作答、自動評分、錯題回顧。題庫共 <strong>{{ practiceQuestions.length }} 題</strong>原創練習。全卷模擬按章隨機抽題。</p>
       </div>
       <div class="paper5-modes">
@@ -250,7 +250,7 @@ onUnmounted(stopTimer)
         <div v-if="finished" class="paper5-explain">
           <strong>正確答案：{{ String.fromCharCode(65 + current.answer) }}</strong>
           <p>{{ current.explanation }}</p>
-          <small v-if="current.pageNumber">宏利來源 PDF 第 {{ current.pageNumber }} 頁 · 第 {{ current.sourceNumber }} 題</small>
+          <small v-if="current.pageNumber">來源 PDF 第 {{ current.pageNumber }} 頁 · 第 {{ current.sourceNumber }} 題</small>
         </div>
       </div>
       <div class="paper5-controls">
