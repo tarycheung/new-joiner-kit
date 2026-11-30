@@ -3,6 +3,7 @@
 import { roadmapTasks, roadmapWeeks, roadmapWeekIndexForDay } from './90-day-plan'
 import { practiceQuestions as paper1Questions } from './paper1-questions'
 import { practiceQuestions as paper3Questions } from './paper3-questions'
+import { practiceQuestions as paper5Questions } from './paper5-questions'
 import { trainingScenarios } from './first-client-scenarios'
 import { fnaCases, fnaSteps } from './fna-interviews'
 import { objectionCases } from './objection-cases'
@@ -102,12 +103,12 @@ function roadmapOverview(store: StorageReader, now: Date): RoadmapOverview {
     milestones:[30,60,90].map(day=>({day,date:datePlus(startDate,day)}))
   }
 }
-function readQuiz(store: StorageReader, paper:1|3): LearningModule {
-  const q = paper===1?paper1Questions:paper3Questions
+function readQuiz(store: StorageReader, paper:1|3|5): LearningModule {
+  const q = paper===1?paper1Questions:paper===3?paper3Questions:paper5Questions
   const saved=safeRead(store,'new-joiner-paper'+paper+'-mock-v1')
   const byId=new Map(q.map(x=>[x.id,x]))
   const ids: unknown = saved?.questionIds
-  const base={id:'paper'+paper,title:'IIQE 卷'+(paper===1?'一':'三')+'模擬練習',href:'/iiqe-paper'+paper,
+  const base={id:'paper'+paper,title:'IIQE 卷'+(paper===1?'一':paper===3?'三':'五')+'模擬練習',href:'/iiqe-paper'+paper,
     group:'考牌練習',description:'查看目前或最近一次模擬練習（非正式考試結果）'}
   if(!saved?.active || !Array.isArray(ids) || ids.length===0 || !ids.every(x=>typeof x==='string'&&byId.has(x))) {
     return {...base,state:'idle',detail:'尚無可讀取的本機練習',completed:0,total:0}
@@ -205,7 +206,7 @@ export function readLearningDashboard(store: StorageReader, now=new Date()):Dash
   const roadmap=roadmapOverview(store,now)
   const mentor=readMentor(store)
   const modules=[
-    readQuiz(store,1),readQuiz(store,3),readFna(store),
+    readQuiz(store,1),readQuiz(store,3),readQuiz(store,5),readFna(store),
     readFirstClient(store),readObjection(store),readService(store),mentor.module
   ]
   return {roadmap,modules,assessed:mentor.assessed,coachingAgenda:mentor.agenda,
