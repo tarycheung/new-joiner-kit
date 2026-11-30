@@ -184,7 +184,7 @@ onUnmounted(stopTimer)
       <div class="paper5-intro">
         <span class="paper5-kicker">IIQE · PAPER V</span>
         <h2>投資相連長期保險｜線上模擬練習</h2>
-        <p v-if="isCompanyBank">合併公司題庫（{{ practiceQuestions.length }} 題）｜教材版本 {{ props.companyBank?.edition }}，可用 <strong>{{ practiceQuestions.length }} 題</strong>。選擇練習方式即可開始。</p>
+        <p v-if="isCompanyBank">已合併多份來源並去重，共 <strong>{{ practiceQuestions.length }} 題</strong>。可按章學習、快速練習或限時模擬。</p>
         <p v-else>按五章主題練習，支援計時、選項作答、自動評分、錯題回顧。題庫共 <strong>{{ practiceQuestions.length }} 題</strong>原創練習。全卷模擬按章隨機抽題。</p>
       </div>
       <div class="paper5-modes">
