@@ -1,0 +1,134 @@
+<script setup lang="ts">
+import { ref, computed, onMounted } from 'vue'
+import { MANULIFE_RATE_URL, parseOfficialHtml, validRate, premiumHkd, type PremiumRate } from '../data/premium-exchange'
+
+const usdInput = ref('10000')
+const manualRateInput = ref('')
+const rate = ref<PremiumRate | null>(null)
+const source = ref<'official-live' | 'published-cache' | 'manual' | 'none'>('none')
+const loading = ref(false)
+const message = ref('正在確認官方保費匯率…')
+const requestAt = ref('')
+const reviewed = ref(false)
+const amount = computed(() => {
+  const n = Number(usdInput.value.replace(/,/g, ''))
+  return usdInput.value.trim() !== '' && Number.isFinite(n) && n >= 0 ? n : null
+})
+const usdRate = computed(() => source.value === 'manual' ? Number(manualRateInput.value) : rate.value?.usdToHkd)
+const validManual = computed(() => /^\\d+(?:\\.\\d{1,6})?$/.test(manualRateInput.value) && Number(manualRateInput.value) > 6 && Number(manualRateInput.value) < 10)
+const converted = computed(() => amount.value === null || !usdRate.value || (source.value === 'manual' && !validManual.value)
+  ? null : premiumHkd(amount.value, usdRate.value))
+const hkToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
+const isToday = computed(() => rate.value?.effectiveDate === hkToday())
+const money = (n: number) => n.toLocaleString('en-HK', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+const timestamp = (s: string) => new Date(s).toLocaleString('zh-HK', { timeZone: 'Asia/Hong_Kong', hour12: false })
+
+async function loadRate() {
+  if (loading.value) return
+  loading.value = true
+  rate.value = null; source.value = 'none'; reviewed.value = false
+  requestAt.value = new Date().toISOString()
+  message.value = '正向宏利官方頁面提取最新匯率…'
+  let officialError = ''
+  try {
+    // Direct official retrieval on every page opening and button refresh.
+    // The official server may restrict browser CORS. No third-party FX proxy is used.
+    const res = await fetch(MANULIFE_RATE_URL + '?_=' + Date.now(), { cache: 'no-store', mode: 'cors', signal: AbortSignal.timeout(9000) })
+    if (!res.ok) throw new Error('HTTP ' + res.status)
+    const extracted = parseOfficialHtml(await res.text())
+    if (extracted) {
+      rate.value = extracted; source.value = 'official-live'
+      message.value = '已從官方頁面提取並核對匯率；付款前仍請確認適用日期。'
+      loading.value = false
+      return
+    }
+    officialError = '官方頁面沒有可可靠識別的匯率及生效日期'
+  } catch {
+    officialError = '官方頁面限制跨網站讀取或暫時無法連線'
+  }
+  try {
+    // A last verified official snapshot, maintained by our server-side GitHub Actions.
+    const response = await fetch('/data/premium-exchange-rate.json?_=' + Date.now(), { cache: 'no-store', signal: AbortSignal.timeout(9000) })
+    if (response.ok) {
+      const snapshot = await response.json()
+      if (validRate(snapshot)) {
+        rate.value = snapshot; source.value = 'published-cache'
+        message.value = isToday.value
+          ? '使用已核實的官方日期匯率快照；這不是即時連線結果。'
+          : '只能取得較早的官方匯率快照；請核對當日匯率後再付款。'
+        loading.value = false
+        return
+      }
+    }
+  } catch { /* no previously verified snapshot */ }
+  message.value = officialError + '。目前無法自動確認官方 USD/HKD 保費匯率，請開啟官方網站查證後手動輸入。'
+  loading.value = false
+}
+function chooseManual() {
+  rate.value = null
+  source.value = 'manual'
+  message.value = '手動輸入：請從宏利官方保費匯率頁核對 USD→HKD 數值；此模式不代表已自動驗證。'
+}
+function confirmManual() {
+  if (!validManual.value) return
+  source.value = 'manual'; reviewed.value = true
+}
+onMounted(() => { void loadRate() })
+</script>
+
+<template>
+  <section class="premium-tool" aria-label="美元保費兌港幣計算器">
+    <div class="tool-head"><div>
+      <h2>美元保費 → 港幣計算器</h2>
+      <p>輸入美元保費，自動換算港幣供付款前參考。</p>
+    </div>
+      <button type="button" class="refresh-btn" :disabled="loading" @click="loadRate">
+        {{ loading ? '正在更新…' : '↻ 重新提取匯率' }}
+      </button>
+    </div>
+    <div class="input-grid">
+      <label>美元保費（USD）
+        <input v-model="usdInput" type="text" inputmode="decimal" autocomplete="off" placeholder="例如 10000" aria-label="美元保費金額"/>
+      </label>
+      <div class="exchange-rate">
+        <span>USD → HKD 保費匯率</span>
+        <strong>{{ source === 'manual' && validManual ? Number(manualRateInput).toFixed(4) : rate ? rate.usdToHkd.toFixed(4) : '尚未取得' }}</strong>
+        <small v-if="rate">官方生效日：{{ rate.effectiveDate }} <span v-if="!isToday" class="old">（非今日）</span></small>
+        <small v-if="source === 'manual'">手動輸入，未經自動驗證</small>
+      </div>
+    </div>
+    <div class="result" aria-live="polite">
+      <span>港幣參考金額（HKD）</span>
+      <strong>{{ converted === null ? '—' : 'HK$ ' + money(converted) }}</strong>
+      <small v-if="converted !== null">USD {{ amount === null ? '' : money(amount) }} × {{ usdRate }}</small>
+      <small v-else>待取得有效 USD/HKD 匯率與美元保費後顯示。</small>
+    </div>
+    <p class="status" role="status">{{ message }}</p>
+    <p v-if="rate" class="meta">資料取得時間（香港）：{{ timestamp(rate.retrievedAt) }}；目前使用{{ source === 'official-live' ? '即時網頁提取' : '上次核實的網站快照' }}。</p>
+    <div class="manual">
+      <button type="button" class="manual-toggle" @click="chooseManual">無法讀取？手動輸入官方匯率</button>
+      <div v-if="source === 'manual'" class="manual-input">
+        <label>1 USD = <input v-model="manualRateInput" inputmode="decimal" type="text" autocomplete="off" placeholder="請填入官方 USD/HKD 匯率"/> HKD</label>
+        <button type="button" :disabled="!validManual" @click="confirmManual">使用此匯率計算</button>
+      </div>
+    </div>
+    <p class="footnote">此工具不會向第三方傳送保費或客戶資料，亦不會把一般銀行即期匯率當成保費匯率。最終適用匯率依宏利收訖款項日期及正式確認為準；請勿僅憑本計算值安排付款。</p>
+    <p><a :href="MANULIFE_RATE_URL" target="_blank" rel="noopener noreferrer">查看宏利官方保費付款匯率 ↗</a></p>
+  </section>
+</template>
+
+<style scoped>
+.premium-tool{border:1px solid var(--vp-c-divider);border-radius:16px;padding:24px;margin:24px 0;background:var(--vp-c-bg)}
+.tool-head{display:flex;align-items:flex-start;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.tool-head h2{border:0;margin:0 0 7px;padding:0;font-size:22px}
+.tool-head p{margin:0;color:var(--vp-c-text-2);font-size:14px}
+button{cursor:pointer;border:1px solid var(--vp-c-divider);border-radius:9px;padding:10px 14px;background:var(--vp-c-bg-soft);color:var(--vp-c-text-1);font-weight:600}
+button:disabled{opacity:.55;cursor:not-allowed}.refresh-btn{border-color:var(--vp-c-brand-1);color:var(--vp-c-brand-1)}
+.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}.input-grid label{font-weight:600;display:flex;flex-direction:column;gap:8px}
+input{font:inherit;border:1px solid var(--vp-c-divider);border-radius:8px;background:var(--vp-c-bg);color:var(--vp-c-text-1);padding:12px;min-width:0;width:100%}
+.exchange-rate{background:var(--vp-c-bg-soft);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:5px}.exchange-rate span{font-size:13px;color:var(--vp-c-text-2)}.exchange-rate strong{font-size:22px}.exchange-rate small,.result small{font-size:12px;color:var(--vp-c-text-2)}.old{color:var(--vp-c-danger-1)}
+.result{background:var(--vp-c-bg-soft);border-radius:12px;padding:20px;margin-top:18px;display:flex;flex-direction:column;gap:6px}.result>span{font-size:13px;color:var(--vp-c-text-2)}.result strong{font-size:clamp(26px,5vw,36px);overflow-wrap:anywhere;color:var(--vp-c-brand-1)}
+.status{font-size:14px;line-height:1.65;margin:17px 0 8px}.meta,.footnote{font-size:12px;color:var(--vp-c-text-2);line-height:1.7}
+.manual{margin:16px 0}.manual-toggle{font-size:13px}.manual-input{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}.manual-input label{display:flex;align-items:center;gap:8px;font-size:13px}.manual-input input{width:140px;padding:8px}
+@media(max-width:620px){.input-grid{grid-template-columns:1fr}.premium-tool{padding:16px}.refresh-btn{width:100%}}
+</style>
