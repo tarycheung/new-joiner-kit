@@ -15,7 +15,7 @@ const amount = computed(() => {
   return usdInput.value.trim() !== '' && Number.isFinite(n) && n >= 0 ? n : null
 })
 const usdRate = computed(() => source.value === 'manual' ? Number(manualRateInput.value) : rate.value?.usdToHkd)
-const validManual = computed(() => /^\\d+(?:\\.\\d{1,6})?$/.test(manualRateInput.value) && Number(manualRateInput.value) > 6 && Number(manualRateInput.value) < 10)
+const validManual = computed(() => /^\d+(?:\.\d{1,6})?$/.test(manualRateInput.value) && Number(manualRateInput.value) > 6 && Number(manualRateInput.value) < 10)
 const converted = computed(() => amount.value === null || !usdRate.value || (source.value === 'manual' && !validManual.value)
   ? null : premiumHkd(amount.value, usdRate.value))
 const hkToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
