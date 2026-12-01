@@ -11,6 +11,7 @@ import LearningDashboard from './components/LearningDashboard.vue'
 import PolicyServiceTrainer from './components/PolicyServiceTrainer.vue'
 import ServiceReplyLibrary from './components/ServiceReplyLibrary.vue'
 import OfficialPromotions from './components/OfficialPromotions.vue'
+import PremiumCalculator from './components/PremiumCalculator.vue'
 import './custom.css'
 export default {
   extends: DefaultTheme,
@@ -27,5 +28,6 @@ export default {
     app.component('PolicyServiceTrainer', PolicyServiceTrainer)
     app.component('ServiceReplyLibrary', ServiceReplyLibrary)
     app.component('OfficialPromotions', OfficialPromotions)
+    app.component('PremiumCalculator', PremiumCalculator)
   }
 }
