@@ -1,0 +1,17 @@
+{
+  "id": "CS-002-A",
+  "category": "CS",
+  "title": "素材標題",
+  "description": "適用客戶及情境",
+  "image": "images/CS/example.webp",
+  "status": "draft",
+  "updated": "YYYY-MM-DD",
+  "expires": null,
+  "tags": [
+    "儲蓄"
+  ],
+  "script": "客戶溝通話術",
+  "notice": "非保證利益及優惠以正式文件為準。",
+  "source": "建議書或核准文件編號",
+  "imageReady": false
+}

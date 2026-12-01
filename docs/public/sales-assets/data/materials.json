@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "CS-001-A",
+      "category": "CS",
+      "title": "宏摯傳承｜年繳5萬美元 × 5年",
+      "description": "年繳 USD 50000，五年繳費，歷史方案演示",
+      "image": "images/CS/gs-50k-5y.webp",
+      "status": "approved",
+      "updated": "2026-12-01",
+      "expires": null,
+      "tags": [
+        "宏摯傳承",
+        "五年繳費",
+        "歷史案例"
+      ],
+      "script": "按客戶長期資金需要及負擔能力比較方案。",
+      "notice": "非保證利益及優惠以正式文件為準。",
+      "source": "用戶確認按建議書統計；原始建議書未獨立核對",
+      "imageReady": false
+    },
+    {
+      "id": "CS-001-B",
+      "category": "CS",
+      "title": "宏摯傳承｜年繳10萬美元 × 5年",
+      "description": "年繳 USD 100000，五年繳費，歷史方案演示",
+      "image": "images/CS/gs-100k-5y.webp",
+      "status": "approved",
+      "updated": "2026-12-01",
+      "expires": null,
+      "tags": [
+        "宏摯傳承",
+        "五年繳費",
+        "歷史案例"
+      ],
+      "script": "按客戶長期資金需要及負擔能力比較方案。",
+      "notice": "非保證利益及優惠以正式文件為準。",
+      "source": "用戶確認按建議書統計；原始建議書未獨立核對",
+      "imageReady": false
+    },
+    {
+      "id": "CS-001-C",
+      "category": "CS",
+      "title": "宏摯傳承｜年繳20萬美元 × 5年",
+      "description": "年繳 USD 200000，五年繳費，歷史方案演示",
+      "image": "images/CS/gs-200k-5y.webp",
+      "status": "approved",
+      "updated": "2026-12-01",
+      "expires": null,
+      "tags": [
+        "宏摯傳承",
+        "五年繳費",
+        "歷史案例"
+      ],
+      "script": "按客戶長期資金需要及負擔能力比較方案。",
+      "notice": "非保證利益及優惠以正式文件為準。",
+      "source": "用戶確認按建議書統計；原始建議書未獨立核對",
+      "imageReady": false
+    }
+  ]
+}

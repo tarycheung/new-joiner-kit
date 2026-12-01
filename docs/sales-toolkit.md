@@ -1,3 +1,7 @@
+<script setup>
+import SalesToolkit from './.vitepress/theme/components/SalesToolkit.vue'
+</script>
+
 # 銷售素材庫 Sales Toolkit
 
 新人學習及客戶溝通參考。產品資料以最新正式建議書及公司核准材料為準。
@@ -12,7 +16,7 @@
 | CS-001-B | 100,000 | 5年 | 500,000 | 8% / 8% | 484,000 |
 | CS-001-C | 200,000 | 5年 | 1,000,000 | 8% / 8% | 968,000 |
 
-原圖尚待上傳。
+<SalesToolkit />
 
 ## 理財理念｜FP-001 資金配置與儲蓄紀律
 
