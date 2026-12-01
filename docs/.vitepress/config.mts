@@ -46,6 +46,7 @@ export default defineConfig({
       { text: '開始使用', link: '/start' },
       { text: '學習總覽', link: '/dashboard' },
       { text: '最新產品優惠', link: '/promotions' },
+      { text: '銷售素材庫', link: '/sales-toolkit' },
       { text: '90天培訓計劃', link: '/90-day-plan' },
       { text: '考牌練習', items: [
         { text: '卷一｜保險原理及實務模擬練習', link: '/iiqe-paper1' },
@@ -123,7 +124,8 @@ export default defineConfig({
             collapsed: true,
             items: [
               { text: '保單管理｜保費計算及付款指引', link: '/policy-management' },
-              { text: '最新產品優惠（官方公開）', link: '/promotions' }
+              { text: '最新產品優惠（官方公開）', link: '/promotions' },
+              { text: '銷售素材庫', link: '/sales-toolkit' }
             ]
           }
         ]
