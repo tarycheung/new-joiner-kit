@@ -18,6 +18,8 @@ jobs:
         run: node scripts/test_paper5_company.mjs
       - name: Validate premium calculator and official-rate parsing
         run: node scripts/test_premium_exchange.mjs
+      - name: Verify Paper I and III introductions match question banks
+        run: node scripts/test_iiqe_intros.mjs
       - name: Build docs
         run: npm run docs:build
       - name: Verify interactive checklist HTML
