@@ -33,7 +33,7 @@ export function parseOfficialHtml(html: string, retrievedAt = new Date().toISOSt
   const dmy = plain.match(/(?:最後更新日期|更新日期|適用日期|生效日期|last updated|as of)\s*[:：]?\s*(0?[1-9]|[12]\d|3[01])[/-](0?[1-9]|1[0-2])[/-](20\d{2})/i)
   if (dmy) date = dmy[3] + '-' + dmy[2].padStart(2, '0') + '-' + dmy[1].padStart(2, '0')
   else {
-    const ymd = plain.match(/(?:最後更新日期|更新日期|適用日期|生效日期|last updated|effective date|as of)\s*[:：]?\s*(20\d{2})[/-](0?[1-9]|1[0-2])[/-]([12]?\d|3[01])/i)
+    const ymd = plain.match(/(?:最後更新日期|更新日期|適用日期|生效日期|last updated|effective date|as of)\s*[:：]?\s*(20\d{2})[/-](0?[1-9]|1[0-2])[/-]([0-2]?\d|3[01])(?=\D|$)/i)
     if (ymd) date = ymd[1] + '-' + ymd[2].padStart(2, '0') + '-' + ymd[3].padStart(2, '0')
   }
   if (!date || !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0,10) !== date) return null
