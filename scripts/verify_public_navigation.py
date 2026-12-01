@@ -21,6 +21,29 @@ assert links == ["/dashboard", "/start", "/90-day-plan"], f"Unexpected Quick Sta
 for group in ("考牌及入職", "工作準備", "業務入門", "主管及日常資源"):
     assert f"text: '{group}'" in config, f"Missing navigation group {group}"
 
+# Business onboarding is grouped into the approved four learning stages plus daily tools.
+business = config.split("text: '業務入門'", 1)[1].split("text: '主管及日常資源'", 1)[0]
+expected_groups = [
+    "01｜產品與業務基礎",
+    "02｜客戶開發與銷售技巧",
+    "03｜簽單與業務實戰",
+    "04｜保單服務與客戶維護",
+    "05｜常用業務工具",
+]
+positions = [business.find("text: '" + label + "'") for label in expected_groups]
+assert all(p >= 0 for p in positions) and positions == sorted(positions), "Business stage order mismatch"
+expected_links = [
+    "/products", "/fna-interview", "/objection-roleplay",
+    "/workflow", "/first-case-playbook", "/first-client-simulation",
+    "/policy-service", "/service-faq",
+    "/policy-management", "/promotions"
+]
+actual_links = re.findall(r"link:\s*'([^']+)'", business)
+assert actual_links == expected_links, f"Business navigation missing, duplicated or reordered: {actual_links}"
+assert 'href="/policy-management"' in home and 'href="/promotions"' in home, "Keep both tool links on homepage"
+for link in expected_links:
+    assert (docs / (link.lstrip("/") + ".md")).is_file(), f"Broken business page: {link}"
+
 for path in docs.rglob("*"):
     if path.is_file() and path.suffix in (".md", ".mts", ".ts", ".vue") and ".vitepress/dist" not in str(path):
         content = path.read_text(encoding="utf-8")
