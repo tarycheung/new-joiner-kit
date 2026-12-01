@@ -26,42 +26,55 @@ const timestamp = (s: string) => new Date(s).toLocaleString('zh-HK', { timeZone:
 async function loadRate() {
   if (loading.value) return
   loading.value = true
-  rate.value = null; source.value = 'none'; reviewed.value = false
-  requestAt.value = new Date().toISOString()
-  message.value = '正向宏利官方頁面提取最新匯率…'
-  let officialError = ''
+  rate.value = null
+  source.value = 'none'
+  reviewed.value = false
+  message.value = '正在檢查最近可核實的保費匯率…'
   try {
-    // Direct official retrieval on every page opening and button refresh.
-    // The official server may restrict browser CORS. No third-party FX proxy is used.
-    const res = await fetch(MANULIFE_RATE_URL + '?_=' + Date.now(), { cache: 'no-store', mode: 'cors', signal: AbortSignal.timeout(9000) })
-    if (!res.ok) throw new Error('HTTP ' + res.status)
-    const extracted = parseOfficialHtml(await res.text())
-    if (extracted) {
-      rate.value = extracted; source.value = 'official-live'
-      message.value = '已從官方頁面提取並核對匯率；付款前仍請確認適用日期。'
-      loading.value = false
-      return
-    }
-    officialError = '官方頁面沒有可可靠識別的匯率及生效日期'
-  } catch {
-    officialError = '官方頁面限制跨網站讀取或暫時無法連線'
-  }
-  try {
-    // A last verified official snapshot, maintained by our server-side GitHub Actions.
-    const response = await fetch('/data/premium-exchange-rate.json?_=' + Date.now(), { cache: 'no-store', signal: AbortSignal.timeout(9000) })
+    // Show the most recent date-labelled snapshot promptly, rather than leaving
+    // the premium conversion blank while the official site blocks cross-site fetch.
+    const response = await fetch('/data/premium-exchange-rate.json?_=' + Date.now(), {
+      cache: 'no-store', signal: AbortSignal.timeout(5000)
+    })
     if (response.ok) {
       const snapshot = await response.json()
       if (validRate(snapshot)) {
-        rate.value = snapshot; source.value = 'published-cache'
-        message.value = isToday.value
-          ? '使用已核實的官方日期匯率快照；這不是即時連線結果。'
-          : '只能取得較早的官方匯率快照；請核對當日匯率後再付款。'
-        loading.value = false
-        return
+        rate.value = snapshot
+        source.value = 'published-cache'
+        message.value = snapshot.verification === 'user-screenshot'
+          ? '根據宏利官方頁面截圖核實的日期匯率；不是成功的即時連線。'
+          : '已載入官方匯率資料快照，正在嘗試核對最新版本。'
       }
     }
-  } catch { /* no previously verified snapshot */ }
-  message.value = officialError + '。目前無法自動確認官方 USD/HKD 保費匯率，請開啟官方網站查證後手動輸入。'
+  } catch { /* No verified snapshot on the public site. */ }
+  let issue = ''
+  try {
+    // Each opening and refresh tries the official page, never a market FX provider.
+    const res = await fetch(MANULIFE_RATE_URL + '?_=' + Date.now(), {
+      cache: 'no-store', mode: 'cors', signal: AbortSignal.timeout(5000)
+    })
+    if (!res.ok) throw new Error('HTTP ' + res.status)
+    const extracted = parseOfficialHtml(await res.text())
+    if (extracted) {
+      rate.value = extracted
+      source.value = 'official-live'
+      message.value = '已從官方頁面重新讀取 USD→HKD 保費匯率；請核對其適用日期。'
+      loading.value = false
+      return
+    }
+    issue = '官方頁面的匯率表暫未能自動辨識'
+  } catch {
+    issue = '官方網站限制跨網站讀取或暫時無法連線'
+  }
+  if (rate.value) {
+    message.value = (rate.value.verification === 'user-screenshot'
+      ? '使用已核對的官方截圖匯率'
+      : '使用上次擷取的官方匯率快照') +
+      (isToday.value ? '（日期為今日）' : '（非今日，請勿當作最新）') +
+      '；' + issue + '。可點擊官方來源查看最新匯率。'
+  } else {
+    message.value = issue + '。請開啟宏利官方頁面核對後手動輸入匯率。'
+  }
   loading.value = false
 }
 function chooseManual() {
@@ -93,7 +106,7 @@ onMounted(() => { void loadRate() })
       <div class="exchange-rate">
         <span>USD → HKD 保費匯率</span>
         <strong>{{ source === 'manual' && validManual ? Number(manualRateInput).toFixed(4) : rate ? rate.usdToHkd.toFixed(4) : '尚未取得' }}</strong>
-        <small v-if="rate">官方生效日：{{ rate.effectiveDate }} <span v-if="!isToday" class="old">（非今日）</span></small>
+        <small v-if="rate">官方匯率更新日期：{{ rate.effectiveDate }} <span v-if="!isToday" class="old">（非今日）</span></small>
         <small v-if="source === 'manual'">手動輸入，未經自動驗證</small>
       </div>
     </div>
@@ -104,7 +117,7 @@ onMounted(() => { void loadRate() })
       <small v-else>待取得有效 USD/HKD 匯率與美元保費後顯示。</small>
     </div>
     <p class="status" role="status">{{ message }}</p>
-    <p v-if="rate" class="meta">資料取得時間（香港）：{{ timestamp(rate.retrievedAt) }}；目前使用{{ source === 'official-live' ? '即時網頁提取' : '上次核實的網站快照' }}。</p>
+    <p v-if="rate" class="meta">資料記錄時間（香港）：{{ timestamp(rate.retrievedAt) }}；{{ source === 'official-live' ? '官方網站即時提取' : rate.verification === 'user-screenshot' ? '官方網站截圖核對（非即時連線）' : '已核實的官方網站快照（非即時連線）' }}。</p>
     <div class="manual">
       <button type="button" class="manual-toggle" @click="chooseManual">無法讀取？手動輸入官方匯率</button>
       <div v-if="source === 'manual'" class="manual-input">
