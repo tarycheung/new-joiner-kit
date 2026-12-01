@@ -20,6 +20,7 @@ outline: false
   <a href="/onboarding" class="nj-card"><span>📝</span><strong>考牌與入職</strong><p>考牌、牌照及入職流程的基礎指引。</p></a>
   <a href="/apps" class="nj-card"><span>💻</span><strong>工作工具</strong><p>日常設備、APP、帳戶及系統準備。</p></a>
   <a href="/promotions" class="nj-card"><span>📣</span><strong>最新產品優惠與推廣</strong><p>官方公開優惠、到期提醒及繁體中文資料來源；不包含內部折扣。</p></a>
+  <a href="/policy-management" class="nj-card"><span>💱</span><strong>保單管理</strong><p>美元保費換算港元、官方匯率更新與客戶付款方式指引。</p></a>
   <a href="/products" class="nj-card"><span>📚</span><strong>產品入門與需求配對</strong><p>六大保險類別、三個模擬個案及七天學習路線。</p></a>
   <a href="/90-day-plan" class="nj-card"><span>📅</span><strong>新人30／60／90天計劃</strong><p>13週52項任務、進度追蹤及主管階段驗收。</p></a>
   <a href="/mentor-review" class="nj-card"><span>📋</span><strong>主管帶教與能力驗收</strong><p>每週1對1輔導、七項能力評估及階段學習回顧。</p></a>
