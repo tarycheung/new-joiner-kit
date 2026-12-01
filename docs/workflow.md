@@ -127,7 +127,7 @@
 
 宏利香港官方網頁列有不同保費繳付渠道；部分**網上銀行／FPS／PPS 的公開操作說明只列為續期保費**，不能自行推定可用於首期付款。官方電匯說明有列明首期保費用途，但亦註明不接受第三方付款。**實際首期適用方式由 ePOS／公司最新指引確定**。
 
-[宏利官方：付款方式總覽](https://www.manulife.com.hk/zh-hk/individual/services/make-a-payment.html) · [宏利官方：電子付款說明](https://www.manulife.com.hk/zh-hk/individual/services/make-a-payment/electronic-payment.html)
+[保單管理｜保費計算器及客戶付款方式指引](/policy-management) · [宏利官方：付款方式總覽](https://www.manulife.com.hk/zh-hk/individual/services/make-a-payment.html) · [宏利官方：電子付款說明](https://www.manulife.com.hk/zh-hk/individual/services/make-a-payment/electronic-payment.html)
 
 ::: danger 保費安全底線
 **不要**指示客戶把保費轉往代理人、朋友、中介或陌生第三方的私人銀行帳戶；不要自行安排分拆、代收代付、墊款、換匯或不明來源資金來繞過付款審核。任何特殊付款方式先交公司確認，保留正式紀錄。
