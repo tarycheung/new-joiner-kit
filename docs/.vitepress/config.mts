@@ -86,16 +86,46 @@ export default defineConfig({
         text: '業務入門',
         collapsed: true,
         items: [
-          { text: '產品入門與需求配對', link: '/products' },
-          { text: '保單管理｜保費計算及付款指引', link: '/policy-management' },
-          { text: '最新產品優惠（官方公開）', link: '/promotions' },
-          { text: '首次面談與 FNA 實戰', link: '/fna-interview' },
-          { text: '客戶異議與溝通演練', link: '/objection-roleplay' },
-          { text: '第一張保單 SOP', link: '/workflow' },
-          { text: '首單實戰操作指南', link: '/first-case-playbook' },
-          { text: '虛擬客戶首單演練', link: '/first-client-simulation' },
-          { text: '保單交付後與續保服務', link: '/policy-service' },
-          { text: '常見服務問題與回覆範例', link: '/service-faq' }
+          {
+            text: '01｜產品與業務基礎',
+            collapsed: true,
+            items: [
+              { text: '產品入門與需求配對', link: '/products' }
+            ]
+          },
+          {
+            text: '02｜客戶開發與銷售技巧',
+            collapsed: true,
+            items: [
+              { text: '首次面談與 FNA 實戰', link: '/fna-interview' },
+              { text: '客戶異議與溝通演練', link: '/objection-roleplay' }
+            ]
+          },
+          {
+            text: '03｜簽單與業務實戰',
+            collapsed: true,
+            items: [
+              { text: '第一張保單 SOP', link: '/workflow' },
+              { text: '首單實戰操作指南', link: '/first-case-playbook' },
+              { text: '虛擬客戶首單演練', link: '/first-client-simulation' }
+            ]
+          },
+          {
+            text: '04｜保單服務與客戶維護',
+            collapsed: true,
+            items: [
+              { text: '保單交付後與續保服務', link: '/policy-service' },
+              { text: '常見服務問題與回覆範例', link: '/service-faq' }
+            ]
+          },
+          {
+            text: '05｜常用業務工具',
+            collapsed: true,
+            items: [
+              { text: '保單管理｜保費計算及付款指引', link: '/policy-management' },
+              { text: '最新產品優惠（官方公開）', link: '/promotions' }
+            ]
+          }
         ]
       },
       {
