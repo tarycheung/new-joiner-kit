@@ -30,12 +30,12 @@ outline: false
   <a href="/policy-service" class="nj-card"><span>🗂️</span><strong>保單交付後與續保服務</strong><p>交付、續期保費、資料變更、提款、索償和投訴處理。</p></a>
   <a href="/first-case-playbook" class="nj-card"><span>🧭</span><strong>首單實戰操作指南</strong><p>來港接待、銀行開戶、合規繳費、簽單清單及首三單陪跑。</p></a>
   <a href="/first-client-simulation" class="nj-card"><span>🧑‍💼</span><strong>虛擬客戶首單演練</strong><p>三個情境、十關決策、100分制回饋與錯題解析。</p></a>
-  <a href="/iiqe-paper1" class="nj-card"><span>🧩</span><strong>卷一線上模擬練習</strong><p>75 題／120 分鐘模擬、七章練習與錯題重練。</p></a>
-  <a href="/iiqe-paper3" class="nj-card"><span>🧠</span><strong>卷三線上模擬練習</strong><p>50 題限時模擬、按章練習、答案解析與錯題回顧。</p></a>
+  <a href="/iiqe-paper1" class="nj-card"><span>🧩</span><strong>卷一｜保險原理及實務模擬練習</strong><p>公司題庫1,427題＋原創103題；七章分類、75題／120分鐘及錯題重練。</p></a>
+  <a href="/iiqe-paper3" class="nj-card"><span>🧠</span><strong>卷三｜長期保險模擬練習</strong><p>公司題庫1,070題＋原創70題；五章分類、50題／75分鐘及錯題回顧。</p></a>
   <a href="/iiqe-paper5" class="nj-card"><span>📈</span><strong>卷五｜投資相連長期保險模擬練習</strong><p>跨來源公司題庫1,457題＋30題原創練習，已去重並支援限時、按章及錯題回顧。</p></a>
   <a href="/compliance" class="nj-card"><span>🛡️</span><strong>合規與服務</strong><p>明白基本合規原則及保單服務流程。</p></a>
 </div>
 
 ::: warning 內容狀態
-**V1.0.1 公開培訓版**已包括90天學習路線、模擬考、虛擬個案與售後服務教材；練習記錄只存放在目前瀏覽器。未經核實的公司政策、系統登入網址及非公開文件不會放在本網站。
+**V1.0.1 公開培訓版**已包括90天學習路線、模擬練習、虛擬個案與售後服務教材；練習記錄只存放在目前瀏覽器。未經核實的公司政策、系統登入網址及非公開文件不會放在本網站。
 :::
