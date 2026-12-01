@@ -18,7 +18,7 @@
       "script": "按客戶長期資金需要及負擔能力比較方案。",
       "notice": "非保證利益及優惠以正式文件為準。",
       "source": "用戶確認按建議書統計；原始建議書未獨立核對",
-      "imageReady": false
+      "imageReady": true
     },
     {
       "id": "CS-001-B",
@@ -37,7 +37,7 @@
       "script": "按客戶長期資金需要及負擔能力比較方案。",
       "notice": "非保證利益及優惠以正式文件為準。",
       "source": "用戶確認按建議書統計；原始建議書未獨立核對",
-      "imageReady": false
+      "imageReady": true
     },
     {
       "id": "CS-001-C",
@@ -56,7 +56,7 @@
       "script": "按客戶長期資金需要及負擔能力比較方案。",
       "notice": "非保證利益及優惠以正式文件為準。",
       "source": "用戶確認按建議書統計；原始建議書未獨立核對",
-      "imageReady": false
+      "imageReady": true
     }
   ]
 }
