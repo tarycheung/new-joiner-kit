@@ -106,7 +106,7 @@ onMounted(() => { void loadRate() })
       <div class="exchange-rate">
         <span>USD → HKD 保費匯率</span>
         <strong>{{ source === 'manual' && validManual ? Number(manualRateInput).toFixed(4) : rate ? rate.usdToHkd.toFixed(4) : '尚未取得' }}</strong>
-        <small v-if="rate">官方生效日：{{ rate.effectiveDate }} <span v-if="!isToday" class="old">（非今日）</span></small>
+        <small v-if="rate">官方匯率更新日期：{{ rate.effectiveDate }} <span v-if="!isToday" class="old">（非今日）</span></small>
         <small v-if="source === 'manual'">手動輸入，未經自動驗證</small>
       </div>
     </div>
