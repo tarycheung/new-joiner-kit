@@ -8,7 +8,7 @@ import SalesToolkit from './.vitepress/theme/components/SalesToolkit.vue'
 
 ## 互動銷售工具
 
-[開啟保費優惠計算器及 PNG 生成器](./tools/premium-calculator.html)
+<a href="/tools/premium-calculator/" target="_self">開啟保費優惠計算器及 PNG 生成器</a>
 
 支援美元、港元及人民幣，按七級折扣試算正常繳費及提前預繳，並匯出圖片。優惠有效期、預繳利率及適用資格尚待確認；僅供學習試算，對客使用前須確認公司審核要求。
 
