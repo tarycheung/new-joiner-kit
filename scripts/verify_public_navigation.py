@@ -36,7 +36,7 @@ expected_links = [
     "/products", "/fna-interview", "/objection-roleplay",
     "/workflow", "/first-case-playbook", "/first-client-simulation",
     "/policy-service", "/service-faq",
-    "/policy-management", "/promotions"
+    "/policy-management", "/promotions", "/sales-toolkit"
 ]
 actual_links = re.findall(r"link:\s*'([^']+)'", business)
 assert actual_links == expected_links, f"Business navigation missing, duplicated or reordered: {actual_links}"
