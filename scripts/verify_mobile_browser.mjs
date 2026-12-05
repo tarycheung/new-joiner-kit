@@ -205,6 +205,19 @@ await test('390px WebKit Safari-engine page sweep', async () => {
     await context.close()
   } finally { await safari.close() }
 })
+await test('390px dark-mode responsive smoke', async () => {
+  const context = await browser.newContext({ viewport:{width:390,height:844},
+    isMobile:true, hasTouch:true, colorScheme:'dark' })
+  const page = await context.newPage()
+  for (const route of ['/', '/dashboard', '/workflow', '/iiqe-paper1']) {
+    await page.goto(root+route, {waitUntil:'domcontentloaded'})
+    await page.locator('.VPDoc h1').waitFor()
+    const m=await page.evaluate(()=>({root:document.documentElement.scrollWidth,width:innerWidth}))
+    if(m.root>392||m.width>392)throw Error('Dark viewport overflow '+route+' '+JSON.stringify(m))
+    if(route==='/')await page.screenshot({path:join(reportDir,'home-dark-390.png'),animations:'disabled'})
+  }
+  await context.close()
+})
 // Native iPhone Safari/WeChat WebView and physical-device behavior are explicitly not simulated here.
 writeFileSync(join(reportDir,'report.json'),JSON.stringify({date:new Date().toISOString(),cases:measurements.length,failures,warnings,measurements},null,2))
 console.log('Tested', measurements.length, 'route/viewport combinations')
