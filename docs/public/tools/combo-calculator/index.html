@@ -2,15 +2,20 @@
 function openJpgPreview(canvas,filename){
 const url=canvas.toDataURL('image/jpeg',0.98);
 const wechat=/MicroMessenger/i.test(navigator.userAgent);
-const old=document.getElementById('jpg-preview-overlay');if(old)old.remove();
+const mobile=wechat||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.maxTouchPoints>1;
+const old=document.getElementById('jpg-preview-overlay');if(old)return;
 const panel=document.createElement('div');panel.id='jpg-preview-overlay';panel.setAttribute('role','dialog');panel.setAttribute('aria-label','JPG 圖片預覽');
 panel.style.cssText='position:fixed;inset:0;z-index:99999;overflow:auto;-webkit-overflow-scrolling:touch;background:#f3f6f4;color:#173e30;padding:16px;text-align:center;font:16px system-ui,sans-serif;';
 const heading=document.createElement('h2');heading.textContent='圖片生成成功';panel.append(heading);
-const tip=document.createElement('p');tip.textContent=wechat?'請長按下方圖片，選擇儲存圖片，再從微信相簿發送。若無法儲存，請使用右上角選單在系統瀏覽器開啟。':'手機可長按圖片儲存至相簿，或下載 JPG。';panel.append(tip);
-const controls=document.createElement('div');controls.style.cssText='display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:16px 0;';
-if(!wechat){const download=document.createElement('a');download.href=url;download.download=filename;download.textContent='下載 JPG';download.style.cssText='padding:12px;background:#07553d;color:white;border-radius:8px;text-decoration:none';controls.append(download);}
-const close=document.createElement('button');close.textContent='返回計算器';close.style.cssText='padding:12px;border:1px solid #07553d;border-radius:8px;background:white;color:#07553d;font:inherit';const previous=document.body.style.overflow;close.onclick=()=>{panel.remove();document.body.style.overflow=previous};controls.append(close);panel.append(controls);
-const img=document.createElement('img');img.src=url;img.alt=filename;img.style.cssText='display:block;width:100%;max-width:1000px;height:auto;margin:auto;-webkit-touch-callout:default;user-select:auto;';panel.append(img);document.body.append(panel);document.body.style.overflow='hidden';
+const tip=document.createElement('p');tip.style.cssText='color:#087442;font-weight:600';tip.textContent=wechat?'長按下方圖片儲存至相簿，再從微信相簿發送。':mobile?'可下載、分享或長按圖片儲存至相簿。':'可下載 JPG 圖片。';panel.append(tip);
+const controls=document.createElement('div');controls.style.cssText='display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0;';
+const secondary='padding:10px 12px;border:1px solid #07553d;border-radius:8px;background:white;color:#07553d;font:inherit;cursor:pointer';
+if(!wechat){const download=document.createElement('a');download.href=url;download.download=filename;download.textContent='下載 JPG';download.style.cssText='padding:10px 12px;background:#07553d;color:white;border-radius:8px;text-decoration:none';controls.append(download);
+try{if(typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&typeof File==='function'){const bytes=Uint8Array.from(atob(url.split(',')[1]),c=>c.charCodeAt(0));const file=new File([bytes],filename,{type:'image/jpeg'});if(navigator.canShare({files:[file]})){const share=document.createElement('button');share.textContent='系統分享';share.style.cssText=secondary;share.onclick=async()=>{try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')tip.textContent='分享未成功，請下載 JPG 或長按圖片儲存。'}};controls.append(share);}}}catch(e){/* Download remains available. */}}
+const close=document.createElement('button');close.textContent='返回計算器';close.style.cssText=secondary;const previous=document.body.style.overflow;close.onclick=()=>{panel.remove();document.body.style.overflow=previous};controls.append(close);panel.append(controls);
+const img=document.createElement('img');img.src=url;img.alt=filename;img.style.cssText='display:block;width:100%;max-width:1000px;height:auto;margin:auto;-webkit-touch-callout:default;user-select:auto;';panel.append(img);
+if(wechat){const fallback=document.createElement('p');fallback.style.cssText='font-size:13px;color:#52665d';fallback.textContent='若無法儲存，請透過微信右上角選單在系統瀏覽器開啟。';panel.append(fallback);}
+document.body.append(panel);document.body.style.overflow='hidden';
 }
 
 const D={
