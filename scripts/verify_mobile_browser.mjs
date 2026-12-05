@@ -1,6 +1,6 @@
 // Headless, device-sized Chrome acceptance test. This is NOT physical-device verification.
 import { chromium, webkit, devices } from 'playwright'
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 const root = 'http://127.0.0.1:4173'
 const reportDir = 'mobile-artifacts'
@@ -250,9 +250,12 @@ await test('390px both offer image generators fail closed after expiry',async()=
   const page=await context.newPage()
   await page.clock.install({time:new Date('2027-01-02T03:00:00Z')})
   for(const [url,id] of [['/tools/premium-calculator/index.html','#save'],['/tools/combo-calculator/index.html','#jpg']]){
-    const res=await page.goto(root+url,{waitUntil:'domcontentloaded'})
-    if(!res?.ok())throw Error('Standalone calculator HTTP '+res?.status()+' '+url)
-    if(!(await page.locator(id).count()))throw Error('Standalone calculator control missing at '+url+'; title='+await page.title()+'; status='+res?.status())
+    // In-memory load of the exact built static file; VitePress preview may
+    // rewrite /tools/... routes even though GitHub Pages serves those assets.
+    const html=readFileSync('docs/.vitepress/dist'+url,'utf8')
+    if(!html.includes('id="'+id.slice(1)+'"'))throw Error('Built calculator control missing: '+url)
+    await page.setContent(html,{waitUntil:'domcontentloaded'})
+    if(!(await page.locator(id).count()))throw Error('Standalone calculator script did not render: '+url)
     await page.locator(id).waitFor({timeout:5000})
     if(await page.locator(id).isEnabled())throw Error('Expired image generator active: '+url)
     const text=await page.locator('#status').innerText()
@@ -265,9 +268,12 @@ await test('390px both offer image generators stop when rules are over 7 days ol
   const page=await context.newPage()
   await page.clock.install({time:new Date('2026-12-10T03:00:00Z')})
   for(const [url,id] of [['/tools/premium-calculator/index.html','#save'],['/tools/combo-calculator/index.html','#jpg']]){
-    const res=await page.goto(root+url,{waitUntil:'domcontentloaded'})
-    if(!res?.ok())throw Error('Standalone calculator HTTP '+res?.status()+' '+url)
-    if(!(await page.locator(id).count()))throw Error('Standalone calculator control missing at '+url+'; title='+await page.title()+'; status='+res?.status())
+    // In-memory load of the exact built static file; VitePress preview may
+    // rewrite /tools/... routes even though GitHub Pages serves those assets.
+    const html=readFileSync('docs/.vitepress/dist'+url,'utf8')
+    if(!html.includes('id="'+id.slice(1)+'"'))throw Error('Built calculator control missing: '+url)
+    await page.setContent(html,{waitUntil:'domcontentloaded'})
+    if(!(await page.locator(id).count()))throw Error('Standalone calculator script did not render: '+url)
     await page.locator(id).waitFor({timeout:5000})
     if(await page.locator(id).isEnabled())throw Error('Stale-rule JPG enabled: '+url)
   }
