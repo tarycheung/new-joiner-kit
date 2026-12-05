@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { MANULIFE_RATE_URL, parseOfficialHtml, validRate, premiumHkd, type PremiumRate } from '../data/premium-exchange'
 
 const usdInput = ref('10000')
@@ -10,16 +10,31 @@ const loading = ref(false)
 const message = ref('正在確認官方保費匯率…')
 const requestAt = ref('')
 const reviewed = ref(false)
+const manualAcknowledged = ref(false)
+const manualEffectiveDate = ref('')
+let dayTimer: ReturnType<typeof setInterval> | undefined
 const amount = computed(() => {
   const n = Number(usdInput.value.replace(/,/g, ''))
   return usdInput.value.trim() !== '' && Number.isFinite(n) && n >= 0 ? n : null
 })
 const usdRate = computed(() => source.value === 'manual' ? Number(manualRateInput.value) : rate.value?.usdToHkd)
 const validManual = computed(() => /^\d+(?:\.\d{1,6})?$/.test(manualRateInput.value) && Number(manualRateInput.value) > 6 && Number(manualRateInput.value) < 10)
-const converted = computed(() => amount.value === null || !usdRate.value || (source.value === 'manual' && !validManual.value)
+const verifiedConversion = computed(() => source.value === 'manual'
+  ? reviewed.value && validManual.value && manualAcknowledged.value && manualEffectiveDate.value !== ''
+  : (source.value === 'published-cache' || source.value === 'official-live') && isToday.value)
+const converted = computed(() => amount.value === null || !usdRate.value || !verifiedConversion.value
   ? null : premiumHkd(amount.value, usdRate.value))
-const hkToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
-const isToday = computed(() => rate.value?.effectiveDate === hkToday())
+const hkToday = () => {
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date())
+  const date = Object.fromEntries(parts.map(x => [x.type, x.value]))
+  return date.year + '-' + date.month + '-' + date.day
+}
+const clockDay = ref(hkToday())
+const isToday = computed(() => rate.value?.effectiveDate === clockDay.value)
+const rateStatus = computed(() => source.value === 'manual'
+  ? (reviewed.value ? '手動確認的參考試算' : '等待手動核實')
+  : !rate.value ? '未取得可核實資料' : isToday.value ? '今日日期快照／仍須付款前核對' : '歷史匯率，已停用換算')
+watch([manualRateInput, manualEffectiveDate, manualAcknowledged], () => { reviewed.value = false })
 const money = (n: number) => n.toLocaleString('en-HK', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 const timestamp = (s: string) => new Date(s).toLocaleString('zh-HK', { timeZone: 'Asia/Hong_Kong', hour12: false })
 
@@ -29,6 +44,7 @@ async function loadRate() {
   rate.value = null
   source.value = 'none'
   reviewed.value = false
+  manualAcknowledged.value = false
   message.value = '正在檢查最近可核實的保費匯率…'
   try {
     // Show the most recent date-labelled snapshot promptly, rather than leaving
@@ -38,7 +54,7 @@ async function loadRate() {
     })
     if (response.ok) {
       const snapshot = await response.json()
-      if (validRate(snapshot)) {
+      if (validRate(snapshot) && source.value !== 'manual') {
         rate.value = snapshot
         source.value = 'published-cache'
         message.value = snapshot.verification === 'user-screenshot'
@@ -55,7 +71,7 @@ async function loadRate() {
     })
     if (!res.ok) throw new Error('HTTP ' + res.status)
     const extracted = parseOfficialHtml(await res.text())
-    if (extracted) {
+    if (extracted && source.value !== 'manual') {
       rate.value = extracted
       source.value = 'official-live'
       message.value = '已從官方頁面重新讀取 USD→HKD 保費匯率；請核對其適用日期。'
@@ -66,12 +82,13 @@ async function loadRate() {
   } catch {
     issue = '官方網站限制跨網站讀取或暫時無法連線'
   }
+  if (source.value === 'manual') { loading.value = false; return }
   if (rate.value) {
     message.value = (rate.value.verification === 'user-screenshot'
       ? '使用已核對的官方截圖匯率'
       : '使用上次擷取的官方匯率快照') +
       (isToday.value ? '（日期為今日）' : '（非今日，請勿當作最新）') +
-      '；' + issue + '。可點擊官方來源查看最新匯率。'
+      '；' + issue + '。' + (isToday.value ? '僅供估算。' : '已停止依此歷史匯率計算付款金額。') + '請開啟官方來源核實。'
   } else {
     message.value = issue + '。請開啟宏利官方頁面核對後手動輸入匯率。'
   }
@@ -80,13 +97,23 @@ async function loadRate() {
 function chooseManual() {
   rate.value = null
   source.value = 'manual'
-  message.value = '手動輸入：請從宏利官方保費匯率頁核對 USD→HKD 數值；此模式不代表已自動驗證。'
+  reviewed.value = false
+  manualAcknowledged.value = false
+  manualEffectiveDate.value = ''
+  message.value = '手動模式：請開啟宏利官方保費匯率頁，核對 USD→HKD 數值及頁面日期；本站不會自動驗證手動數據。'
 }
 function confirmManual() {
-  if (!validManual.value) return
-  source.value = 'manual'; reviewed.value = true
+  if (!validManual.value || !manualAcknowledged.value || !/^20\d{2}-\d{2}-\d{2}$/.test(manualEffectiveDate.value) ||
+      manualEffectiveDate.value > clockDay.value) return
+  source.value = 'manual'
+  reviewed.value = true
+  message.value = '已按你確認的宏利官方日期與匯率進行手動參考試算；本站未能自動驗證，實際付款以公司正式通知為準。'
 }
-onMounted(() => { void loadRate() })
+onMounted(() => {
+  void loadRate()
+  dayTimer = setInterval(() => { clockDay.value = hkToday() }, 60_000)
+})
+onUnmounted(() => { if (dayTimer) clearInterval(dayTimer) })
 </script>
 
 <template>
@@ -105,6 +132,7 @@ onMounted(() => { void loadRate() })
       </label>
       <div class="exchange-rate">
         <span>USD → HKD 保費匯率</span>
+        <small class="rate-indicator" :class="{ old: !verifiedConversion }">資料狀態：{{ rateStatus }}</small>
         <strong>{{ source === 'manual' && validManual ? Number(manualRateInput).toFixed(4) : rate ? rate.usdToHkd.toFixed(4) : '尚未取得' }}</strong>
         <small v-if="rate">官方匯率更新日期：{{ rate.effectiveDate }} <span v-if="!isToday" class="old">（非今日）</span></small>
         <small v-if="source === 'manual'">手動輸入，未經自動驗證</small>
@@ -114,7 +142,9 @@ onMounted(() => { void loadRate() })
       <span>港幣參考金額（HKD）</span>
       <strong>{{ converted === null ? '—' : 'HK$ ' + money(converted) }}</strong>
       <small v-if="converted !== null">USD {{ amount === null ? '' : money(amount) }} × {{ usdRate }}</small>
-      <small v-else>待取得有效 USD/HKD 匯率與美元保費後顯示。</small>
+      <small v-else-if="rate && !isToday">這是 {{ rate.effectiveDate }} 的歷史快照，已停止自動換算。請核對最新官方匯率。</small>
+      <small v-else-if="source === 'manual' && !reviewed">請核對官方匯率和日期，勾選確認後才能試算。</small>
+      <small v-else>待取得當日可核實 USD/HKD 匯率與有效美元保費後顯示。</small>
     </div>
     <p class="status" role="status">{{ message }}</p>
     <p v-if="rate" class="meta">資料記錄時間（香港）：{{ timestamp(rate.retrievedAt) }}；{{ source === 'official-live' ? '官方網站即時提取' : rate.verification === 'user-screenshot' ? '官方網站截圖核對（非即時連線）' : '已核實的官方網站快照（非即時連線）' }}。</p>
@@ -122,7 +152,9 @@ onMounted(() => { void loadRate() })
       <button type="button" class="manual-toggle" @click="chooseManual">無法讀取？手動輸入官方匯率</button>
       <div v-if="source === 'manual'" class="manual-input">
         <label>1 USD = <input v-model="manualRateInput" inputmode="decimal" type="text" autocomplete="off" placeholder="請填入官方 USD/HKD 匯率"/> HKD</label>
-        <button type="button" :disabled="!validManual" @click="confirmManual">使用此匯率計算</button>
+        <label>官方頁面所載日期<input v-model="manualEffectiveDate" type="date" :max="clockDay" aria-label="官方匯率頁所載日期"/></label>
+        <label class="manual-confirm"><input v-model="manualAcknowledged" type="checkbox"/>我已在宏利官方頁面核對數值及日期，明白這不是網站自動驗證。</label>
+        <button type="button" :disabled="!validManual || !manualAcknowledged || !manualEffectiveDate || manualEffectiveDate > clockDay" @click="confirmManual">使用此匯率計算</button>
       </div>
     </div>
     <p class="footnote">此工具不會向第三方傳送保費或客戶資料，亦不會把一般銀行即期匯率當成保費匯率。最終適用匯率依宏利收訖款項日期及正式確認為準；請勿僅憑本計算值安排付款。</p>
@@ -142,6 +174,6 @@ input{font:inherit;border:1px solid var(--vp-c-divider);border-radius:8px;backgr
 .exchange-rate{background:var(--vp-c-bg-soft);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:5px}.exchange-rate span{font-size:13px;color:var(--vp-c-text-2)}.exchange-rate strong{font-size:22px}.exchange-rate small,.result small{font-size:12px;color:var(--vp-c-text-2)}.old{color:var(--vp-c-danger-1)}
 .result{background:var(--vp-c-bg-soft);border-radius:12px;padding:20px;margin-top:18px;display:flex;flex-direction:column;gap:6px}.result>span{font-size:13px;color:var(--vp-c-text-2)}.result strong{font-size:clamp(26px,5vw,36px);overflow-wrap:anywhere;color:var(--vp-c-brand-1)}
 .status{font-size:14px;line-height:1.65;margin:17px 0 8px}.meta,.footnote{font-size:12px;color:var(--vp-c-text-2);line-height:1.7}
-.manual{margin:16px 0}.manual-toggle{font-size:13px}.manual-input{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}.manual-input label{display:flex;align-items:center;gap:8px;font-size:13px}.manual-input input{width:140px;padding:8px}
+.manual{margin:16px 0}.manual-toggle{font-size:13px}.manual-input{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}.manual-input label{display:flex;align-items:center;gap:8px;font-size:13px}.manual-input input[type="text"]{width:140px;padding:8px}.manual-input input[type="date"]{width:164px;padding:8px}.manual-input .manual-confirm{width:100%;display:flex;align-items:flex-start;line-height:1.6}.manual-input .manual-confirm input{width:20px;height:20px;flex-shrink:0;margin-top:2px}.rate-indicator{font-weight:700;color:var(--vp-c-brand-1)}.rate-indicator.old{color:var(--vp-c-danger-1)}
 @media(max-width:620px){.input-grid{grid-template-columns:1fr}.premium-tool{padding:16px}.refresh-btn{width:100%}}
 </style>

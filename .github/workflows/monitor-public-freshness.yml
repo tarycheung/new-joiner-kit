@@ -1,0 +1,30 @@
+name: Monitor public data freshness
+on:
+  schedule:
+    - cron: '31 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check dated premium rate and product promotions
+        id: sources
+        run: node scripts/check_public_freshness.mjs
+      - name: Open one maintainer reminder if stale or sources conflict
+        if: steps.sources.outputs.needs_review == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          title="Data freshness requires review: premium rates and offers"
+          exists=$(gh issue list --repo "$GH_REPO" --state open --search "in:title Data freshness requires review" --json number --jq 'length' 2>/dev/null || echo 0)
+          if [ "$exists" -eq 0 ]; then
+            gh issue create --repo "$GH_REPO" --title "$title" --body "The public New Joiner Kit has a dated premium exchange-rate snapshot, promotion source(s) older than 7 days, or a flagged official-source version conflict. Please check the [latest workflow run](https://github.com/$GH_REPO/actions/workflows/monitor-public-freshness.yml), verify current official Manulife documents, then update the affected source file(s) **only after checking them**. The monitor itself does not invent or automatically approve promotion terms." || echo "::warning::Could not create issue; please check repository Issues permissions."
+          fi
