@@ -135,12 +135,15 @@ async function copySummary() {
       <h3>選擇一位虛構客戶</h3>
       <div class="sim-cases">
         <div v-for="s in trainingScenarios" :key="s.id" class="sim-case">
-          <div class="sim-case-top"><span class="sim-difficulty">{{ s.difficulty }}</span><span class="sim-sid">{{ s.id === 'family' ? '01' : s.id === 'education' ? '02' : '03' }}</span></div>
+          <div class="sim-case-top"><span class="sim-sid">個案 {{ s.id === 'family' ? '01' : s.id === 'education' ? '02' : '03' }}</span><span class="sim-difficulty">{{ s.difficulty }}</span></div>
           <h4>{{ s.label }}</h4>
           <p class="sim-subtitle">{{ s.subtitle }}</p>
-          <p>{{ s.summary }}</p>
-          <blockquote>{{ s.client }}</blockquote>
-          <button class="sim-primary" type="button" @click="start(s.id)">開始演練</button>
+          <details class="sim-case-details">
+            <summary>查看客戶背景與情境</summary>
+            <p>{{ s.summary }}</p>
+            <blockquote>{{ s.client }}</blockquote>
+          </details>
+          <button class="sim-primary" type="button" @click="start(s.id)">開始這個個案</button>
         </div>
       </div>
       <p class="sim-note">所有人物、年齡、資金及故事均為虛構；不涉及真實客戶資料，也不會使用宏利內部建議書或真實電子簽署系統。答案與進度只保存在目前瀏覽器。</p>
@@ -153,6 +156,16 @@ async function copySummary() {
       </div>
       <div class="sim-progress-label"><span>已完成 {{ answeredCount }}／10 關</span><strong>{{ answeredCount * 10 }}%</strong></div>
       <div class="sim-progress" role="progressbar" :aria-valuenow="answeredCount" aria-valuemin="0" aria-valuemax="10" aria-label="演練進度"><span :style="{ width: answeredCount * 10 + '%' }"></span></div>
+      <details class="sim-roadmap">
+        <summary>查看由上而下的10關流程 · {{ answeredCount }}/10 已完成</summary>
+        <ol>
+          <li v-for="(step, index) in scenario.steps" :key="step.key" :class="{ completed: answers[step.key] !== undefined, active: currentIndex === index }">
+            <span class="sim-roadmap-no">{{ String(index + 1).padStart(2, '0') }}</span>
+            <span class="sim-roadmap-label"><strong>{{ step.title }}</strong><small>{{ step.area }}</small></span>
+            <span class="sim-roadmap-state">{{ answers[step.key] !== undefined ? '已完成' : currentIndex === index ? '進行中' : '待開始' }}</span>
+          </li>
+        </ol>
+      </details>
       <div class="sim-context"><span>客戶背景</span><p>{{ scenario.summary }}</p><p><strong>客戶：</strong>「{{ scenario.client.replace(/[「」]/g, '') }}」</p></div>
       <div class="sim-question">
         <span class="sim-steparea">{{ current.area }}</span>
@@ -228,14 +241,14 @@ async function copySummary() {
 .sim-metrics>div { display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--vp-c-bg-soft);border-radius:10px;padding:14px 6px; }
 .sim-metrics strong { color:var(--vp-c-brand-1);font-size:24px; }
 .sim-metrics span { font-size:12px;color:var(--vp-c-text-2);text-align:center; }
-.sim-cases { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px; }
+.sim-cases { display:grid;grid-template-columns:1fr;gap:10px; }
 .sim-case { display:flex;flex-direction:column;border:1px solid var(--vp-c-divider);border-radius:12px;padding:16px;min-width:0; }
 .sim-case-top { display:flex;justify-content:space-between;align-items:center; }
 .sim-difficulty { color:var(--vp-c-brand-1);background:var(--vp-c-brand-soft);border-radius:20px;padding:2px 8px;font-size:11px;font-weight:700; }
-.sim-sid { font-size:11px;color:var(--vp-c-text-3);font-weight:700; }
+.sim-sid { font-size:12px;color:var(--vp-c-brand-1);font-weight:800; }
 .sim-case p { font-size:12px;color:var(--vp-c-text-2);margin:6px 0 12px; }
 .sim-case .sim-subtitle { font-weight:700;color:var(--vp-c-text-1);margin-bottom:5px; }
-.sim-case blockquote { margin:4px 0 15px;padding:10px 11px;font-size:12px;line-height:1.6;border-left:3px solid var(--vp-c-brand-1);background:var(--vp-c-bg-soft);color:var(--vp-c-text-1);flex:1; }
+.sim-case blockquote { margin:8px 0 12px;padding:10px 11px;font-size:12px;line-height:1.6;border-left:3px solid var(--vp-c-brand-1);background:var(--vp-c-bg-soft);color:var(--vp-c-text-1); }
 .sim-primary,.sim-quiet { border-radius:8px;cursor:pointer;font-size:13px;font-weight:700;padding:10px 15px; }
 .sim-primary { background:var(--vp-c-brand-1);border:1px solid var(--vp-c-brand-1);color:#fff; }
 .sim-quiet { background:var(--vp-c-bg-soft);border:1px solid var(--vp-c-divider);color:var(--vp-c-text-1); }
@@ -286,4 +299,20 @@ async function copySummary() {
 .sim-bottom-results {justify-content:flex-end}
 @media(max-width:760px) { .sim-cases {grid-template-columns:1fr}.sim-case blockquote{flex:initial} }
 @media(max-width:540px) { .sim-main{padding:16px}.sim-results{gap:12px;padding:12px}.sim-score{min-width:70px}.sim-score strong{font-size:36px}.sim-bottom .sim-primary{flex:1} }
+
+.sim-case-details { border:1px solid var(--vp-c-divider);border-radius:8px;margin:10px 0 13px;padding:9px 12px; }
+.sim-case-details summary { cursor:pointer;font-size:13px;font-weight:700;color:var(--vp-c-brand-1); }
+.sim-case-details p { margin:12px 0 4px; }
+.sim-case .sim-primary { align-self:flex-start; }
+.sim-roadmap { border:1px solid var(--vp-c-divider);border-radius:10px;margin:16px 0 8px;padding:10px 14px; }
+.sim-roadmap summary { cursor:pointer;font-size:13px;font-weight:700;color:var(--vp-c-brand-1); }
+.sim-roadmap ol { list-style:none;margin:13px 0 2px;padding:0; }
+.sim-roadmap li { display:flex;gap:11px;align-items:center;border-left:2px solid var(--vp-c-divider);padding:10px 6px 11px 13px; }
+.sim-roadmap li.active { border-color:var(--vp-c-brand-1);background:var(--vp-c-brand-soft);border-radius:0 8px 8px 0; }
+.sim-roadmap-no { display:grid;place-items:center;border-radius:50%;border:1px solid var(--vp-c-divider);width:30px;height:30px;flex:0 0 30px;font-size:12px;font-weight:800;color:var(--vp-c-brand-1); }
+.sim-roadmap-label { flex:1;min-width:0;display:flex;flex-direction:column;gap:3px; }
+.sim-roadmap-label strong { font-size:13px;line-height:1.4; }
+.sim-roadmap-label small { color:var(--vp-c-text-2);font-size:11px; }
+.sim-roadmap-state { font-size:11px;font-weight:700;color:var(--vp-c-text-2); }
+.sim-roadmap li.completed .sim-roadmap-state { color:var(--vp-c-brand-1); }
 </style>
