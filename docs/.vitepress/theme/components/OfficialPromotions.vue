@@ -52,7 +52,7 @@ function statusName(o: Offer) {
     </div>
 
     <div v-if="stale" class="promo-check" role="status">
-      優惠資料超過7天未核實。以下只供查找，<strong>使用前請以宏利最新官方條款確認。</strong>
+      部分優惠資料尚待核實。<strong>使用前請以宏利最新官方條款確認。</strong>
     </div>
 
     <div class="promo-controls">
@@ -108,8 +108,8 @@ function statusName(o: Offer) {
           <p v-if="sourceMismatch(o)" class="promo-source-warning">
             {{'sourceCheckNote' in o ? o.sourceCheckNote : '來源版本不一致，不能當作有效推廣。'}}
           </p>
-          <p v-else-if="requiresOfferReview(o)">公告資料超過7天未核實，請先查核正式條款。</p>
-          <small>資料核對：{{o.reviewedAt}}。所載日期不代表客戶符合優惠資格。</small>
+          <p v-else-if="requiresOfferReview(o)">優惠資訊待核實，請先查核正式條款。</p>
+          <small>所載日期不代表客戶符合優惠資格，請以正式條款為準。</small>
         </details>
       </article>
     </div>
