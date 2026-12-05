@@ -18,7 +18,7 @@ home=(root/"docs/index.md").read_text(encoding="utf-8")
 readme=(root/"README.md").read_text(encoding="utf-8")
 start=(root/"docs/start.md").read_text(encoding="utf-8")
 dashboard=(root/"docs/dashboard.md").read_text(encoding="utf-8")
-assert ("New Joiner Kit · "+version) in config
+assert "title: 'New Joiner Kit'" in config, "Product name must remain consistent without exposing the release label"
 assert version in readme and version in (root/"CHANGELOG.md").read_text(encoding="utf-8")
 assert all(version not in page for page in (home,start,dashboard)), "Release metadata must remain off public learning screens"
 assert "lastUpdated: false" in config, "Public pages should not show editor update timestamps"
