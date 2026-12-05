@@ -23,11 +23,11 @@ requirements = {
 for filename,(folds,checks,headers) in requirements.items():
     text=(docs / filename).read_text(encoding="utf8")
     assert len(re.findall(r"^:::: details ",text,re.M)) == folds,filename+" missing collapsible information"
-    assert len(re.findall(r"^- \\[[ xX]\\]",text,re.M)) == checks,filename+" checklist source changed"
+    assert len(re.findall(r"^- \[[ xX]\]",text,re.M)) == checks,filename+" checklist source changed"
     assert text.index(headers[0]) < text.index(headers[1]),filename+" does not show first-day/week content first"
     assert all(header in text for header in headers)
     rendered=(dist / filename.replace(".md",".html")).read_text(encoding="utf8")
-    assert len(re.findall(r"<details\\b",rendered)) >= folds,filename+" not rendered as expandable details"
+    assert len(re.findall(r"<details\b",rendered)) >= folds,filename+" not rendered as expandable details"
     assert len(re.findall(r'class="nj-task-checkbox"',rendered)) == checks,filename+" built checklist differs from source"
 
 board=(docs / ".vitepress/theme/components/Onboarding90Day.vue").read_text(encoding="utf8")
