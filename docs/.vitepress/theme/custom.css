@@ -112,3 +112,33 @@
   .vp-doc li.nj-task-item { padding-left: 31px; }
   .vp-doc li.nj-task-item + li.nj-task-item { margin-top: 12px; }
 }
+
+
+/* Newcomer-first IA: three choices and daily tools before the complete catalog. */
+.nj-choice,.nj-quick { margin: 26px 0; }
+.nj-section-head { display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 16px;margin-bottom:13px; }
+.vp-doc .nj-section-head h2 { border:0;margin:0;padding:0;font-size:20px; }
+.vp-doc .nj-section-head p { margin:0;color:var(--vp-c-text-2);font-size:13px; }
+.nj-journey { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px; }
+.vp-doc a.nj-journey-card { display:flex;flex-direction:column;gap:10px;min-width:0;padding:19px;border:1px solid var(--vp-c-divider);border-radius:13px;background:var(--vp-c-bg-soft);color:var(--vp-c-text-1);text-decoration:none; }
+.vp-doc a.nj-journey-card:hover { border-color:var(--vp-c-brand-1);background:var(--vp-c-brand-soft); }
+.nj-journey-num { color:var(--vp-c-brand-1);font-size:12px;font-weight:750;letter-spacing:.01em; }
+.nj-journey-card strong { font-size:17px;line-height:1.5; }
+.vp-doc .nj-journey-card p { flex:1;font-size:13px;line-height:1.7;color:var(--vp-c-text-2);margin:0; }
+.nj-journey-action { font-weight:750;font-size:13px;color:var(--vp-c-brand-1);margin-top:4px; }
+.nj-quick-links { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px; }
+.vp-doc .nj-quick-links a { display:flex;align-items:center;gap:10px;border:1px solid var(--vp-c-divider);border-radius:10px;padding:13px;color:var(--vp-c-text-1);font-size:13px;text-decoration:none; }
+.vp-doc .nj-quick-links a:hover { border-color:var(--vp-c-brand-1); }
+.nj-quick-links span { font-size:22px;flex-shrink:0; }
+.nj-resource-catalog { margin:26px 0 32px;border:1px solid var(--vp-c-divider);border-radius:12px;padding:14px 16px; }
+.nj-resource-catalog summary { cursor:pointer;color:var(--vp-c-brand-1);font-size:14px;font-weight:750; }
+.nj-resource-catalog>p { margin:12px 0 0;color:var(--vp-c-text-2);font-size:13px; }
+.nj-resource-catalog .nj-features { margin:15px 0 0; }
+.nj-resource-catalog .nj-card { min-height:130px;padding:16px; }
+.nj-resource-catalog .nj-card span { font-size:21px; }
+.nj-resource-catalog .nj-card strong { font-size:14px;margin:8px 0 4px; }
+.nj-resource-catalog .nj-card p { font-size:12px; }
+.vp-doc .nj-journey-card:focus-visible,.vp-doc .nj-quick-links a:focus-visible,.nj-resource-catalog summary:focus-visible { outline:3px solid var(--vp-c-brand-1);outline-offset:3px; }
+@media(max-width:760px) { .nj-journey { grid-template-columns:1fr; } .nj-journey-card { min-height:auto; } }
+@media(max-width:540px) { .nj-quick-links { grid-template-columns:1fr; } .nj-section-head { display:block; } .nj-section-head p { margin-top:4px!important; } }
+@media(prefers-reduced-motion:reduce) { .vp-doc .nj-journey-card:hover { transform:none; } }
