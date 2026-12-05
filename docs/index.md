@@ -74,7 +74,7 @@ outline: false
   <a href="/first-client-simulation" class="nj-card"><span>🧑‍💼</span><strong>虛擬客戶｜流程式演練</strong><p>選個案 → 逐關作答 → 檢討成績；三個情境、10關決策及100分回饋。</p></a>
   <a href="/iiqe-paper1" class="nj-card"><span>🧩</span><strong>卷一｜保險原理及實務模擬練習</strong><p>公司題庫1,427題＋原創103題；七章分類、75題／120分鐘及錯題重練。</p></a>
   <a href="/iiqe-paper3" class="nj-card"><span>🧠</span><strong>卷三｜長期保險模擬練習</strong><p>公司題庫1,070題＋原創70題；五章分類、50題／75分鐘及錯題回顧。</p></a>
-  <a href="/iiqe-paper5" class="nj-card"><span>📈</span><strong>卷五｜投資相連長期保險模擬練習</strong><p>跨來源公司題庫1,457題＋30題原創練習，已去重並支援限時、按章及錯題回顧。</p></a>
+  <a href="/iiqe-paper5" class="nj-card"><span>📈</span><strong>卷五｜投資相連長期保險模擬練習</strong><p>公司題庫1,457題＋30題原創練習，支援限時、按章及錯題回顧。</p></a>
   <a href="/compliance" class="nj-card"><span>🛡️</span><strong>合規與服務</strong><p>明白基本合規原則及保單服務流程。</p></a>
 </div>
 </details>
