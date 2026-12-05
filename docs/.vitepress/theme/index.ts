@@ -13,6 +13,7 @@ import ServiceReplyLibrary from './components/ServiceReplyLibrary.vue'
 import OfficialPromotions from './components/OfficialPromotions.vue'
 import PremiumCalculator from './components/PremiumCalculator.vue'
 import FirstPolicyFlow from './components/FirstPolicyFlow.vue'
+import BusinessPracticeFlow from './components/BusinessPracticeFlow.vue'
 import './custom.css'
 export default {
   extends: DefaultTheme,
@@ -31,5 +32,6 @@ export default {
     app.component('OfficialPromotions', OfficialPromotions)
     app.component('PremiumCalculator', PremiumCalculator)
     app.component('FirstPolicyFlow', FirstPolicyFlow)
+    app.component('BusinessPracticeFlow', BusinessPracticeFlow)
   }
 }
