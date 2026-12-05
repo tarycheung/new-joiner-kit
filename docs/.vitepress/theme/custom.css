@@ -291,3 +291,17 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
   html { scroll-behavior: auto; }
   .vp-doc .nj-journey-card, .vp-doc .nj-button { transition:none;transform:none!important; }
 }
+
+
+/* Mobile acceptance: comfortably sized touch targets on task and calculator tools. */
+@media (max-width: 768px) {
+  .vp-doc .premium-tool button,
+  .vp-doc .training-next button,
+  .vp-doc .sim-case-details summary,
+  .vp-doc .sim-roadmap summary,
+  .vp-doc .custom-block.details summary {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+  .vp-doc .nj-resource-catalog summary { min-height: 48px; }
+}
