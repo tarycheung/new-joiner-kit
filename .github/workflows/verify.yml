@@ -105,9 +105,9 @@ jobs:
       - name: Verify official product promotions noticeboard
         run: |
           test -f docs/.vitepress/dist/promotions.html
-          grep -q '最新產品優惠與推廣活動' docs/.vitepress/dist/promotions.html
-          grep -q '官方公開' docs/.vitepress/dist/promotions.html
-          grep -q '2026-11-29' docs/.vitepress/dist/promotions.html
+          grep -q '最新產品優惠' docs/.vitepress/dist/promotions.html
+          grep -q '宏利香港官方優惠總覽' docs/.vitepress/dist/promotions.html
+          grep -q '官方參考' docs/.vitepress/dist/promotions.html
           node scripts/test_promotions.mjs
 
       - name: Install Chrome for mobile browser acceptance
