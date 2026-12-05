@@ -28,8 +28,8 @@ outline: false
   <a href="/fna-interview" class="nj-card"><span>🗣️</span><strong>首次面談與 FNA 實戰</strong><p>3個虛構客戶、8回合提問與面談資料缺口檢討。</p></a>
   <a href="/service-faq" class="nj-card"><span>📝</span><strong>服務問題與回覆範例</strong><p>18個常見客戶問題、搜尋分類、教學回覆與官方核實要點。</p></a>
   <a href="/policy-service" class="nj-card"><span>🗂️</span><strong>保單交付後與續保服務</strong><p>交付、續期保費、資料變更、提款、索償和投訴處理。</p></a>
-  <a href="/first-case-playbook" class="nj-card"><span>🧭</span><strong>首單實戰操作指南</strong><p>來港接待、銀行開戶、合規繳費、簽單清單及首三單陪跑。</p></a>
-  <a href="/first-client-simulation" class="nj-card"><span>🧑‍💼</span><strong>虛擬客戶首單演練</strong><p>三個情境、十關決策、100分制回饋與錯題解析。</p></a>
+  <a href="/first-case-playbook" class="nj-card"><span>🧭</span><strong>首單實戰｜流程圖指南</strong><p>由上而下10個環節；點擊展開來港接待、繳費、簽署清單及首三單陪跑。</p></a>
+  <a href="/first-client-simulation" class="nj-card"><span>🧑‍💼</span><strong>虛擬客戶｜流程式演練</strong><p>選個案 → 逐關作答 → 檢討成績；三個情境、10關決策及100分回饋。</p></a>
   <a href="/iiqe-paper1" class="nj-card"><span>🧩</span><strong>卷一｜保險原理及實務模擬練習</strong><p>公司題庫1,427題＋原創103題；七章分類、75題／120分鐘及錯題重練。</p></a>
   <a href="/iiqe-paper3" class="nj-card"><span>🧠</span><strong>卷三｜長期保險模擬練習</strong><p>公司題庫1,070題＋原創70題；五章分類、50題／75分鐘及錯題回顧。</p></a>
   <a href="/iiqe-paper5" class="nj-card"><span>📈</span><strong>卷五｜投資相連長期保險模擬練習</strong><p>跨來源公司題庫1,457題＋30題原創練習，已去重並支援限時、按章及錯題回顧。</p></a>
