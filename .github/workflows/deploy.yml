@@ -25,6 +25,8 @@ jobs:
           mkdir -p docs/.vitepress/dist/tools/combo-calculator
           cp docs/public/tools/combo-calculator/index.html docs/.vitepress/dist/tools/combo-calculator/index.html
           cmp docs/public/tools/combo-calculator/index.html docs/.vitepress/dist/tools/combo-calculator/index.html
+      - name: Verify restored combination pricing and JPG preview
+        run: node scripts/test_combo_restore.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs/.vitepress/dist
