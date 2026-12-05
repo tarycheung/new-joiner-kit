@@ -14,7 +14,7 @@ assert "copyright: 'New Joiner Kit'" in config
 
 for path in pages:
     text=path.read_text(encoding="utf8")
-    for phrase in ("V1.0.1","網站版本：","教材最後核對：","原教材核對：","閱讀介面更新：","介面更新：","更新紀錄","網站版本："):
+    for phrase in ("V1.0.1","網站版本：","教材最後核對：","原教材核對：","閱讀介面更新：","介面更新：","更新紀錄","網站版本：","公司內部仍待核實的設定","本次跨來源共擷取","公司專屬流程仍待核實"):
         assert phrase not in text, f"Editorial release text leaked into {path}: {phrase}"
     assert "# " in text or "<h1" in text, f"Missing public page heading: {path}"
 
