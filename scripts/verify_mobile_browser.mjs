@@ -49,7 +49,24 @@ for (const size of sizes) {
           return s.display !== 'none' && s.visibility !== 'hidden' && r.width > 0 &&
             r.left >= 0 && r.right > innerWidth + 4 && r.width <= 2500
         }).slice(0, 12).map(el => ({ tag: el.tagName.toLowerCase(), cls: String(el.className).slice(0, 85), width: Math.round(el.getBoundingClientRect().width) })))
-        throw new Error('horizontal overflow '+m.docWidth+'/'+size.width+' possible nodes: '+JSON.stringify(wide))
+        const diagnostic = await page.evaluate(() => {
+          const elements = [...document.querySelectorAll('body *')].map(el => {
+            const r = el.getBoundingClientRect(), st = getComputedStyle(el)
+            return { tag:el.tagName.toLowerCase(), cls:String(el.className).slice(0,70),
+              left:Math.round(r.left), right:Math.round(r.right), width:Math.round(r.width),
+              client:el.clientWidth, scroll:el.scrollWidth, pos:st.position,
+              transform:st.transform.slice(0,35), visibility:st.visibility }
+          }).filter(x => x.right > innerWidth+3 || x.left < -100 || x.scroll > x.client+200)
+          diagnosticSort(elements)
+          function diagnosticSort(list){list.sort((a,b)=> Math.max(b.right-innerWidth,b.scroll-b.client)-Math.max(a.right-innerWidth,a.scroll-a.client))}
+          const startX=scrollX
+          scrollTo(9999,0)
+          const canScroll=scrollX
+          scrollTo(startX,0)
+          return { canScroll, elements:elements.slice(0,18), innerWidth, body:document.body.scrollWidth,
+            root:document.documentElement.scrollWidth }
+        })
+        throw new Error('horizontal overflow '+m.docWidth+'/'+size.width+' possible nodes: '+JSON.stringify(wide)+' diagnostic: '+JSON.stringify(diagnostic))
       }
       if (size.name === 'iphone-390' && ['/', '/dashboard', '/90-day-plan', '/workflow', '/iiqe-paper1', '/policy-management', '/sales-toolkit', '/first-client-simulation'].includes(route)) {
         await page.screenshot({ path: join(reportDir, route === '/' ? 'home-390.png' : route.slice(1)+'-390.png'), animations:'disabled' })
