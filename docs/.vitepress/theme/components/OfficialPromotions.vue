@@ -1,26 +1,35 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import data from '../data/public-promotions.json'
 import { hongKongISODate, promotionStatus, daysUntil, requiresSourceReview, type PromotionStatus } from '../data/promotion-status'
 
 type Offer = (typeof data.offers)[number]
 
 const category = ref('全部')
-const display = ref('current')
+const display = ref<'current' | 'all' | 'expired' | 'review'>('current')
 const search = ref('')
 const today = ref(hongKongISODate(new Date()))
-onMounted(()=>{today.value=hongKongISODate(new Date())})
+let dayTimer: ReturnType<typeof setInterval> | undefined
+onMounted(()=>{
+  today.value=hongKongISODate(new Date())
+  dayTimer=setInterval(()=>{today.value=hongKongISODate(new Date())},60_000)
+})
+onUnmounted(()=>{if(dayTimer)clearInterval(dayTimer)})
 const status=(o:Offer):PromotionStatus=>promotionStatus(today.value,o.startDate,o.endDate)
 const categories=computed(()=>['全部',...new Set(data.offers.map(x=>x.category))])
-const currentCount=computed(()=>data.offers.filter(o=>status(o)==='current'||status(o)==='ending').length)
+const sourceMismatch=(o:Offer)=>'sourceMismatch' in o && o.sourceMismatch===true
+const requiresOfferReview=(o:Offer)=>sourceMismatch(o)||requiresSourceReview(today.value,o.reviewedAt,7)
+const reviewCount=computed(()=>data.offers.filter(requiresOfferReview).length)
+const currentCount=computed(()=>data.offers.filter(o=>(status(o)==='current'||status(o)==='ending')&&!sourceMismatch(o)).length)
 const endingCount=computed(()=>data.offers.filter(o=>status(o)==='ending').length)
-const stale=computed(()=>requiresSourceReview(today.value,data.lastReviewed))
+const stale=computed(()=>requiresSourceReview(today.value,data.lastReviewed,7))
 const visible=computed(()=>{
   const term=search.value.trim().toLocaleLowerCase('zh-HK')
   return data.offers.filter(o=>{
     const state=status(o)
-    if(display.value==='current' && (state==='expired'||state==='upcoming'))return false
+    if(display.value==='current' && (state==='expired'||state==='upcoming'||sourceMismatch(o)))return false
     if(display.value==='expired' && state!=='expired')return false
+    if(display.value==='review' && !requiresOfferReview(o))return false
     if(category.value!=='全部' && o.category!==category.value)return false
     return !term || [o.title,o.summary,o.category,...o.products].join(' ').toLocaleLowerCase('zh-HK').includes(term)
   }).sort((a,b)=>{
@@ -32,8 +41,12 @@ const visible=computed(()=>{
 function formatDate(day:string){return day.replace(/-/g,'/')}
 function reset(){category.value='全部';display.value='current';search.value=''}
 function statusName(o:Offer){
+  if(sourceMismatch(o))return '來源版本待核實'
   const state=status(o)
-  return state==='ending'?'即將截止':state==='expired'?'已過期':state==='upcoming'?'尚未開始':'官網列示期間內'
+  if(state==='expired')return '所載日期已過期'
+  if(state==='upcoming')return '所載日期未開始'
+  if(requiresOfferReview(o))return '所載日期內 · 待覆核'
+  return state==='ending'?'所載日期即將截止':'所載日期範圍內'
 }
 </script>
 
@@ -44,15 +57,15 @@ function statusName(o:Offer){
       <h2>最新產品優惠公告</h2>
       <p>將宏利香港<strong>官方公開</strong>的客戶推廣集中成可搜尋的索引，協助新人了解優惠類別、期限和適用產品；不是本團隊的獨立報價或推廣承諾。</p>
       <div class="promo-stats">
-        <div><strong>{{currentCount}}</strong><span>官方頁列示期內</span></div>
+        <div><strong>{{currentCount}}</strong><span>索引所載日期內</span></div>
         <div><strong>{{endingCount}}</strong><span>7天內到期</span></div>
-        <div><strong>{{data.offers.length}}</strong><span>已編製參考公告</span></div>
+        <div><strong>{{reviewCount}}</strong><span>須重新核對來源</span></div>
       </div>
       <div class="promo-dates">
         <span>宏利官網優惠總覽核對：<strong>{{data.lastReviewed}}</strong></span>
         <span>判斷日期（香港時間）：<strong>{{today}}</strong></span>
       </div>
-      <p v-if="stale" class="promo-stale" role="status">距離上次人工核實已超過30天。即使卡片日期尚未結束，也須先查看宏利官網及當期正式條款；本頁不會自動同步官方網站。</p>
+      <p v-if="stale" class="promo-stale" role="status">距離上次人工核實已超過7天，公告仍可查閱，但不能依本頁推定優惠有效或向客戶報價。請先核對宏利官網及當期正式文件。</p>
     </div>
 
     <div class="promo-main">
@@ -67,6 +80,7 @@ function statusName(o:Offer){
           <button type="button" :aria-pressed="display==='current'" :class="{active:display==='current'}" @click="display='current'">期間內</button>
           <button type="button" :aria-pressed="display==='all'" :class="{active:display==='all'}" @click="display='all'">全部公告</button>
           <button type="button" :aria-pressed="display==='expired'" :class="{active:display==='expired'}" @click="display='expired'">已過期</button>
+          <button type="button" :aria-pressed="display==='review'" :class="{active:display==='review'}" @click="display='review'">待核實 ({{reviewCount}})</button>
         </div>
         <div class="promo-fields">
           <div><label for="promo-keyword">搜尋產品或優惠</label><input id="promo-keyword" v-model="search" type="search" placeholder="例如：危疾、預繳、年金" autocomplete="off"/></div>
@@ -78,7 +92,7 @@ function statusName(o:Offer){
         <article v-for="o in visible" :key="o.id" class="promo-card">
           <div class="promo-card-top">
             <span class="promo-category">{{o.category}}</span>
-            <span class="promo-status" :class="status(o)">{{statusName(o)}}</span>
+            <span class="promo-status" :class="sourceMismatch(o)?'review':status(o)">{{statusName(o)}}</span>
           </div>
           <h3>{{o.title}}</h3>
           <p class="promo-summary">{{o.summary}}</p>
@@ -88,9 +102,11 @@ function statusName(o:Offer){
             <span>截至：<strong>{{formatDate(o.endDate)}}</strong></span>
           </div>
           <p class="promo-caution"><strong>核實重點：</strong>{{o.notes}}</p>
-          <a class="promo-source" :href="o.sourceUrl" target="_blank" rel="noopener noreferrer">開啟對應宏利官方優惠 PDF ↗</a>
+          <p v-if="sourceMismatch(o)" class="promo-source-conflict" role="alert">{{'sourceCheckNote' in o ? o.sourceCheckNote : '來源版本不一致，不能當作有效推廣。'}}</p>
+          <p v-else-if="requiresOfferReview(o)" class="promo-source-conflict">距離本公告上次核對已超過7天；必須重新查證正式單張。</p>
+          <a class="promo-source" :href="o.sourceUrl" target="_blank" rel="noopener noreferrer">{{sourceMismatch(o)?'核對有版本差異的官方 PDF ↗':'開啟對應宏利官方優惠 PDF ↗'}}</a>
           <a class="promo-latest" :href="data.officialHub" target="_blank" rel="noopener noreferrer">查閱宏利優惠總覽 ↗</a>
-          <small>人工核對 {{o.reviewedAt}} · 官方公開資料索引 · 並非正式報價</small>
+          <small>原始資料核對 {{o.reviewedAt}} · 日期範圍不代表合資格或仍接受申請 · 並非正式報價</small>
         </article>
       </div>
       <div v-else class="promo-empty" role="status">
@@ -98,7 +114,7 @@ function statusName(o:Offer){
         <p>如需了解最新活動，請直接查看宏利官方繁體中文推廣頁。</p>
         <button type="button" @click="reset">顯示所有期間內公告</button>
       </div>
-      <p class="promo-footnote">請開啟 PDF 後直接核對文件實際版本及活動期限；網站僅按香港日期比對所載活動起止日，<strong>不是即時優惠有效性查詢</strong>；「期間內」不代表公司仍接受申請、所有客戶均合資格或最新 PDF 已完成更新。不要將本頁的推廣利息當作保單 IRR、提款收益或保證回報。</p>
+      <p class="promo-footnote">「待核實」項目包括核對超過7天或來源有版本差異的活動；來源版本不一致的公告不列為現行推廣。請開啟 PDF 後直接核對文件實際版本及活動期限；網站僅按香港日期比對所載活動起止日，<strong>不是即時優惠有效性查詢</strong>；「期間內」不代表公司仍接受申請、所有客戶均合資格或最新 PDF 已完成更新。不要將本頁的推廣利息當作保單 IRR、提款收益或保證回報。</p>
     </div>
   </div>
 </template>
@@ -137,7 +153,7 @@ function statusName(o:Offer){
 .promo-category{color:var(--vp-c-brand-1);font-size:11px;font-weight:800}
 .promo-status{font-size:10px;border-radius:99px;background:var(--vp-c-bg-soft);color:var(--vp-c-text-2);padding:4px 8px;white-space:nowrap;font-weight:700}
 .promo-status.ending{color:#a46a22;background:var(--vp-c-warning-soft)}
-.promo-status.expired{color:var(--vp-c-text-3)}
+.promo-status.expired{color:var(--vp-c-text-3)}.promo-status.review{color:var(--vp-c-danger-1);background:var(--vp-c-danger-soft)}.promo-source-conflict{font-size:12px;line-height:1.7;color:var(--vp-c-danger-1);padding:9px;background:var(--vp-c-danger-soft);border-radius:8px;margin:0}
 .promo-status.current{color:var(--vp-c-brand-1);background:var(--vp-c-brand-soft)}
 .promo-card h3{font-size:16px;line-height:1.5;margin:0}
 .promo-summary{font-size:13px;line-height:1.8;margin:0}
