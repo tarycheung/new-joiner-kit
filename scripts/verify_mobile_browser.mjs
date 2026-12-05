@@ -14,6 +14,7 @@ const routes = ['/', '/start', '/dashboard', '/90-day-plan', '/onboarding',
 const sizes = [
   { name: 'android-360', width: 360, height: 800, isMobile: true, hasTouch: true },
   { name: 'iphone-390', width: 390, height: 844, isMobile: true, hasTouch: true },
+  { name: 'iphone-landscape-844', width: 844, height: 390, isMobile: true, hasTouch: true },
   { name: 'tablet-768', width: 768, height: 1024, isMobile: true, hasTouch: true }
 ]
 const failures = [], warnings = [], measurements = []
@@ -67,6 +68,9 @@ for (const size of sizes) {
             root:document.documentElement.scrollWidth }
         })
         throw new Error('horizontal overflow '+m.docWidth+'/'+size.width+' possible nodes: '+JSON.stringify(wide)+' diagnostic: '+JSON.stringify(diagnostic))
+      }
+      if ((size.name === 'tablet-768' || size.name === 'iphone-landscape-844') && route === '/') {
+        await page.screenshot({ path: join(reportDir, size.name+'-home.png'), animations:'disabled' })
       }
       if (size.name === 'iphone-390' && ['/', '/dashboard', '/90-day-plan', '/workflow', '/iiqe-paper1', '/policy-management', '/sales-toolkit', '/first-client-simulation'].includes(route)) {
         await page.screenshot({ path: join(reportDir, route === '/' ? 'home-390.png' : route.slice(1)+'-390.png'), animations:'disabled' })
