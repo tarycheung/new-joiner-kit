@@ -45,7 +45,7 @@ const subtitle = computed(() => props.kind === 'case'
   : '先看玩法，再進入互動演練；不用一開始讀完所有規則。')
 const count = computed(() => props.kind === 'case' ? '4 階段 · 10 環節' : '4 階段 · 10 關演練')
 function openDetail(anchor: string) {
-  if (props.kind !== 'case' || typeof document === 'undefined') return
+  if (typeof document === 'undefined') return
   const heading = document.getElementById(anchor)
   const details = heading?.nextElementSibling
   if (details instanceof HTMLDetailsElement) details.open = true
