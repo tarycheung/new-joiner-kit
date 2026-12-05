@@ -10,13 +10,13 @@ import SalesToolkit from './.vitepress/theme/components/SalesToolkit.vue'
 
 ### 保費優惠及預繳計算器
 
-<a href="/tools/premium-calculator/" target="_self">開啟保費優惠計算器及 PNG 生成器</a>
+<a href="/tools/premium-calculator/" target="_self">開啟保費優惠計算器及 JPG 生成器</a>
 
 僅限美元保單，支援五年繳費、首兩年保費折扣、提前預繳利息及自動保監局徵費試算。
 
 ### 組合投保優惠計算器
 
-<a href="/tools/combo-calculator/" target="_self">開啟組合投保優惠計算器及 PNG 生成器</a>
+<a href="/tools/combo-calculator/" target="_self">開啟組合投保優惠計算器及 JPG 生成器</a>
 
 指定人壽／危疾保障＋合資格儲蓄計劃，產品及繳費年期自動匹配，獨立計算第二年度額外折扣。
 
