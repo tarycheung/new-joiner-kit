@@ -261,14 +261,32 @@ await test('390px both offer image generators fail closed after expiry',async()=
   }
   await context.close()
 })
-await test('390px both offer image generators stop when rules are over 7 days old',async()=>{
+await test('390px premium calculator pauses after 7 days; restored combo keeps previous preview behavior',async()=>{
   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
   const page=await context.newPage()
   await page.clock.install({time:new Date('2026-12-10T03:00:00Z')})
-  for(const [url,id] of [['/tools/premium-calculator/index.html','#save'],['/tools/combo-calculator/index.html','#jpg']]){
-    await page.goto(root+url,{waitUntil:'domcontentloaded'})
-    await page.locator(id).waitFor()
-    if(await page.locator(id).isEnabled())throw Error('Stale-rule JPG enabled: '+url)
+  await page.goto(root+'/tools/premium-calculator/index.html',{waitUntil:'domcontentloaded'})
+  await page.locator('#save').waitFor()
+  if(await page.locator('#save').isEnabled())throw Error('Premium calculator stale-rule JPG enabled')
+  await page.goto(root+'/tools/combo-calculator/index.html',{waitUntil:'domcontentloaded'})
+  await page.locator('#jpg').waitFor()
+  if(!(await page.locator('#jpg').isEnabled()))throw Error('Restored combo JPG unexpectedly disabled')
+  await context.close()
+})
+await test('390px restored combo switches modes and displays JPG preview',async()=>{
+  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
+  const page=await context.newPage()
+  await page.clock.install({time:new Date('2026-12-06T03:00:00Z')})
+  await page.goto(root+'/tools/combo-calculator/index.html',{waitUntil:'domcontentloaded'})
+  for (const [mode,expected] of [['人壽＋儲蓄','人壽保障'],['危疾＋儲蓄','危疾保障'],['三重組合','人壽保障']]){
+    await page.getByRole('button',{name:mode,exact:true}).click()
+    if(!(await page.locator('#form').innerText()).includes(expected))throw Error('Combo tab failed: '+mode)
+    if(!(await page.locator('#result').innerText()).includes('組合投保額外節省'))throw Error('Missing calculated result: '+mode)
+    if(!(await page.locator('#jpg').isEnabled()))throw Error('Previous JPG mode not restored: '+mode)
+    await page.locator('#jpg').click()
+    await page.locator('#jpg-preview-overlay img').waitFor()
+    if(!(await page.locator('#jpg-preview-overlay img').getAttribute('src')).startsWith('data:image/jpeg;base64,'))throw Error('JPG preview data missing: '+mode)
+    await page.getByRole('button',{name:'返回計算器'}).click()
   }
   await context.close()
 })
