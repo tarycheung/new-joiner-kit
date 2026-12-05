@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/refresh-premium-rate.yml'
       - 'scripts/refresh_premium_rate.mjs'
+      - 'scripts/wait_official_rate.mjs'
   schedule:
     - cron: '7 * * * *'
   workflow_dispatch:
@@ -23,6 +24,8 @@ jobs:
           node-version: '22'
       - run: npm install --no-audit --no-fund
       - run: npm install --no-save --no-audit --no-fund playwright-core
+      - name: Verify delayed table and iframe extraction
+        run: node scripts/test_wait_official_rate.mjs
       - name: Read official Manulife premium exchange rate
         run: node scripts/refresh_premium_rate.mjs
       - name: Commit only verified changes
