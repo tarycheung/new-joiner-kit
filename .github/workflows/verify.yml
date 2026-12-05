@@ -113,7 +113,7 @@ jobs:
       - name: Install Chrome for mobile browser acceptance
         run: |
           npm install --no-save --package-lock=false playwright
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium webkit
       - name: Validate 26 pages at Android, iPhone and tablet widths
         run: |
           npm run docs:preview -- --host 127.0.0.1 --port 4173 > /tmp/nj-vitepress-preview.log 2>&1 &
