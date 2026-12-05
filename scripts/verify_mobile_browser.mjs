@@ -153,6 +153,14 @@ await test('390px premium manual rate conversion', async () => {
   await page.goto(root+'/policy-management',{waitUntil:'domcontentloaded'})
   await page.getByRole('button',{name:/手動輸入官方匯率/}).click()
   await page.getByPlaceholder('請填入官方 USD/HKD 匯率').fill('7.8325')
+  const today = await page.evaluate(() => {
+    const parts = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Hong_Kong',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date())
+    const p = Object.fromEntries(parts.map(x => [x.type,x.value]))
+    return p.year+'-'+p.month+'-'+p.day
+  })
+  await page.locator('.premium-tool input[type="date"]').fill(today)
+  if(await page.locator('.premium-tool .result strong').textContent() !== '—')throw Error('Unconfirmed manual rate already used')
+  await page.locator('.premium-tool .manual-confirm input').check()
   await page.getByRole('button',{name:'使用此匯率計算'}).click()
   const amount = await page.locator('.premium-tool .result strong').textContent()
   if(!amount?.includes('78,325.00'))throw Error('Conversion not shown '+amount)
@@ -215,6 +223,52 @@ await test('390px dark-mode responsive smoke', async () => {
     const m=await page.evaluate(()=>({root:document.documentElement.scrollWidth,width:innerWidth}))
     if(m.root>392||m.width>392)throw Error('Dark viewport overflow '+route+' '+JSON.stringify(m))
     if(route==='/')await page.screenshot({path:join(reportDir,'home-dark-390.png'),animations:'disabled'})
+  }
+  await context.close()
+})
+await test('390px stale premium snapshot cannot auto-convert to a payment figure',async()=>{
+  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
+  const page=await context.newPage()
+  await page.goto(root+'/policy-management',{waitUntil:'domcontentloaded'})
+  await page.locator('.premium-tool .exchange-rate small').first().waitFor()
+  const date=await page.locator('.premium-tool .exchange-rate').innerText()
+  if(date.includes('2026-12-01')){
+    const amount=(await page.locator('.premium-tool .result strong').textContent())?.trim()
+    if(amount!=='—')throw Error('Historical snapshot still computed '+amount)
+  }
+  await context.close()
+})
+await test('390px promotion source mismatch appears in review tab',async()=>{
+  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
+  const page=await context.newPage()
+  await page.goto(root+'/promotions',{waitUntil:'domcontentloaded'})
+  await page.getByRole('button',{name:/待核實/}).click()
+  if(!(await page.locator('.promo-source-conflict').count()))throw Error('No source conflict warning')
+  const mismatch=await page.locator('.promo-card').filter({hasText:'豐收樂享'}).innerText()
+  if(!mismatch.includes('來源版本待核實'))throw Error('Harvest listing was not flagged')
+  await context.close()
+})
+await test('390px both offer image generators fail closed after expiry',async()=>{
+  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
+  const page=await context.newPage()
+  await page.clock.install({time:new Date('2027-01-02T03:00:00Z')})
+  for(const [url,id] of [['/tools/premium-calculator/','#save'],['/tools/combo-calculator/','#jpg']]){
+    await page.goto(root+url,{waitUntil:'domcontentloaded'})
+    await page.locator(id).waitFor()
+    if(await page.locator(id).isEnabled())throw Error('Expired image generator active: '+url)
+    const text=await page.locator('#status').innerText()
+    if(!/到期|停止|暫停|已結束/.test(text))throw Error('Missing expiry explanation: '+url+' '+text)
+  }
+  await context.close()
+})
+await test('390px both offer image generators stop when rules are over 7 days old',async()=>{
+  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
+  const page=await context.newPage()
+  await page.clock.install({time:new Date('2026-12-10T03:00:00Z')})
+  for(const [url,id] of [['/tools/premium-calculator/','#save'],['/tools/combo-calculator/','#jpg']]){
+    await page.goto(root+url,{waitUntil:'domcontentloaded'})
+    await page.locator(id).waitFor()
+    if(await page.locator(id).isEnabled())throw Error('Stale-rule JPG enabled: '+url)
   }
   await context.close()
 })
