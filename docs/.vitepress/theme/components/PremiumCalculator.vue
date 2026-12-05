@@ -98,7 +98,7 @@ function chooseManual() {
   message.value = '手動模式：請開啟宏利官方保費匯率頁，核對 USD→HKD 數值及頁面日期；本站不會自動驗證手動數據。'
 }
 function confirmManual() {
-  if (!validManual.value || !manualAcknowledged.value || !/^20\\d{2}-\\d{2}-\\d{2}$/.test(manualEffectiveDate.value) ||
+  if (!validManual.value || !manualAcknowledged.value || !/^20\d{2}-\d{2}-\d{2}$/.test(manualEffectiveDate.value) ||
       manualEffectiveDate.value > clockDay.value) return
   source.value = 'manual'
   reviewed.value = true
