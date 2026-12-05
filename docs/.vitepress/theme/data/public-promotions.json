@@ -215,7 +215,9 @@
       "sourceUrl": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/harvest-saver-single-premium-3-year-maturity.pdf",
       "reviewedAt": "2026-11-30",
       "region": "香港／適用司法管轄區",
-      "kind": "official-public"
+      "kind": "official-public",
+      "sourceMismatch": true,
+      "sourceCheckNote": "2026-12-06：宏利優惠總覽列示另一段期限（至2027-01-04）；取得的同名官方 PDF 呈現不同版本內容。待人工核實當期正式單張前，暫停將此項視為可用優惠。"
     },
     {
       "id": "premium-class",
