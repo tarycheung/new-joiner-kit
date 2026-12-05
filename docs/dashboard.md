@@ -8,6 +8,18 @@ outline: [2, 3]
 
 **從這裡開始，了解已完成甚麼、目前進行到哪個學習階段，以及下一項建議做甚麼。**
 
+## 我的學習進度
+
+<LearningDashboard />
+
+## 備份與還原｜換裝置前先保存
+
+<LearningBackup />
+
+## 使用說明｜按需要展開
+
+:::: details 學習記錄的來源與重要限制
+
 本頁將原有的 [90天培訓進度表](/90-day-plan)、IIQE卷一、卷三與卷五模擬題、[FNA面談](/fna-interview)、[虛擬客戶首單演練](/first-client-simulation)、[客戶異議演練](/objection-roleplay)、[保單交付後與續保服務](/policy-service)及[主管帶教中心](/mentor-review)集中管理。
 
 ::: tip 重要｜進度的真實意義
@@ -16,13 +28,7 @@ outline: [2, 3]
 其他模組只保留**最近一次或正在進行的練習**。如果在原模組重新開始，先前的結果可能被取代；Dashboard 不會虛構歷史最佳成績，也不會將模擬題成績當成官方考試結果。
 :::
 
-## 我的學習進度
-
-<LearningDashboard />
-
-## 備份與還原｜換裝置前先保存
-
-<LearningBackup />
+::::
 
 ## 這個 Dashboard 如何運作？
 
