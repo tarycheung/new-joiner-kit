@@ -26,7 +26,7 @@ outline: [2, 2]
 
 [**回到學習 Dashboard →**](/dashboard) · [**查看第一週4項任務 →**](/start)
 
-> **公開版 V1.0.1**｜**教材資料核對：2026-11-28**｜**閱讀介面更新：2026-12-06**。這是團隊的學習安排，不是宏利正式招募津貼、業績或公司考核條件；進度僅存於本機瀏覽器。
+> 本計劃是團隊學習安排，並非公司正式津貼、業績或考核條件；進度僅保存在目前瀏覽器。
 
 ::::
 
@@ -158,15 +158,14 @@ outline: [2, 2]
 
 ::::
 
-:::: details 版本、資料使用界線及官方參考
+:::: details 使用提醒及官方參考
 
-## 五｜版本及使用邊界
+## 五｜使用說明及官方參考
 
-**30／60／90天學習計劃是團隊建議框架，不是公司正式津貼條款、最低產能要求、培訓合格證明或持牌審批流程。** 這一版沒有使用未公開的宏利內部合約、佣金指標、考核表或個人資料。
+**30／60／90天學習計劃是團隊建議框架，不是公司正式津貼條款、最低產能要求、培訓合格證明或持牌審批流程。** 不涉及未公開的公司合約、佣金指標或員工個人資料。
 
 官方參考：[保監局持牌人資格及考試要求](https://www.ia.org.hk/tc/supervision/reg_ins_intermediaries/insurance_intermediaries_qualifying_examination.html) · [持續專業培訓 CPD](https://www.ia.org.hk/tc/supervision/reg_ins_intermediaries/cpd.html) · [保險中介人監管規則](https://www.ia.org.hk/tc/supervision/reg_ins_intermediaries/regulatory_instruments.html) · [PEAK IIQE](https://www.peak.edu.hk/exam/en/iiqe)。
 
-待日後取得並核對可合法使用的公司內部文件，再在**私人知識庫**加入真正的培訓平台、指定課程、負責部門、入職津貼、評核及個人授權程序。
 
 ::::
 
