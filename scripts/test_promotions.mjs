@@ -68,7 +68,7 @@ try {
   const src=readFileSync('docs/.vitepress/theme/components/OfficialPromotions.vue','utf8')
   assert.ok(src.includes('promotionStatus(today.value,o.startDate,o.endDate)'))
   assert.ok(src.includes('sourceMismatch(o)') && src.includes('待核實'))
-  assert.ok(src.includes('requiresSourceReview(today.value,data.lastReviewed)'))
+  assert.ok(src.includes('requiresSourceReview(today.value,data.lastReviewed,7)'))
   assert.ok(src.includes('data.officialHub'))
   assert.ok(src.includes('超過7天') && !src.includes('超過30天'))
   assert.ok(src.includes('o.sourceUrl') && !src.includes('o.flyerDateNote'),'Keep direct official PDF links without unverified outdated badges')
