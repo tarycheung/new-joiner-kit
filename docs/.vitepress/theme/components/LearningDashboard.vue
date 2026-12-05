@@ -149,7 +149,7 @@ async function copySummary() {
         </div>
         <div class="ld-kpi">
           <span>有本機記錄的模組</span>
-          <strong>{{overview.savedModuleCount}}<small> / 7</small></strong>
+          <strong>{{overview.savedModuleCount}}<small> / {{modules.length}}</small></strong>
           <small>含進行中與最近一次結果</small>
         </div>
         <div class="ld-kpi">
@@ -190,7 +190,7 @@ async function copySummary() {
         <div class="ld-modules">
           <article v-for="(item,i) in modules" :key="item.id" class="ld-module">
             <div class="ld-module-head">
-              <div class="ld-icon">{{['Ⅰ','Ⅲ','問','案','答','服','教'][i]}}</div>
+              <div class="ld-icon">{{ ({ paper1:'Ⅰ', paper3:'Ⅲ', paper5:'Ⅴ', fna:'問', 'first-client':'案', objection:'答', service:'服', mentor:'教' } as Record<string,string>)[item.id] || '學' }}</div>
               <span class="ld-status" :class="statusType(item)">{{statusLabel(item)}}</span>
             </div>
             <small class="ld-category">{{item.group}}</small>
