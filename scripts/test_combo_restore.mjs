@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { runInNewContext } from 'node:vm'
+import { createContext, runInContext } from 'node:vm'
 
 const file = 'docs/public/tools/combo-calculator/index.html'
 const html = readFileSync(file, 'utf8')
@@ -8,10 +8,11 @@ const begin = html.indexOf('const D=')
 const end = html.indexOf('const palette=', begin)
 assert.ok(begin > 0 && end > begin, 'Cannot extract combination pricing model')
 const sandbox = { module: { exports: {} }, Date, Intl, Math, Object, Number, Error }
-runInNewContext(html.slice(begin, end), sandbox, { timeout: 1000 })
+const context = createContext(sandbox)
+runInContext(html.slice(begin, end), context, { timeout: 1000 })
 const { calculate, active } = sandbox.module.exports
-const D = runInNewContext('D', sandbox)
-const R = runInNewContext('R', sandbox)
+const D = runInContext('D', context)
+const R = runInContext('R', context)
 const date = '2026-12-06'
 
 assert.equal(active(R, date), true)
