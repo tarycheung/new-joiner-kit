@@ -106,7 +106,7 @@ export default defineConfig({
             text: '03｜簽單與業務實戰',
             collapsed: true,
             items: [
-              { text: '第一張保單 SOP', link: '/workflow' },
+              { text: '第一張保單｜流程圖 SOP', link: '/workflow' },
               { text: '首單實戰操作指南', link: '/first-case-playbook' },
               { text: '虛擬客戶首單演練', link: '/first-client-simulation' }
             ]
