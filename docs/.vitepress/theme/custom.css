@@ -305,3 +305,8 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
   }
   .vp-doc .nj-resource-catalog summary { min-height: 48px; }
 }
+
+/* Keep the branded eyebrow readable on Safari-engine narrow screens. */
+@media (max-width: 540px) {
+  .vp-doc .nj-eyebrow { font-size: 11px; letter-spacing: .09em; }
+}
