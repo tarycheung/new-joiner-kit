@@ -250,8 +250,9 @@ await test('390px both offer image generators fail closed after expiry',async()=
   const page=await context.newPage()
   await page.clock.install({time:new Date('2027-01-02T03:00:00Z')})
   for(const [url,id] of [['/tools/premium-calculator/index.html','#save'],['/tools/combo-calculator/index.html','#jpg']]){
-    await page.goto(root+url,{waitUntil:'domcontentloaded'})
-    await page.locator(id).waitFor()
+    const res=await page.goto(root+url,{waitUntil:'domcontentloaded'})
+    if(!res?.ok())throw Error('Standalone calculator HTTP '+res?.status()+' '+url)
+    await page.locator(id).waitFor({timeout:10000})
     if(await page.locator(id).isEnabled())throw Error('Expired image generator active: '+url)
     const text=await page.locator('#status').innerText()
     if(!/到期|停止|暫停|已結束/.test(text))throw Error('Missing expiry explanation: '+url+' '+text)
@@ -263,8 +264,9 @@ await test('390px both offer image generators stop when rules are over 7 days ol
   const page=await context.newPage()
   await page.clock.install({time:new Date('2026-12-10T03:00:00Z')})
   for(const [url,id] of [['/tools/premium-calculator/index.html','#save'],['/tools/combo-calculator/index.html','#jpg']]){
-    await page.goto(root+url,{waitUntil:'domcontentloaded'})
-    await page.locator(id).waitFor()
+    const res=await page.goto(root+url,{waitUntil:'domcontentloaded'})
+    if(!res?.ok())throw Error('Standalone calculator HTTP '+res?.status()+' '+url)
+    await page.locator(id).waitFor({timeout:10000})
     if(await page.locator(id).isEnabled())throw Error('Stale-rule JPG enabled: '+url)
   }
   await context.close()
