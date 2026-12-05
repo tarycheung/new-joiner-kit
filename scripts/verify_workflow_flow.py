@@ -13,7 +13,7 @@ assert "<FirstPolicyFlow />" in source, "Visual flow missing from SOP"
 assert "app.component('FirstPolicyFlow', FirstPolicyFlow)" in theme, "Visual flow component not registered"
 ids = re.findall(r"^## (\d{2})｜.+?\{#step-(\d{2})\}$", source, re.M)
 assert ids == [(f"{i:02d}", f"{i:02d}") for i in range(1, 11)], "Detailed steps no longer match the 10 clickable flow nodes"
-numbers = re.findall(r"number: '(\d{2})', title:", component)
+numbers = re.findall(r"\{ number: '(\d{2})', title:", component)
 assert numbers == [f"{i:02d}" for i in range(1, 11)], "Flow nodes out of order"
 assert source.count(":::: details ") == 12, "Ten detailed steps and two reference sections must remain collapsed"
 assert len(re.findall(r"^- \[ \] ", source, re.M)) == 26, "Original 26 safety/operations checkboxes must remain present"
