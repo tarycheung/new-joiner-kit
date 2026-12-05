@@ -43,18 +43,24 @@ export default defineConfig({
     siteTitle: 'New Joiner Kit',
     nav: [
       { text: '首頁', link: '/' },
-      { text: '開始使用', link: '/start' },
-      { text: '學習總覽', link: '/dashboard' },
-      { text: '最新產品優惠', link: '/promotions' },
-      { text: '銷售素材庫', link: '/sales-toolkit' },
-      { text: '90天培訓計劃', link: '/90-day-plan' },
+      { text: '開始學習', items: [
+        { text: '新人必讀', link: '/start' },
+        { text: '學習總覽 Dashboard', link: '/dashboard' },
+        { text: '90天培訓計劃', link: '/90-day-plan' },
+        { text: '考牌及入職', link: '/onboarding' }
+      ] },
       { text: '考牌練習', items: [
         { text: '卷一｜保險原理及實務模擬練習', link: '/iiqe-paper1' },
         { text: '卷三｜長期保險模擬練習', link: '/iiqe-paper3' },
         { text: '卷五｜投資相連長期保險模擬練習', link: '/iiqe-paper5' }
       ] },
-      { text: '常見問題', link: '/faq' },
-      { text: '內部資料', link: '/internal' }
+      { text: '常用工具', items: [
+        { text: '保費計算及付款指引', link: '/policy-management' },
+        { text: '最新產品優惠', link: '/promotions' },
+        { text: '銷售素材庫', link: '/sales-toolkit' },
+        { text: '常見問題', link: '/faq' },
+        { text: '內部資料', link: '/internal' }
+      ] }
     ],
     sidebar: [
       {

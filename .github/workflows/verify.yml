@@ -109,3 +109,23 @@ jobs:
           grep -q '官方公開' docs/.vitepress/dist/promotions.html
           grep -q '2026-11-29' docs/.vitepress/dist/promotions.html
           node scripts/test_promotions.mjs
+
+      - name: Install Chrome for mobile browser acceptance
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Validate 26 pages at Android, iPhone and tablet widths
+        run: |
+          npm run docs:preview -- --host 127.0.0.1 --port 4173 > /tmp/nj-vitepress-preview.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:4173/ > /dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/verify_mobile_browser.mjs
+      - name: Upload mobile test results and screenshots
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-ui-report
+          path: mobile-artifacts/
+          if-no-files-found: ignore
