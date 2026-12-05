@@ -230,12 +230,9 @@ await test('390px stale premium snapshot cannot auto-convert to a payment figure
   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
   const page=await context.newPage()
   await page.goto(root+'/policy-management',{waitUntil:'domcontentloaded'})
-  await page.locator('.premium-tool .exchange-rate small').first().waitFor()
-  const date=await page.locator('.premium-tool .exchange-rate').innerText()
-  if(date.includes('2026-12-01')){
-    const amount=(await page.locator('.premium-tool .result strong').textContent())?.trim()
-    if(amount!=='—')throw Error('Historical snapshot still computed '+amount)
-  }
+  await page.getByText('官方匯率更新日期：2026-12-01').waitFor({timeout:10000})
+  const amount=(await page.locator('.premium-tool .result strong').textContent())?.trim()
+  if(amount!=='—')throw Error('Historical snapshot still computed '+amount)
   await context.close()
 })
 await test('390px promotion source mismatch appears in review tab',async()=>{
