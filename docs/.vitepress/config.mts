@@ -6,7 +6,7 @@ export default defineConfig({
   description: '新人入門指南 · 從入門，到專業',
   base: '/',
   cleanUrls: true,
-  lastUpdated: true,
+  lastUpdated: false,
   markdown: {
     // Render standard Markdown task markers (- [ ] / - [x]) as accessible,
     // native checkboxes. VitePress does not transform these by default.
@@ -155,6 +155,6 @@ export default defineConfig({
     sidebarMenuLabel: '目錄',
     darkModeSwitchLabel: '外觀',
     lastUpdated: { text: '最近更新' },
-    footer: { message: '本網站提供一般入門資訊；公司政策以最新正式文件為準。請勿上傳客戶資料或公司機密文件。', copyright: 'New Joiner Kit · V1.0.1' }
+    footer: { message: '本網站提供一般入門資訊；公司政策以最新正式文件為準。請勿上傳客戶資料或公司機密文件。', copyright: 'New Joiner Kit' }
   }
 })

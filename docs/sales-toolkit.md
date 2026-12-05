@@ -20,7 +20,7 @@ import SalesToolkit from './.vitepress/theme/components/SalesToolkit.vue'
 
 指定人壽／危疾保障＋合資格儲蓄計劃，產品及繳費年期自動匹配，獨立計算第二年度額外折扣。
 
-兩款工具僅在所載活動期內、且折扣參數核對未超過7天時開放 JPG 生成；組合工具含未核實參數時亦會停用 JPG。符合條件時支援高清 JPG 新分頁預覽、手機長按儲存至相簿及下載圖片。
+優惠資訊未獲確認或活動已結束時，JPG 輸出會暫停。符合條件時可預覽、儲存或下載圖片。
 
 ### 最新產品優惠
 
@@ -28,7 +28,13 @@ import SalesToolkit from './.vitepress/theme/components/SalesToolkit.vue'
 
 以上工具僅供學習試算，須核對最新正式推廣條款及適用資格；對客使用及匯出圖片須符合公司宣傳審核及地域限制。
 
-## 產品銷售宣傳圖
+## 銷售素材庫
+
+<SalesToolkit />
+
+## 教學示例｜按需要展開
+
+:::: details 儲蓄方案演示
 
 ### 客戶規劃案例｜CS-001 宏摯傳承
 
@@ -40,7 +46,9 @@ import SalesToolkit from './.vitepress/theme/components/SalesToolkit.vue'
 | CS-001-B | 100,000 | 5年 | 500,000 | 8% / 8% | 484,000 |
 | CS-001-C | 200,000 | 5年 | 1,000,000 | 8% / 8% | 968,000 |
 
-<SalesToolkit />
+::::
+
+:::: details 資金配置與儲蓄紀律
 
 ### 理財理念｜FP-001 資金配置與儲蓄紀律
 
@@ -49,6 +57,8 @@ import SalesToolkit from './.vitepress/theme/components/SalesToolkit.vue'
 #### 溝通話術
 
 不同用途的資金需要不同安排。儲蓄保險並非追求最高回報，而是可協助建立長期儲蓄紀律。提前退保可能造成損失，非保證利益可能高於或低於演示，須按客戶需要及負擔能力評估。
+
+::::
 
 ## 銷售話術及客戶異議處理
 

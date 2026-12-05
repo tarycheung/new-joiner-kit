@@ -6,16 +6,7 @@ outline: [2, 3]
 
 # 卷三｜長期保險模擬練習
 
-這個模組隸屬 **[考牌及入職](/onboarding)**，提供兩套獨立練習：**公司題庫 1,070 題**及**本站原創題庫 70 題**，合共 **1,140 題**。題目按卷三（Long Term Insurance）五章學習方向分類，支援限時作答、自動評分、答案檢視與錯題重練；並非 PEAK 正式試題。
-
-::: tip 題庫規模與練習規格
-- **公司題庫：1,070 題**（依來源教材收錄；可檢視答案、已提供的解析及來源頁碼）。
-- **本站原創：70 題**（獨立編寫的教學題目）。
-- **全卷練習：50 題／75 分鐘**。按本頁引用的 PEAK 考試規定，正式卷三及格門檻為 **70%**（50題至少35題）。
-- **快速練習：10 題／15 分鐘**；另設按章練習。
-
-題庫量不等於正式題目數、真題命中率或保證合格；每章抽題比例由本站設定，並非 PEAK 官方分佈。
-:::
+**公司題庫 1,070 題 · 原創練習 70 題。** 可選全卷50題／75分鐘、快速10題／15分鐘或按章練習。選擇題庫即可開始；**並非 PEAK 正式試題**。
 
 <script setup>
 import companyBank from './.vitepress/theme/data/company-quiz/paper3.json'
@@ -29,6 +20,26 @@ import companyBank from './.vitepress/theme/data/company-quiz/paper3.json'
 
 <Paper3Quiz />
 
+## 學習補充資料
+
+:::: details 題庫及練習說明
+
+這個模組隸屬 **[考牌及入職](/onboarding)**，提供兩套獨立練習：**公司題庫 1,070 題**及**本站原創題庫 70 題**，合共 **1,140 題**。題目按卷三（Long Term Insurance）五章學習方向分類，支援限時作答、自動評分、答案檢視與錯題重練；並非 PEAK 正式試題。
+
+::: tip 題庫規模與練習規格
+- **公司題庫：1,070 題**（依來源教材收錄；可檢視答案、已提供的解析及來源頁碼）。
+- **本站原創：70 題**（獨立編寫的教學題目）。
+- **全卷練習：50 題／75 分鐘**。按本頁引用的 PEAK 考試規定，正式卷三及格門檻為 **70%**（50題至少35題）。
+- **快速練習：10 題／15 分鐘**；另設按章練習。
+
+題庫量不等於正式題目數、真題命中率或保證合格；每章抽題比例由本站設定，並非 PEAK 官方分佈。
+:::
+
+::::
+
+
+:::: details 五章學習方向（原創題庫）
+
 ## 五章學習方向（原創題庫）
 
 | 章節 | 主題 | 本站原創題數 |
@@ -40,6 +51,10 @@ import companyBank from './.vitepress/theme/data/company-quiz/paper3.json'
 | 第五章 | 人壽保險程序 | 15 題 |
 | **合計** | | **70 題** |
 
+::::
+
+:::: details 三種練習方式與建議次序
+
 ## 三種練習方式與建議次序
 
 1. **按章練習：** 先熟悉五章核心知識。公司題庫每次最多抽20題；原創題庫使用所選章節題目，限時30分鐘。
@@ -48,6 +63,10 @@ import companyBank from './.vitepress/theme/data/company-quiz/paper3.json'
 
 交卷後可使用「**只看錯題**」和「**錯題再練**」補強弱項；重要法律及產品數據請核對當期官方研習資料。
 
+::::
+
+:::: details 使用及資料說明
+
 ## 使用及資料說明
 
 - 答案和進度只儲存在你目前瀏覽器的 `localStorage`，不建立帳戶、不上傳答題紀錄至團隊伺服器。
@@ -55,6 +74,8 @@ import companyBank from './.vitepress/theme/data/company-quiz/paper3.json'
 - 公司題庫按教材版本收錄，現有 **1,070 題未經逐題人工校對及跨來源去重認證**。交卷後可查看正確答案、已收錄的解析及原教材頁碼。
 - 本站原創題庫有 **70 題**，是獨立編寫的教學題目，不代表 PEAK 正式試題或歷屆試卷。
 - 題目設計參照五章知識點主題與公開考試要求；如題目理解與現行法規／正式教材不同，以 PEAK／保監局最新官方資料為準。
+
+::::
 
 **官方參考：** [PEAK IIQE 考試](https://www.peak.edu.hk/exam/en/iiqe) · [PEAK 2026 年考試手冊（PDF）](https://www.peak.edu.hk/exam/en/doc/IIQE_handbook_English_202609.pdf) · [保監局 IIQE 相關資訊](https://www.ia.org.hk/tc/supervision/reg_ins_intermediaries/insurance_intermediaries_qualifying_examination.html)
 
