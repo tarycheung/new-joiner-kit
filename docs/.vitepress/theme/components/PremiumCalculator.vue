@@ -24,7 +24,11 @@ const verifiedConversion = computed(() => source.value === 'manual'
   : (source.value === 'published-cache' || source.value === 'official-live') && isToday.value)
 const converted = computed(() => amount.value === null || !usdRate.value || !verifiedConversion.value
   ? null : premiumHkd(amount.value, usdRate.value))
-const hkToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
+const hkToday = () => {
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date())
+  const date = Object.fromEntries(parts.map(x => [x.type, x.value]))
+  return date.year + '-' + date.month + '-' + date.day
+}
 const clockDay = ref(hkToday())
 const isToday = computed(() => rate.value?.effectiveDate === clockDay.value)
 const rateStatus = computed(() => source.value === 'manual'
