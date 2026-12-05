@@ -7,14 +7,56 @@ outline: false
 <div class="nj-hero">
   <div class="nj-eyebrow">TEAM ONBOARDING PORTAL · V1.0.1</div>
   <h1>New Joiner Kit<br><span>從入門，到專業。</span></h1>
-  <p>一站式新人入門指南。從入職準備、工作工具，到業務基礎及常用資源，讓你快速找到需要的資訊。</p>
+  <p>不知道先學甚麼？按你現在的階段選一個入口。<strong>先做一件事，再做下一件。</strong></p>
   <div class="nj-actions">
     <a class="nj-button nj-primary" href="/dashboard">查看我的學習進度</a>
     <a class="nj-button nj-secondary" href="/start">新人必讀</a>
   </div>
 </div>
 
-<div class="nj-features">
+<section class="nj-choice" aria-labelledby="nj-choice-title">
+  <div class="nj-section-head">
+    <h2 id="nj-choice-title">你現在想完成甚麼？</h2>
+    <p>只選一條路開始。不用第一天就學完所有內容。</p>
+  </div>
+  <div class="nj-journey">
+    <a href="/start" class="nj-journey-card">
+      <span class="nj-journey-num">01 · 新入職</span>
+      <strong>我是剛加入的新人</strong>
+      <p>先完成第一週4項基本任務：認識持牌流程、準備設備及資料保護。</p>
+      <span class="nj-journey-action">開啟新人必讀 →</span>
+    </a>
+    <a href="/onboarding" class="nj-journey-card">
+      <span class="nj-journey-num">02 · 準備考牌</span>
+      <strong>我要準備 IIQE 考試</strong>
+      <p>先確認應考卷別，再練卷一、卷三或卷五；按章練習及回顧錯題。</p>
+      <span class="nj-journey-action">查看考牌路線 →</span>
+    </a>
+    <a href="/workflow" class="nj-journey-card">
+      <span class="nj-journey-num">03 · 首單實戰</span>
+      <strong>我要準備第一張保單</strong>
+      <p>由上而下看10步流程；要操作時再展開詳細說明及清單。</p>
+      <span class="nj-journey-action">查看首單流程 →</span>
+    </a>
+  </div>
+</section>
+
+<section class="nj-quick" aria-labelledby="nj-quick-title">
+  <div class="nj-section-head">
+    <h2 id="nj-quick-title">日常常用工具</h2>
+    <p>已熟悉流程？直接查詢，不必翻教材。</p>
+  </div>
+  <div class="nj-quick-links">
+    <a href="/policy-management"><span>💱</span><strong>保費計算及付款</strong></a>
+    <a href="/promotions"><span>📣</span><strong>最新產品優惠</strong></a>
+    <a href="/sales-toolkit"><span>🗂️</span><strong>銷售素材庫</strong></a>
+  </div>
+</section>
+
+<details class="nj-resource-catalog">
+  <summary>展開完整教材目錄（19個入口）</summary>
+  <p>考牌、產品、客戶面談、簽單、服務及主管教材均保留；你可以按需要查閱。</p>
+  <div class="nj-features nj-features--compact">
   <a href="/dashboard" class="nj-card"><span>📊</span><strong>新人學習總覽 Dashboard</strong><p>90天學習進度、IIQE練習、FNA、首單及異議演練的統一入口。</p></a>
   <a href="/start" class="nj-card"><span>🧭</span><strong>新人必讀</strong><p>從入職前到第一週，先了解應該準備甚麼。</p></a>
   <a href="/onboarding" class="nj-card"><span>📝</span><strong>考牌與入職</strong><p>考牌、牌照及入職流程的基礎指引。</p></a>
@@ -35,6 +77,7 @@ outline: false
   <a href="/iiqe-paper5" class="nj-card"><span>📈</span><strong>卷五｜投資相連長期保險模擬練習</strong><p>跨來源公司題庫1,457題＋30題原創練習，已去重並支援限時、按章及錯題回顧。</p></a>
   <a href="/compliance" class="nj-card"><span>🛡️</span><strong>合規與服務</strong><p>明白基本合規原則及保單服務流程。</p></a>
 </div>
+</details>
 
 ::: warning 內容狀態
 **V1.0.1 公開培訓版**已包括90天學習路線、模擬練習、虛擬個案與售後服務教材；練習記錄只存放在目前瀏覽器。未經核實的公司政策、系統登入網址及非公開文件不會放在本網站。
