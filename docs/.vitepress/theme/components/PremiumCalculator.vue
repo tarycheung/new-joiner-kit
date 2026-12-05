@@ -50,7 +50,7 @@ async function loadRate() {
     })
     if (response.ok) {
       const snapshot = await response.json()
-      if (validRate(snapshot)) {
+      if (validRate(snapshot) && source.value !== 'manual') {
         rate.value = snapshot
         source.value = 'published-cache'
         message.value = snapshot.verification === 'user-screenshot'
@@ -67,7 +67,7 @@ async function loadRate() {
     })
     if (!res.ok) throw new Error('HTTP ' + res.status)
     const extracted = parseOfficialHtml(await res.text())
-    if (extracted) {
+    if (extracted && source.value !== 'manual') {
       rate.value = extracted
       source.value = 'official-live'
       message.value = '已從官方頁面重新讀取 USD→HKD 保費匯率；請核對其適用日期。'
@@ -78,6 +78,7 @@ async function loadRate() {
   } catch {
     issue = '官方網站限制跨網站讀取或暫時無法連線'
   }
+  if (source.value === 'manual') { loading.value = false; return }
   if (rate.value) {
     message.value = (rate.value.verification === 'user-screenshot'
       ? '使用已核對的官方截圖匯率'
