@@ -8,6 +8,7 @@ import MentorReview from './components/MentorReview.vue'
 import FnaInterviewTrainer from './components/FnaInterviewTrainer.vue'
 import ObjectionRoleplay from './components/ObjectionRoleplay.vue'
 import LearningDashboard from './components/LearningDashboard.vue'
+import LearningBackup from './components/LearningBackup.vue'
 import PolicyServiceTrainer from './components/PolicyServiceTrainer.vue'
 import ServiceReplyLibrary from './components/ServiceReplyLibrary.vue'
 import OfficialPromotions from './components/OfficialPromotions.vue'
@@ -27,6 +28,7 @@ export default {
     app.component('FnaInterviewTrainer', FnaInterviewTrainer)
     app.component('ObjectionRoleplay', ObjectionRoleplay)
     app.component('LearningDashboard', LearningDashboard)
+    app.component('LearningBackup', LearningBackup)
     app.component('PolicyServiceTrainer', PolicyServiceTrainer)
     app.component('ServiceReplyLibrary', ServiceReplyLibrary)
     app.component('OfficialPromotions', OfficialPromotions)
