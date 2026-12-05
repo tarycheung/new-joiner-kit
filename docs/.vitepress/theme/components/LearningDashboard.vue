@@ -105,6 +105,42 @@ async function copySummary() {
     <div v-else-if="!overview" class="ld-loading" role="status">正在讀取本機學習進度…</div>
 
     <div v-else class="ld-content">
+      <div class="ld-priority-heading">
+        <span class="ld-eyebrow">START HERE · 下一步</span>
+        <p>先完成下面一項，再回來看整體進度。練習與52項任務分開計算。</p>
+      </div>
+      <div class="ld-next-grid">
+        <section class="ld-highlight">
+          <div class="ld-eyebrow">RECOMMENDED NEXT STEP</div>
+          <h3>{{roadmap?.nextTask?'現在先完成這一步':'90天任務已全部勾選'}}</h3>
+          <template v-if="roadmap?.nextTask">
+            <span class="ld-week">{{roadmap.nextTask.weekLabel}}</span>
+            <p><strong>{{roadmap.nextTask.title}}</strong></p>
+            <p>{{roadmap.nextTask.detail}}</p>
+            <a class="ld-primary" :href="withBase(roadmap.nextTask.href)">查看相關教材</a>
+          </template>
+          <template v-else>
+            <p>已在本機勾選全部52項任務。這不代表正式考核通過；可與主管核對成果並安排下一階段訓練。</p>
+            <a class="ld-primary" :href="withBase('/mentor-review')">前往主管能力驗收</a>
+          </template>
+        </section>
+        <section class="ld-resume">
+          <div class="ld-eyebrow">PICK UP WHERE YOU LEFT OFF</div>
+          <h3>繼續之前的練習</h3>
+          <template v-if="overview.resume">
+            <p><strong>{{overview.resume.title}}</strong></p>
+            <p>{{overview.resume.detail}}</p>
+            <a class="ld-secondary" :href="withBase(overview.resume.href)">返回練習</a>
+          </template>
+          <template v-else>
+            <p>目前沒有偵測到未完成的模擬題或角色扮演。</p>
+            <p>可先從 FNA 提問開始練習，也可以在下方選擇其他模組。</p>
+            <a class="ld-secondary" :href="withBase('/fna-interview')">開始 FNA 面談練習</a>
+          </template>
+        </section>
+      </div>
+
+      <div class="ld-overview-heading"><span class="ld-eyebrow">YOUR PROGRESS · 學習概況</span></div>
       <div class="ld-kpis" aria-label="學習進度概覽">
         <div class="ld-kpi">
           <span>90天任務完成率</span>
@@ -142,37 +178,6 @@ async function copySummary() {
           </div>
         </div>
       </section>
-
-      <div class="ld-next-grid">
-        <section class="ld-highlight">
-          <div class="ld-eyebrow">RECOMMENDED NEXT STEP</div>
-          <h3>{{roadmap?.nextTask?'下一項學習任務':'90天任務已全部勾選'}}</h3>
-          <template v-if="roadmap?.nextTask">
-            <span class="ld-week">{{roadmap.nextTask.weekLabel}}</span>
-            <p><strong>{{roadmap.nextTask.title}}</strong></p>
-            <p>{{roadmap.nextTask.detail}}</p>
-            <a class="ld-primary" :href="withBase(roadmap.nextTask.href)">查看相關教材</a>
-          </template>
-          <template v-else>
-            <p>已在本機勾選全部52項任務。這不代表正式考核通過；可與主管核對成果並安排下一階段訓練。</p>
-            <a class="ld-primary" :href="withBase('/mentor-review')">前往主管能力驗收</a>
-          </template>
-        </section>
-        <section class="ld-resume">
-          <div class="ld-eyebrow">PICK UP WHERE YOU LEFT OFF</div>
-          <h3>繼續之前的練習</h3>
-          <template v-if="overview.resume">
-            <p><strong>{{overview.resume.title}}</strong></p>
-            <p>{{overview.resume.detail}}</p>
-            <a class="ld-secondary" :href="withBase(overview.resume.href)">返回練習</a>
-          </template>
-          <template v-else>
-            <p>目前沒有偵測到未完成的模擬題或角色扮演。</p>
-            <p>可先從 FNA 提問開始練習，或選擇下方的其他模組。</p>
-            <a class="ld-secondary" :href="withBase('/fna-interview')">開始 FNA 面談練習</a>
-          </template>
-        </section>
-      </div>
 
       <section class="ld-section ld-learning">
         <div class="ld-section-head">
@@ -229,6 +234,10 @@ async function copySummary() {
 .ld-refresh{border:1px solid var(--vp-c-divider);background:var(--vp-c-bg);border-radius:9px;padding:9px 12px;font-size:12px;white-space:nowrap;cursor:pointer;color:var(--vp-c-text-1);font-weight:700}
 .ld-refresh:hover{border-color:var(--vp-c-brand-1)}
 .ld-content{padding:24px}
+.ld-priority-heading{margin-bottom:14px}
+.ld-priority-heading p{font-size:13px;line-height:1.6;color:var(--vp-c-text-2);margin:5px 0 0}
+.ld-overview-heading{margin:3px 0 12px}
+.ld-next-grid{margin-bottom:25px}
 .ld-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
 .ld-kpi{display:flex;flex-direction:column;gap:7px;border:1px solid var(--vp-c-divider);border-radius:11px;padding:15px}
 .ld-kpi>span{font-size:12px;color:var(--vp-c-text-2)}
