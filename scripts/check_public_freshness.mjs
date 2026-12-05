@@ -13,7 +13,7 @@ const rate=JSON.parse(readFileSync('docs/public/data/premium-exchange-rate.json'
 if(!iso.test(rate.effectiveDate)||!iso.test(offers.lastReviewed)||!Array.isArray(offers.offers))throw Error('Invalid source metadata')
 const sourceConflicts=offers.offers.filter(x=>x.sourceMismatch===true).map(x=>x.id)
 const promoAge=age(now,offers.lastReviewed),rateAge=age(now,rate.effectiveDate)
-const needsReview=promoAge>7||rateAge>0||sourceConflicts.length>0
+const needsReview=promoAge>7||promoAge<0||rateAge!==0||sourceConflicts.length>0
 const summary=[
  '## 公開資料新鮮度（香港日期 '+now+'）',
  '',
