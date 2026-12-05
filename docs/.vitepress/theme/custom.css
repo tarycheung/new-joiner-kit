@@ -142,3 +142,19 @@
 @media(max-width:760px) { .nj-journey { grid-template-columns:1fr; } .nj-journey-card { min-height:auto; } }
 @media(max-width:540px) { .nj-quick-links { grid-template-columns:1fr; } .nj-section-head { display:block; } .nj-section-head p { margin-top:4px!important; } }
 @media(prefers-reduced-motion:reduce) { .vp-doc .nj-journey-card:hover { transform:none; } }
+
+
+/* Progressive disclosure for product, interview and service learning pages. */
+.nj-topic-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:18px 0 20px; }
+.nj-topic-card { display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--vp-c-divider);border-radius:12px;background:var(--vp-c-bg-soft);min-width:0; }
+.nj-topic-card span { font-size:24px; }
+.nj-topic-card strong { font-size:15px;line-height:1.45;color:var(--vp-c-text-1); }
+.nj-topic-card small { font-size:12px;line-height:1.5;color:var(--vp-c-text-2); }
+.nj-lesson-steps { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:16px 0 22px; }
+.nj-lesson-steps>div { display:flex;align-items:center;gap:9px;min-height:65px;padding:11px;border-radius:10px;background:var(--vp-c-bg-soft);border:1px solid var(--vp-c-divider); }
+.nj-lesson-steps span { display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;background:var(--vp-c-brand-soft);border-radius:50%;font-size:12px;font-weight:800;color:var(--vp-c-brand-1); }
+.nj-lesson-steps strong { font-size:13px;line-height:1.5;font-weight:700; }
+.nj-quick-links--inline { margin:14px 0 18px; }
+.vp-doc .nj-quick-links--inline a { background:var(--vp-c-bg-soft); }
+@media(max-width:760px) { .nj-topic-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .nj-lesson-steps { grid-template-columns:1fr;gap:7px; } .nj-lesson-steps>div { min-height:51px;padding:10px 12px; } }
+@media(max-width:440px) { .nj-topic-card { padding:12px; } .nj-topic-card strong { font-size:14px; } .nj-topic-card small { font-size:11px; } }
