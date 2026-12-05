@@ -53,6 +53,13 @@ function statusLabel(item:LearningModule) {
 function statusType(item:LearningModule) {
   return item.state==='recorded'?'done':item.state==='working'?'progress':'idle'
 }
+function moduleIcon(id: string): string {
+  const icons: Record<string, string> = {
+    paper1: 'Ⅰ', paper3: 'Ⅲ', paper5: 'Ⅴ',
+    fna: '問', 'first-client': '案', objection: '答', service: '服', mentor: '教'
+  }
+  return icons[id] || '學'
+}
 function moduleAction(item:LearningModule) {
   if(item.id==='mentor')return '查看輔導'
   if(item.state==='working')return '繼續練習'
@@ -190,7 +197,7 @@ async function copySummary() {
         <div class="ld-modules">
           <article v-for="(item,i) in modules" :key="item.id" class="ld-module">
             <div class="ld-module-head">
-              <div class="ld-icon">{{ ({ paper1:'Ⅰ', paper3:'Ⅲ', paper5:'Ⅴ', fna:'問', 'first-client':'案', objection:'答', service:'服', mentor:'教' } as Record<string,string>)[item.id] || '學' }}</div>
+              <div class="ld-icon">{{moduleIcon(item.id)}}</div>
               <span class="ld-status" :class="statusType(item)">{{statusLabel(item)}}</span>
             </div>
             <small class="ld-category">{{item.group}}</small>
