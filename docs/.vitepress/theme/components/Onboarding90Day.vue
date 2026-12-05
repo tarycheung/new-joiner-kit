@@ -6,6 +6,7 @@ import { roadmapWeeks, roadmapTasks, trainingPhases } from '../data/90-day-plan'
 type ProgressMap = Record<string, boolean>
 const key = 'nj-90-day-plan-progress-v1'
 const activePhase = ref(0)
+const expandedWeeks = ref<string[]>([])
 const checked = ref<ProgressMap>({})
 const startDate = ref('')
 const loaded = ref(false)
@@ -16,6 +17,25 @@ const phaseDone = computed(() => [0, 1, 2].map(i => roadmapWeeks.filter(w => w.p
 const overallDone = computed(() => roadmapTasks.filter(t => checked.value[t.id]).length)
 const overallPercent = computed(() => Math.round(overallDone.value / roadmapTasks.length * 100))
 const filteredWeeks = computed(() => roadmapWeeks.filter(w => w.phase === activePhase.value))
+const nextWeek = computed(() => roadmapWeeks.find(w => w.tasks.some(t => !checked.value[t.id])) || roadmapWeeks[roadmapWeeks.length - 1])
+function isWeekExpanded(id: string): boolean { return expandedWeeks.value.includes(id) }
+function toggleWeek(id: string) {
+  expandedWeeks.value = isWeekExpanded(id)
+    ? expandedWeeks.value.filter(x => x !== id)
+    : [...expandedWeeks.value, id]
+}
+function focusNextWeek() {
+  const target = nextWeek.value
+  if (!target) return
+  activePhase.value = target.phase
+  expandedWeeks.value = [target.id]
+}
+function choosePhase(i: number) {
+  activePhase.value = i
+  const weeks = roadmapWeeks.filter(w => w.phase === i)
+  const target = weeks.find(w => w.tasks.some(t => !checked.value[t.id])) || weeks[0]
+  expandedWeeks.value = target ? [target.id] : []
+}
 function phasePercent(i: number): number { return Math.round(phaseDone.value[i] / totals[i] * 100) }
 function toggle(id: string) {
   checked.value = { ...checked.value, [id]: !checked.value[id] }
@@ -52,12 +72,15 @@ onMounted(() => {
     }
   } catch { /* no saved session */ }
   loaded.value = true
+  focusNextWeek()
 })
 function resetAll() {
   checked.value = {}
   startDate.value = ''
   showReset.value = false
   copyStatus.value = ''
+  activePhase.value = 0
+  expandedWeeks.value = roadmapWeeks.length ? [roadmapWeeks[0].id] : []
 }
 async function copySummary() {
   const lines = [
@@ -107,7 +130,7 @@ async function copySummary() {
 
     <div class="training-body">
       <div class="training-tabs" role="tablist" aria-label="培訓階段">
-        <button v-for="(phase,i) in trainingPhases" :key="i" type="button" role="tab" :aria-selected="activePhase===i" :class="{active:activePhase===i}" @click="activePhase=i">
+        <button v-for="(phase,i) in trainingPhases" :key="i" type="button" role="tab" :aria-selected="activePhase===i" :class="{active:activePhase===i}" @click="choosePhase(i)">
           <span>{{[30,60,90][i]}}天階段</span><strong>{{phasePercent(i)}}%</strong>
         </button>
       </div>
@@ -118,18 +141,27 @@ async function copySummary() {
         <p>{{trainingPhases[activePhase].description}}</p>
       </div>
 
+      <div class="training-next" role="status">
+        <span>下一個未完成週次：<strong>{{nextWeek?.label || '全部已完成'}}</strong></span>
+        <button type="button" @click="focusNextWeek">查看下一週任務</button>
+      </div>
+      <p class="training-week-hint">每次只需處理一週；點擊其他週次標題可展開或收起，不影響任何勾選記錄。</p>
       <div class="training-weeks">
         <section v-for="week in filteredWeeks" :key="week.id" class="training-week">
-          <div class="training-week-head">
+          <button type="button" class="training-week-head training-week-toggle"
+            :aria-expanded="isWeekExpanded(week.id)"
+            :aria-controls="'training-tasks-'+week.id" @click="toggleWeek(week.id)">
             <div><span>{{week.days}}</span><h4>{{week.label}}｜{{week.goal}}</h4></div>
-            <div class="training-weekcount">{{week.tasks.filter(t=>checked[t.id]).length}} / {{week.tasks.length}}</div>
-          </div>
-          <div v-for="task in week.tasks" :key="task.id" class="training-item" :class="{done:checked[task.id]}">
-            <label class="training-task">
-              <input type="checkbox" :checked="!!checked[task.id]" @change="toggle(task.id)" :aria-label="'完成：'+task.title"/>
-              <span class="training-task-text"><strong>{{task.title}}</strong><small>{{task.detail}}</small></span>
-            </label>
-            <a class="training-link" :href="withBase(task.href)">參考教材</a>
+            <div class="training-weekcount">{{week.tasks.filter(t=>checked[t.id]).length}} / {{week.tasks.length}} <span aria-hidden="true">{{isWeekExpanded(week.id) ? '−' : '＋'}}</span></div>
+          </button>
+          <div :id="'training-tasks-'+week.id" class="training-week-tasks" v-show="isWeekExpanded(week.id)">
+            <div v-for="task in week.tasks" :key="task.id" class="training-item" :class="{done:checked[task.id]}">
+              <label class="training-task">
+                <input type="checkbox" :checked="!!checked[task.id]" @change="toggle(task.id)" :aria-label="'完成：'+task.title"/>
+                <span class="training-task-text"><strong>{{task.title}}</strong><small>{{task.detail}}</small></span>
+              </label>
+              <a class="training-link" :href="withBase(task.href)">參考教材</a>
+            </div>
           </div>
         </section>
       </div>
@@ -137,7 +169,7 @@ async function copySummary() {
       <div class="training-controls">
         <button type="button" class="training-outline" @click="copySummary">複製學習摘要</button>
         <button type="button" class="training-quiet" @click="showReset=true">清除本機進度</button>
-        <button v-if="activePhase<2" type="button" class="training-primary" @click="activePhase++">前往下一階段</button>
+        <button v-if="activePhase<2" type="button" class="training-primary" @click="choosePhase(activePhase+1)">前往下一階段</button>
       </div>
       <div v-if="copyStatus" class="training-status" role="status">{{copyStatus}}</div>
       <div v-if="showReset" class="training-confirm">
@@ -180,7 +212,15 @@ async function copySummary() {
 .training-tabs button strong{font-size:12px;color:var(--vp-c-brand-1)}
 .training-phaseintro h3{margin:0 0 7px;border:0;padding:0;font-size:19px}
 .training-phaseintro p{margin:0 0 18px;font-size:13px;line-height:1.65;color:var(--vp-c-text-2)}
-.training-weeks{display:grid;gap:16px}
+.training-next { display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;margin:0 0 8px;background:var(--vp-c-brand-soft);border-radius:9px;font-size:13px; }
+.training-next strong { color:var(--vp-c-brand-1); }
+.training-next button { cursor:pointer;border:1px solid var(--vp-c-brand-1);color:var(--vp-c-brand-1);background:var(--vp-c-bg);border-radius:7px;padding:7px 11px;font-size:12px;font-weight:700; }
+.training-week-hint { font-size:12px;color:var(--vp-c-text-2);margin:0 0 15px;line-height:1.6; }
+.training-week-toggle { width:100%;cursor:pointer;border:0;text-align:left;font:inherit;color:var(--vp-c-text-1); }
+.training-week-toggle:hover { background:var(--vp-c-brand-soft); }
+.training-week-toggle:focus-visible,.training-next button:focus-visible { outline:3px solid var(--vp-c-brand-1);outline-offset:-3px; }
+.training-weekcount span { margin-left:6px;font-size:16px; }
+.training-weeks{display:grid;gap:12px}
 .training-week{border:1px solid var(--vp-c-divider);border-radius:12px;overflow:hidden}
 .training-week-head{background:var(--vp-c-bg-soft);border-bottom:1px solid var(--vp-c-divider);padding:13px 15px;display:flex;justify-content:space-between;gap:10px}
 .training-week-head span{font-size:11px;color:var(--vp-c-brand-1);font-weight:750}
