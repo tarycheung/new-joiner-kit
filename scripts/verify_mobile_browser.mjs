@@ -1,5 +1,5 @@
 // Headless, device-sized Chrome acceptance test. This is NOT physical-device verification.
-import { chromium, devices } from 'playwright'
+import { chromium, webkit, devices } from 'playwright'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 const root = 'http://127.0.0.1:4173'
@@ -175,7 +175,33 @@ await test('390px dashboard and 90-day tracker appear within first screen', asyn
   if(boardTop>570)throw Error('90-day tasks are buried below introductory prose at y='+boardTop)
   await context.close()
 })
-// Native Safari/WebView and physical-device behavior are explicitly not simulated here.
+// WebKit provides a Safari-engine approximation, not native iOS Safari hardware.
+await test('390px WebKit Safari-engine page sweep', async () => {
+  const safari = await webkit.launch({headless:true})
+  try {
+    const context=await safari.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1})
+    const page=await context.newPage()
+    for(const route of routes){
+      const response=await page.goto(root+route,{waitUntil:'domcontentloaded',timeout:23000})
+      await page.locator('.VPDoc').waitFor({timeout:12000})
+      const m=await page.evaluate(()=>({width:innerWidth,doc:document.documentElement.scrollWidth,
+        h1:document.querySelector('.VPDoc h1')?.textContent?.trim()||''}))
+      measurements.push({device:'webkit-iphone-390',route,...m,status:response?.status()})
+      if(!response?.ok()||!m.h1||m.width>392||m.doc>392){
+        failures.push({name:'WebKit '+route,error:JSON.stringify(m)})
+        try {await page.screenshot({path:join(reportDir,'webkit-error-'+(route.slice(1)||'home')+'.png')})} catch {}
+      }
+      if(['/', '/dashboard', '/workflow'].includes(route)){
+        await page.screenshot({path:join(reportDir,'webkit-'+(route.slice(1)||'home')+'-390.png'),animations:'disabled'})
+      }
+    }
+    await page.goto(root+'/workflow',{waitUntil:'domcontentloaded'})
+    await page.locator('.sop-flow__step[href="#step-01"]').click()
+    if(!await page.locator('#step-01 + details').evaluate(el=>el.open))throw Error('WebKit cannot expand SOP detail')
+    await context.close()
+  } finally { await safari.close() }
+})
+// Native iPhone Safari/WeChat WebView and physical-device behavior are explicitly not simulated here.
 writeFileSync(join(reportDir,'report.json'),JSON.stringify({date:new Date().toISOString(),cases:measurements.length,failures,warnings,measurements},null,2))
 console.log('Tested', measurements.length, 'route/viewport combinations')
 console.log('Unresolved:', JSON.stringify(failures.slice(0,25), null, 2))
