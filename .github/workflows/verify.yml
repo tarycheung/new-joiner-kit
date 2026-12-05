@@ -76,6 +76,8 @@ jobs:
           node scripts/test_learning_dashboard.mjs
       - name: Verify public navigation and removed income page
         run: python3 scripts/verify_public_navigation.py
+      - name: Verify newcomer-first reading flow and preserved training state
+        run: python3 scripts/verify_reading_load.py
       - name: Verify post-policy service training module
         run: |
           test -f docs/.vitepress/dist/policy-service.html
