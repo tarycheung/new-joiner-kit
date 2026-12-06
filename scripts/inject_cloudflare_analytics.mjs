@@ -26,7 +26,7 @@ function htmlFiles(dir) {
   return result
 }
 
-const snippet = `\n<!-- Cloudflare Web Analytics: anonymous page traffic only -->\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${token}"}'></script>\n`
+const snippet = `\n<!-- Cloudflare Web Analytics: anonymous page traffic only -->\n<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${token}"}'></script>\n`
 let injected = 0, existing = 0
 const pages = htmlFiles(root)
 if (!pages.length) {
