@@ -31,7 +31,7 @@ jobs:
         run: node scripts/test_combo_restore.mjs
       - name: Add Cloudflare Web Analytics to all public pages and tools (when configured)
         env:
-          CLOUDFLARE_WEB_ANALYTICS_TOKEN: ${{ vars.CLOUDFLARE_WEB_ANALYTICS_TOKEN || '974f60a681db4768a585daca247d67c0' }}
+          CLOUDFLARE_WEB_ANALYTICS_TOKEN: ${{ vars.CLOUDFLARE_WEB_ANALYTICS_TOKEN }}
         run: |
           node scripts/inject_cloudflare_analytics.mjs
           if [ -n "$CLOUDFLARE_WEB_ANALYTICS_TOKEN" ]; then
