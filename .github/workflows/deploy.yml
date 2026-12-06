@@ -31,13 +31,16 @@ jobs:
         run: node scripts/test_combo_restore.mjs
       - name: Add Cloudflare Web Analytics to all public pages and tools (when configured)
         env:
-          CLOUDFLARE_WEB_ANALYTICS_TOKEN: ${{ vars.CLOUDFLARE_WEB_ANALYTICS_TOKEN }}
+          CLOUDFLARE_WEB_ANALYTICS_TOKEN: ${{ vars.CLOUDFLARE_WEB_ANALYTICS_TOKEN || 'e9c1ae16d9964b1e83b4019c74980c53' }}
         run: |
           node scripts/inject_cloudflare_analytics.mjs
           if [ -n "$CLOUDFLARE_WEB_ANALYTICS_TOKEN" ]; then
             grep -q 'static.cloudflareinsights.com/beacon.min.js' docs/.vitepress/dist/index.html
             grep -q 'static.cloudflareinsights.com/beacon.min.js' docs/.vitepress/dist/tools/combo-calculator/index.html
             grep -q 'static.cloudflareinsights.com/beacon.min.js' docs/.vitepress/dist/tools/premium-calculator/index.html
+            grep -q "$CLOUDFLARE_WEB_ANALYTICS_TOKEN" docs/.vitepress/dist/index.html
+            grep -q "$CLOUDFLARE_WEB_ANALYTICS_TOKEN" docs/.vitepress/dist/tools/combo-calculator/index.html
+            grep -q "$CLOUDFLARE_WEB_ANALYTICS_TOKEN" docs/.vitepress/dist/tools/premium-calculator/index.html
           fi
       - uses: actions/upload-pages-artifact@v3
         with:
