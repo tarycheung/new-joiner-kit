@@ -22,6 +22,8 @@ jobs:
         run: node scripts/test_iiqe_intros.mjs
       - name: Validate learner backup exports and safe restore
         run: node scripts/test_learning_backup.mjs
+      - name: Test proposal calculation and data
+        run: node scripts/test_proposal_engine.mjs
       - name: Build docs
         run: npm run docs:build
       - name: Verify interactive checklist HTML

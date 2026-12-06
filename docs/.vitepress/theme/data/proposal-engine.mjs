@@ -42,19 +42,19 @@ export function extractProposal(pages){
  const currencies={'美元':'USD','港元':'HKD','人民幣':'CNY','澳元':'AUD','加元':'CAD','英鎊':'GBP','歐元':'EUR','新加坡元':'SGD'};
  const sets={growth:new Map(),cashflow:new Map()};let premium=0;
  for(const lines of pages){
- const compact=lines.join('').replace(/\s/g,'');
- const withdrawal=compact.includes('在現時假設情景下')&&compact.includes('款項提取說明')&&compact.includes('退保價值')&&!compact.includes('身故賠償');
+ const compact=lines.slice(0,26).join('').replace(/\s/g,'');
+ const withdrawal=compact.includes('在現時假設情景下')&&compact.includes('款項提取說明')&&compact.includes('退保價值')&&!compact.includes('款項提取說明–身故賠償');
  const growth=!compact.includes('款項提取')&&!compact.includes('悲觀情景')&&!compact.includes('樂觀情景')&&compact.includes('退保價值及身故賠償')&&compact.includes('保證現金價值');
  if(!withdrawal&&!growth)continue;
  for(const l of lines){
  const tokens=l.trim().split(/\s+/);if(!tokens.every(t=>/^\d[\d,]*$/.test(t)))continue;
  const a=tokens.map(t=>+t.replace(/,/g,''));if(a.length!==(withdrawal?9:8)||a[0]<1||a[0]>120)continue;
- if(a[0]===1){if(premium&&premium!==a[1])throw Error('保費數據不一致');premium=a[1];}
+ if(a[0]===1){if(premium&&premium!==a[1])throw Error('保費數據不一致');premium=a[1];} if(premium&&term&&a[1]!==Math.min(a[0],term)*premium)throw Error('繳付保費總額不符');
  const r=withdrawal?[a[0],a[4],a[6],a[7],a[8]]:[a[0],0,a[2],a[3],a[4]];
  if(Math.abs(r[2]+r[3]-r[4])>1.01)throw Error('表格數值不符');
  const map=sets[withdrawal?'cashflow':'growth'];if(map.has(r[0])&&map.get(r[0]).join()!==r.join())throw Error('同年度出現不一致數據');map.set(r[0],r);
  }}
- const variants={};for(const k of Object.keys(sets)){const r=[...sets[k].values()].sort((a,b)=>a[0]-b[0]);if(r.length){const t=r.map(a=>a.join('\t')).join('\n');parseRows(t);variants[k]=t;}}
+ const variants={};for(const k of Object.keys(sets)){const r=[...sets[k].values()].sort((a,b)=>a[0]-b[0]);if(r.length){if(r.length!==120-age)throw Error('逐年數據不完整：'+k);const t=r.map(a=>a.join('\t')).join('\n');parseRows(t);variants[k]=t;}}
  if(!Object.keys(variants).length||!premium||!term||!Number.isFinite(age)||!currencies[currency])throw Error('未能完整識別基本資料及逐年表格');
  return {premium,term,age,gender:match[1],currency:currencies[currency],variants};
 }
