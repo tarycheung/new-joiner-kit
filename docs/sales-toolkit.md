@@ -4,23 +4,26 @@ import SalesToolkit from './.vitepress/theme/components/SalesToolkit.vue'
 
 # 銷售素材庫 Sales Toolkit
 
-新人學習及客戶溝通參考。產品資料以最新正式建議書及公司核准材料為準。
+按客戶需要選擇工具、查找歷史素材及練習銷售話術。產品資料以最新正式建議書及公司核准材料為準。
 
 ## 互動銷售工具
 
-### 提前預繳優惠計算器
+<div class="sales-tool-cards">
+<a class="sales-tool-card" href="/tools/proposal-generator/"><strong>計劃書宣傳圖生成器</strong><span>標準預設方案／上傳原版 PDF，計算 IRR、保證及非保證價值，輸出高清 JPG。</span><em>開啟生成器 →</em></a>
+<a class="sales-tool-card" href="/tools/premium-calculator/"><strong>提前預繳優惠計算器</strong><span>美元五年繳費、首兩年折扣、預繳利息及徵費試算。</span><em>開啟計算器 →</em></a>
+<a class="sales-tool-card" href="/tools/combo-calculator/"><strong>組合投保優惠計算器</strong><span>指定保障及儲蓄計劃配對、第二年度額外折扣試算。</span><em>開啟計算器 →</em></a>
+</div>
 
-<a href="/tools/premium-calculator/" target="_self">開啟提前預繳優惠計算器及 JPG 生成器</a>
+<style scoped>
+.sales-tool-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}
+.sales-tool-card{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--vp-c-divider);border-radius:12px;background:var(--vp-c-bg-soft);text-decoration:none!important;color:var(--vp-c-text-1)!important}
+.sales-tool-card:first-child{border-color:#16845b}
+.sales-tool-card strong{font-size:16px;color:var(--vp-c-brand-1)}
+.sales-tool-card span{font-size:14px;line-height:1.6;color:var(--vp-c-text-2)}
+.sales-tool-card em{font-style:normal;font-size:14px;margin-top:auto;color:var(--vp-c-brand-1)}
+</style>
 
-僅限美元保單，支援五年繳費、首兩年保費折扣、提前預繳利息及自動保監局徵費試算。
-
-### 組合投保優惠計算器
-
-<a href="/tools/combo-calculator/" target="_self">開啟組合投保優惠計算器及 JPG 生成器</a>
-
-指定人壽／危疾保障＋合資格儲蓄計劃，產品及繳費年期自動匹配，獨立計算第二年度額外折扣。
-
-優惠資訊未獲確認或活動已結束時，JPG 輸出會暫停。符合條件時可預覽、儲存或下載圖片。
+優惠資訊未獲確認或活動已結束時，現有優惠計算器的 JPG 輸出會暫停；計劃書生成器的優惠須自行核對正式資格。
 
 ### 最新產品優惠
 
@@ -28,7 +31,7 @@ import SalesToolkit from './.vitepress/theme/components/SalesToolkit.vue'
 
 以上工具僅供學習試算，須核對最新正式推廣條款及適用資格；對客使用及匯出圖片須符合公司宣傳審核及地域限制。
 
-## 銷售素材庫
+## 素材搜尋與預覽
 
 <SalesToolkit />
 

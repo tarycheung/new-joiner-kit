@@ -1,0 +1,41 @@
+name: Verify proposal generator
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/public/tools/proposal-generator/**'
+      - 'docs/.vitepress/theme/data/proposal-*'
+      - 'docs/sales-toolkit.md'
+      - 'docs/.vitepress/theme/components/SalesToolkit.vue'
+      - 'scripts/*proposal*'
+      - 'package.json'
+      - '.github/workflows/verify-proposal.yml'
+permissions:
+  contents: read
+jobs:
+  verify-proposal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: node scripts/test_proposal_engine.mjs
+      - run: npm run docs:build
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Browser acceptance
+        run: |
+          npm run docs:preview -- --host 127.0.0.1 --port 4173 > /tmp/proposal-preview.log 2>&1 &
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4173/tools/proposal-generator/ > /dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/test_proposal_browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proposal-browser-report
+          path: proposal-artifacts/
+          if-no-files-found: ignore

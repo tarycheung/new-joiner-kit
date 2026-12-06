@@ -2,3 +2,8 @@ node_modules/
 docs/.vitepress/cache/
 docs/.vitepress/dist/
 .DS_Store
+
+# Generated local proposal tool dependencies
+docs/public/tools/proposal-generator/pdfjs/
+docs/public/tools/proposal-generator/proposal-engine.mjs
+docs/public/tools/proposal-generator/proposal-presets.json
