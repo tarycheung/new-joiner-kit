@@ -9,6 +9,11 @@ const context=await browser.newContext({viewport:name==='desktop'?{width:1280,he
 const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
 await page.goto('http://127.0.0.1:4173/tools/proposal-generator/');
 await page.locator('#rows tr').first().waitFor();
+assert.equal(await page.locator('#showChart').isChecked(),true);
+const chartH=await page.locator('#canvas').evaluate(c=>c.height);
+await page.locator('#showChart').uncheck();assert.equal(await page.locator('#canvas').evaluate(c=>c.height),chartH-690);
+await page.locator('#showChart').check();assert.equal(await page.locator('#canvas').evaluate(c=>c.height),chartH);
+assert.match(await page.locator('main').innerText(),/計入資金收支時間及複利效應/);
 await page.locator('#d1').fill('8');await page.locator('#d2').fill('10');
 assert.match(await page.locator('#summary').innerText(),/2,410,000/);
 assert.match(await page.locator('#rows tr').nth(4).innerText(),/5\.96%/);
@@ -23,7 +28,7 @@ assert.equal(await page.locator('#jpg-preview-overlay a[download]').count(),name
 await page.screenshot({path:'proposal-artifacts/'+name+'-jpg.png',fullPage:true});
 await page.getByRole('button',{name:'返回生成器'}).click();
 assert.equal(await page.locator('#d2').inputValue(),'10');
-await page.locator('#variant').selectOption('growth');assert.match(await page.locator('#rows tr').nth(4).innerText(),/958\.59/);assert.equal(await page.locator('#years').inputValue(),'6,10,15,20,25,30,40');assert.match(await page.locator('#rows tr').first().innerText(),/56歲/);assert.equal(await page.locator('#tableHead th').count(),6);assert.doesNotMatch(await page.locator('#tableHead').innerText(),/提取/);assert.equal(await page.locator('#displayPanel').isHidden(),true);assert.equal(await page.locator('#theme').inputValue(),'長期資產增值');assert.equal(await page.locator('#jpg').isDisabled(),false);await page.locator('#jpg').click();await page.locator('#jpg-preview-overlay img').waitFor();await page.screenshot({path:'proposal-artifacts/'+name+'-growth-jpg.png',fullPage:true});await page.getByRole('button',{name:'返回生成器'}).click();
+await page.locator('#variant').selectOption('growth');assert.match(await page.locator('#rows tr').nth(4).innerText(),/958\.59/);assert.equal(await page.locator('#years').inputValue(),'6,10,15,20,25,30,40');assert.match(await page.locator('#rows tr').first().innerText(),/56歲/);assert.equal(await page.locator('#tableHead th').count(),6);assert.equal(await page.locator('#showChart').isChecked(),true);assert.doesNotMatch(await page.locator('#tableHead').innerText(),/提取/);assert.equal(await page.locator('#displayPanel').isHidden(),true);assert.equal(await page.locator('#theme').inputValue(),'長期資產增值');assert.equal(await page.locator('#jpg').isDisabled(),false);await page.locator('#jpg').click();await page.locator('#jpg-preview-overlay img').waitFor();await page.screenshot({path:'proposal-artifacts/'+name+'-growth-jpg.png',fullPage:true});await page.getByRole('button',{name:'返回生成器'}).click();
 await page.locator('#variant').selectOption('cashflow');await page.locator('#display').selectOption('annual');assert.equal(await page.locator('#rows tr').count(),20);assert.equal(await page.locator('#tableHead th').count(),9);await page.locator('#variant').selectOption('growth');assert.equal(await page.locator('#display').inputValue(),'selected');assert.equal(await page.locator('#jpg').isDisabled(),false);
 await page.locator('#pdfMode').click();assert.equal(await page.locator('#jpg').isDisabled(),true);
 await page.locator('#pdf').setInputFiles({name:'invalid.pdf',mimeType:'application/pdf',buffer:Buffer.from('not a PDF')});
