@@ -31,11 +31,11 @@
 
 1. 開啟 [Cloudflare Dashboard｜Web Analytics](https://dash.cloudflare.com/?to=/:account/web-analytics) → **Add a site**，輸入正式網域 `join.tarycheung.com`。
 2. 使用 **JS Snippet installation**（手動嵌入）方式，在 Cloudflare 的 **Manage site** 取得 `data-cf-beacon` 中 **32 位十六進位網站 Token**。若網域使用 Cloudflare Proxy，請不要同時啟用自動注入和本站手動注入，避免重複計算。
-3. 在 GitHub Repository → **Settings → Secrets and variables → Actions → Variables → New repository variable**，新增：`CLOUDFLARE_WEB_ANALYTICS_TOKEN`，填入上一步 Token。此 Token 是公開頁面的網站識別符，不是 Cloudflare API 憑證；不要填入帳戶密碼／API Key。
-4. 在 GitHub **Actions → Deploy VitePress to GitHub Pages → Run workflow**，選擇 `main` 執行。部署流程會於打包完成後把 Cloudflare beacon 注入**全部 HTML**，包括 VitePress 新人培訓頁面、`/tools/combo-calculator/` 及 `/tools/premium-calculator/`。VitePress 的 SPA 導航由 Cloudflare 自動識別。
+3. 目前已取得並啟用 `join.tarycheung.com` 的 Cloudflare 網站 Beacon Token（公開網頁識別符）。部署 workflow 內設為預設值；日後如要更換，可在 GitHub Actions Variables 設置 `CLOUDFLARE_WEB_ANALYTICS_TOKEN` 覆蓋。**絕不可填入 Cloudflare API Key 或帳戶密碼**。
+4. 網站更新至 `main` 時會自動部署；亦可在 GitHub **Actions → Deploy VitePress to GitHub Pages → Run workflow** 手動觸發。完成打包後會把 Cloudflare beacon 注入**全部 HTML**，包括 VitePress 新人培訓頁面、`/tools/combo-calculator/` 及 `/tools/premium-calculator/`。VitePress 的 SPA 導航由 Cloudflare 自動識別。
 5. 驗收：確認 Actions 成功，檢查正式網站首頁與兩個工具頁面的 HTML 包含 `static.cloudflareinsights.com/beacon.min.js`，然後在 Cloudflare **Web Analytics** 查看近期的訪問記錄（通常需要幾分鐘）。可以用不同瀏覽器作測試，但其數據受訪客阻擋追蹤設定影響。
 
-**重要：** 未設定 GitHub 變量時部署仍會成功，但不會植入追蹤碼，亦不會產生訪問數據；不能追溯啟用前的實際流量。部署檔案的注入程式是 `scripts/inject_cloudflare_analytics.mjs`，自動測試為 `scripts/test_cloudflare_analytics.mjs`。管理界面位於 Cloudflare 帳戶，而非新人網站或 GitHub Pages。
+**重要：** 已內建本網站的 Beacon Token，正常部署即啟用追蹤。啟用前的訪問數據無法追溯；若需要暫停統計，請移除 workflow 的預設 Token，並確認 GitHub Actions Variables 未另設 Token。部署檔案的注入程式是 `scripts/inject_cloudflare_analytics.mjs`，自動測試為 `scripts/test_cloudflare_analytics.mjs`。管理界面位於 Cloudflare 帳戶，而非新人網站或 GitHub Pages。
 
 ## 提交更新前的核對
 
