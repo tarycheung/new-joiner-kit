@@ -19,6 +19,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-audit --no-fund
+      - name: Test Cloudflare visitor analytics injection
+        run: node scripts/test_cloudflare_analytics.mjs
       - run: npm run docs:build
       - name: Ensure current combo calculator replaces build output
         run: |
@@ -27,6 +29,16 @@ jobs:
           cmp docs/public/tools/combo-calculator/index.html docs/.vitepress/dist/tools/combo-calculator/index.html
       - name: Verify restored combination pricing and JPG preview
         run: node scripts/test_combo_restore.mjs
+      - name: Add Cloudflare Web Analytics to all public pages and tools (when configured)
+        env:
+          CLOUDFLARE_WEB_ANALYTICS_TOKEN: ${{ vars.CLOUDFLARE_WEB_ANALYTICS_TOKEN }}
+        run: |
+          node scripts/inject_cloudflare_analytics.mjs
+          if [ -n "$CLOUDFLARE_WEB_ANALYTICS_TOKEN" ]; then
+            grep -q 'static.cloudflareinsights.com/beacon.min.js' docs/.vitepress/dist/index.html
+            grep -q 'static.cloudflareinsights.com/beacon.min.js' docs/.vitepress/dist/tools/combo-calculator/index.html
+            grep -q 'static.cloudflareinsights.com/beacon.min.js' docs/.vitepress/dist/tools/premium-calculator/index.html
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs/.vitepress/dist
