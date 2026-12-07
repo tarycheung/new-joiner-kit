@@ -21,7 +21,9 @@ const usdRate = computed(() => source.value === 'manual' ? Number(manualRateInpu
 const validManual = computed(() => /^\d+(?:\.\d{1,6})?$/.test(manualRateInput.value) && Number(manualRateInput.value) > 6 && Number(manualRateInput.value) < 10)
 const verifiedConversion = computed(() => source.value === 'manual'
   ? reviewed.value && validManual.value && manualAcknowledged.value && manualEffectiveDate.value !== ''
-  : (source.value === 'published-cache' || source.value === 'official-live') && isToday.value)
+  : (source.value === 'published-cache' || source.value === 'official-live') && !!rate.value)
+// A historical figure can illustrate the calculation, but is never a payment quotation.
+const historicalEstimate = computed(() => source.value !== 'manual' && !!rate.value && !isToday.value)
 const converted = computed(() => amount.value === null || !usdRate.value || !verifiedConversion.value
   ? null : premiumHkd(amount.value, usdRate.value))
 const hkToday = () => {
@@ -32,8 +34,8 @@ const hkToday = () => {
 const clockDay = ref(hkToday())
 const isToday = computed(() => rate.value?.effectiveDate === clockDay.value)
 const rateStatus = computed(() => source.value === 'manual'
-  ? (reviewed.value ? '手動確認的參考試算' : '等待手動核實')
-  : !rate.value ? '未取得可核實資料' : isToday.value ? '今日日期快照／仍須付款前核對' : '歷史匯率，已停用換算')
+  ? (reviewed.value ? '已核對輸入資料（非網站自動驗證）' : '等待手動核實')
+  : !rate.value ? '未取得可核實資料' : isToday.value ? '今日日期快照／仍須付款前核對' : '歷史匯率・僅供示例，不可用於付款')
 watch([manualRateInput, manualEffectiveDate, manualAcknowledged], () => { reviewed.value = false })
 const money = (n: number) => n.toLocaleString('en-HK', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 const timestamp = (s: string) => new Date(s).toLocaleString('zh-HK', { timeZone: 'Asia/Hong_Kong', hour12: false })
@@ -88,7 +90,7 @@ async function loadRate() {
       ? '使用已核對的官方截圖匯率'
       : '使用上次擷取的官方匯率快照') +
       (isToday.value ? '（日期為今日）' : '（非今日，請勿當作最新）') +
-      '；' + issue + '。' + (isToday.value ? '僅供估算。' : '已停止依此歷史匯率計算付款金額。') + '請開啟官方來源核實。'
+      '；' + issue + '。' + (isToday.value ? '僅供估算。' : '歷史匯率只供教學試算，不能用作付款依據。') + '請開啟官方來源核實。'
   } else {
     message.value = issue + '。請開啟宏利官方頁面核對後手動輸入匯率。'
   }
@@ -132,20 +134,21 @@ onUnmounted(() => { if (dayTimer) clearInterval(dayTimer) })
       </label>
       <div class="exchange-rate">
         <span>USD → HKD 保費匯率</span>
-        <small class="rate-indicator" :class="{ old: !verifiedConversion }">資料狀態：{{ rateStatus }}</small>
+        <small class="rate-indicator" :class="{ old: historicalEstimate || !verifiedConversion }">資料狀態：{{ rateStatus }}</small>
         <strong>{{ source === 'manual' && validManual ? Number(manualRateInput).toFixed(4) : rate ? rate.usdToHkd.toFixed(4) : '尚未取得' }}</strong>
         <small v-if="rate">官方匯率更新日期：{{ rate.effectiveDate }} <span v-if="!isToday" class="old">（非今日）</span></small>
         <small v-if="source === 'manual'">手動輸入，未經自動驗證</small>
       </div>
     </div>
-    <div class="result" aria-live="polite">
-      <span>港幣參考金額（HKD）</span>
+    <div class="result" :class="{ 'historical-result': historicalEstimate }" aria-live="polite">
+      <span>{{ historicalEstimate ? '歷史匯率教學試算（HKD）・不可用作付款' : '港幣參考金額（HKD）' }}</span>
       <strong>{{ converted === null ? '—' : 'HK$ ' + money(converted) }}</strong>
-      <small v-if="converted !== null">USD {{ amount === null ? '' : money(amount) }} × {{ usdRate }}</small>
-      <small v-else-if="rate && !isToday">這是 {{ rate.effectiveDate }} 的歷史快照，已停止自動換算。請核對最新官方匯率。</small>
+      <small v-if="converted !== null">USD {{ amount === null ? '' : money(amount) }} × {{ usdRate }}<template v-if="historicalEstimate"> · 依 {{ rate?.effectiveDate }} 歷史數據，非今日實際匯率</template></small>
+      <small v-else-if="rate && !isToday">這是歷史數據，不可作付款依據。請核對最新官方匯率。</small>
       <small v-else-if="source === 'manual' && !reviewed">請核對官方匯率和日期，並將核對開關設為「已核對」後才能試算。</small>
       <small v-else>待取得當日可核實 USD/HKD 匯率與有效美元保費後顯示。</small>
     </div>
+    <p v-if="historicalEstimate" class="historical-warning" role="alert">⚠ 目前使用 {{ rate?.effectiveDate }} 的歷史匯率，只供了解換算方式；實際付款前必須使用宏利最新官方匯率及正式付款通知。你亦可在下方手動輸入已核對的官方匯率。</p>
     <p class="status" role="status">{{ message }}</p>
     <p v-if="rate" class="meta">資料記錄時間（香港）：{{ timestamp(rate.retrievedAt) }}；{{ source === 'official-live' ? '官方網站即時提取' : rate.verification === 'user-screenshot' ? '官方網站截圖核對（非即時連線）' : '已核實的官方網站快照（非即時連線）' }}。</p>
     <div class="manual">
@@ -179,7 +182,7 @@ button:disabled{opacity:.55;cursor:not-allowed}.refresh-btn{border-color:var(--v
 input:not(.nj-toggle){font:inherit;border:1px solid var(--vp-c-divider);border-radius:8px;background:var(--vp-c-bg);color:var(--vp-c-text-1);padding:12px;min-width:0;width:100%}
 .exchange-rate{background:var(--vp-c-bg-soft);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:5px}.exchange-rate span{font-size:13px;color:var(--vp-c-text-2)}.exchange-rate strong{font-size:22px}.exchange-rate small,.result small{font-size:12px;color:var(--vp-c-text-2)}.old{color:var(--vp-c-danger-1)}
 .result{background:var(--vp-c-bg-soft);border-radius:12px;padding:20px;margin-top:18px;display:flex;flex-direction:column;gap:6px}.result>span{font-size:13px;color:var(--vp-c-text-2)}.result strong{font-size:clamp(26px,5vw,36px);overflow-wrap:anywhere;color:var(--vp-c-brand-1)}
-.status{font-size:14px;line-height:1.65;margin:17px 0 8px}.meta,.footnote{font-size:12px;color:var(--vp-c-text-2);line-height:1.7}
+.status{font-size:14px;line-height:1.65;margin:17px 0 8px}.historical-result{border:1px solid var(--vp-c-warning-1)}.historical-result strong{color:var(--vp-c-text-1)}.historical-warning{background:var(--vp-c-bg-soft);border-left:3px solid var(--vp-c-warning-1);padding:10px 12px;font-size:13px;line-height:1.65;margin-top:14px}.meta,.footnote{font-size:12px;color:var(--vp-c-text-2);line-height:1.7}
 .manual{margin:16px 0}.manual-toggle{font-size:13px}.manual-input{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}.manual-input label{display:flex;align-items:center;gap:8px;font-size:13px}.manual-input input[type="text"]{width:140px;padding:8px}.manual-input input[type="date"]{width:164px;padding:8px}.manual-input .manual-confirm{width:100%;display:flex;align-items:flex-start;line-height:1.6}.manual-input .manual-confirm input.nj-toggle{flex:0 0 48px;width:48px;height:28px;margin:0}
 .manual-confirm-text{display:flex;min-width:0;flex-direction:column;gap:4px}
 .manual-confirm-text small{font-size:12px;color:var(--vp-c-text-3)}
