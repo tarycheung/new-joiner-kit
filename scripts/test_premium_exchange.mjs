@@ -20,6 +20,9 @@ try{
     retrievedAt:stamp,sourceUrl:MANULIFE_RATE_URL,verification:'automated-official'
   })
   assert.equal(parseOfficialHtml('<p>銀行即期市場 USD/HKD 匯率 7.8</p>'),null)
+  assert.equal(parseOfficialHtml('最后更新时间：08/12/2026 1 美元 = 7.8461港元',stamp)?.usdToHkd,7.8461)
+  assert.equal(parseOfficialHtml('Last updated on: 08/12/2026 1 US Dollar = 7.8461 Hong Kong Dollars',stamp)?.usdToHkd,7.8461)
+
   const officialTable='<div>最後更新日期：01/12/2026</div><table><tr><th>保單貨幣</th><th>港元匯率</th><th>澳門幣匯率</th></tr><tr><td>港元</td><td>-</td><td>1港元 = 1.0310澳門元</td></tr><tr><td>美元</td><td>1 美元 = 7.8325港元</td><td>1 美元 = 8.0753澳門元</td></tr><tr><td>人民幣</td><td>1 人民幣 = 1.1909港元</td><td>1 人民幣 = 1.2278澳門元</td></tr></table>'
   assert.equal(parseOfficialHtml(officialTable,stamp)?.usdToHkd,7.8325)
   assert.equal(parseOfficialHtml(officialTable,stamp)?.effectiveDate,'2026-12-01')

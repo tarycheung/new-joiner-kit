@@ -5,9 +5,35 @@ on:
     paths:
       - '.github/workflows/refresh-premium-rate.yml'
       - 'scripts/wait_official_rate.mjs'
+      - 'scripts/refresh_premium_rate.mjs'
+      - 'scripts/premium_rate_sources.mjs'
+      - 'scripts/publish_confirmed_premium_rate.mjs'
+      - 'docs/.vitepress/theme/data/premium-exchange.ts'
   schedule:
     - cron: '7 * * * *'
   workflow_dispatch:
+    inputs:
+      official_usd_to_hkd:
+        description: 'Optional exact Manulife USD to HKD payment rate; leave empty for automatic attempt'
+        required: false
+        type: string
+      official_effective_date:
+        description: 'Date printed on official rate page (YYYY-MM-DD) when entering manual rate'
+        required: false
+        type: string
+      official_locale:
+        description: 'Which official Manulife page you checked'
+        required: false
+        default: 'zh-hk'
+        type: choice
+        options:
+          - zh-hk
+          - zh-cn
+          - en
+      confirmed:
+        description: 'Enter YES only after checking both value and date on official Manulife page'
+        required: false
+        type: string
 permissions:
   contents: write
 concurrency:
@@ -30,8 +56,20 @@ jobs:
           fi
       - name: Verify delayed table and iframe extraction
         run: node scripts/test_wait_official_rate.mjs
+      - name: Verify official multi-language source handling and safe backup publication
+        run: node scripts/test_premium_rate_sources.mjs
       - name: Read official Manulife premium exchange rate
-        run: node scripts/refresh_premium_rate.mjs
+        env:
+          RATE_OPERATOR_VALUE: ${{ inputs.official_usd_to_hkd }}
+          RATE_OPERATOR_DATE: ${{ inputs.official_effective_date }}
+          RATE_OPERATOR_CONFIRM: ${{ inputs.confirmed }}
+          RATE_OPERATOR_LOCALE: ${{ inputs.official_locale }}
+        run: |
+          if [ -n "$RATE_OPERATOR_VALUE" ] || [ -n "$RATE_OPERATOR_DATE" ] || [ -n "$RATE_OPERATOR_CONFIRM" ]; then
+            node scripts/publish_confirmed_premium_rate.mjs
+          else
+            node scripts/refresh_premium_rate.mjs
+          fi
       - name: Commit only verified changes
         run: |
           if ! git diff --quiet -- docs/public/data/premium-exchange-rate.json; then
