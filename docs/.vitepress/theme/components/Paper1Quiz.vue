@@ -175,7 +175,7 @@ onUnmounted(stopTimer)
 </script>
 
 <template>
-  <QuestionBankView :questions="practiceQuestions" :chapters="chapterNames" :in-exam="active && !finished">
+  <QuestionBankView :questions="practiceQuestions" :chapters="chapterNames" :in-exam="active && !finished" :storage-key="storageKey">
   <div class="paper1-wrap">
     <div v-if="!active" class="paper1-setup">
       <div class="paper1-intro">
