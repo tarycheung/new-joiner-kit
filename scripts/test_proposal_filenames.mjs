@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {proposalFilename,parseRows,calculate} from '../docs/public/tools/proposal-generator/proposal-engine.mjs'
+import {proposalFilename,parseRows,calculate,defaultProposalVariant} from '../docs/public/tools/proposal-generator/proposal-engine.mjs'
 const {items}=JSON.parse(readFileSync('docs/public/tools/proposal-generator/proposal-presets.json','utf8'))
 for(const plan of items)for(const [key,tsv] of Object.entries(plan.variants)){
  const rows=parseRows(tsv),growth=!rows.some(r=>r.withdraw>0)
@@ -19,3 +19,9 @@ const app=readFileSync('docs/public/tools/proposal-generator/app.mjs','utf8')
 assert.ok(app.includes("openJpgPreview($('canvas'),proposalFilename(state))"))
 assert.ok(app.includes("a.download=proposalFilename(state,'csv')"))
 console.log('PASS: JPG and CSV filenames distinguish withdrawal scenarios, including years after withdrawals stop')
+
+for(const plan of items)assert.equal(defaultProposalVariant(plan.variants),'growth')
+assert.equal(defaultProposalVariant({cashflow:'only available scenario'}),'cashflow')
+assert.ok(app.includes("$('variant').value=defaultProposalVariant(p.variants)"))
+assert.ok(readFileSync('docs/public/tools/proposal-generator/index.html','utf8').includes('<select id="manualVariant"><option value="growth" selected>'))
+console.log('PASS: growth is the default for each preset and initial manual form')

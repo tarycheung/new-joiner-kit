@@ -36,3 +36,6 @@ export function proposalFilename(state,extension='jpg'){
  const stem=[prefix,state.plan.currency,state.plan.premium,'Y'+state.last.year].join('-')+(state.growth?'':'-提款');
  return stem+(extension==='csv'?'-audit.csv':'.jpg');
 }
+
+// Prefer no withdrawals whenever that illustrated scenario exists.
+export function defaultProposalVariant(variants){return Object.hasOwn(variants,'growth')?'growth':Object.keys(variants)[0]}
