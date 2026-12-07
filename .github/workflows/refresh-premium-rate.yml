@@ -23,6 +23,11 @@ jobs:
           node-version: '22'
       - run: npm install --no-audit --no-fund
       - run: npm install --no-save --no-audit --no-fund playwright-core
+      - name: Ensure headless Chrome is installed
+        run: |
+          if [ ! -x /usr/bin/google-chrome ] && [ ! -x /usr/bin/google-chrome-stable ] && [ ! -x /usr/bin/chromium ]; then
+            npx playwright-core install chromium
+          fi
       - name: Verify delayed table and iframe extraction
         run: node scripts/test_wait_official_rate.mjs
       - name: Read official Manulife premium exchange rate
