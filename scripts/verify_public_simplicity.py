@@ -29,7 +29,7 @@ assert "## 三｜" not in promos and "## 四｜" not in promos
 assert promos.count(":::: details ")==1
 component=(docs/".vitepress/theme/components/OfficialPromotions.vue").read_text(encoding="utf8")
 assert "promo-detail" in component and "promo-source" in component
-assert "待核實" in component and "sourceMismatch" in component
+assert "待核實" not in component and "sourceMismatch" not in component, "Retired review UI must not reappear"
 assert "{{o.reviewedAt}}" not in component
 for name,details in {"iiqe-paper1.md":5,"iiqe-paper3.md":3,"iiqe-paper5.md":4}.items():
     text=(docs/name).read_text(encoding="utf8")
