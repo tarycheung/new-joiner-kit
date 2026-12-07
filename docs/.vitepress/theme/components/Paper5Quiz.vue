@@ -265,6 +265,7 @@ onUnmounted(stopTimer)
           <strong>正確答案：{{ String.fromCharCode(65 + current.answer) }}</strong>
           <p v-if="current.reviewNeeded"><strong>解析待補／待核實：</strong>來源僅提供參考答案，未附足夠的解題理由；請對照最新官方研習資料。此題的正答亦未經本站逐題獨立核實。</p>
           <p v-else>{{ current.explanation }}</p>
+          <small v-if="current.referenceUrl">本站整理解析 · 參考 <a :href="current.referenceUrl" target="_blank" rel="noopener noreferrer">PEAK 研習資料第 {{ current.referenceSection }} 節</a>（並非官方試題解答）</small>
           <small v-if="current.pageNumber">來源 PDF 第 {{ current.pageNumber }} 頁 · 第 {{ current.sourceNumber }} 題</small>
         </div>
       </div>

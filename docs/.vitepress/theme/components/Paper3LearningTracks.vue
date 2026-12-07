@@ -41,7 +41,7 @@ const track=ref<Track>('core')
       </div>
 
       <p v-if="track==='core' && paper3TrackStats.explanationsAwaitingVerification" class="status">
-        <strong>解析審核進度：</strong>核心 300 題之中有 {{ paper3TrackStats.explanationsAwaitingVerification }} 題仍只附來源參考答案或佔位解析。這些題目可以練習，但尚未完成逐題官方教材核實，請勿視為完整解析。下一輪將優先補寫。
+        <strong>解析審核進度：</strong>核心 300 題之中有 {{ paper3TrackStats.explanationsAwaitingVerification }} 題仍只附來源參考答案或佔位解析。這些題目可以練習，但尚未完成逐題官方教材核實，請勿視為完整解析。已完成首批43題附參考章節的本站整理解析，下一輪繼續覆核其餘題目。
       </p>
       <p v-if="track==='blind'" class="status">盲測會排除核心題，但不能保證考生過往沒有在完整題庫看過同一題，建議先做核心練習再參加盲測。</p>
 

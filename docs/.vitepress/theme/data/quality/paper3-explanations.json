@@ -1,0 +1,260 @@
+{
+  "23-586": {
+    "explanation": "常見的壽險合約變數包括是否分紅、定期保障的續保或轉換安排，以及以附約加入額外保障；「個別風險保單轉一切險」不是這裡的壽險基本變數，因此選 ii、iii、iv。",
+    "referenceSection": "2.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "24-551": {
+    "explanation": "壽險可透過分紅安排分享可分配盈餘、附設轉換權或加入附約擴大保障，因此三項均屬可能的保單變化。",
+    "referenceSection": "2.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "25-552": {
+    "explanation": "附約是附加於主保單的條款，可擴大保障或設定特別條件；附加保費是收費，不等同保障條款。",
+    "referenceSection": "2.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "26-276": {
+    "explanation": "短暫、金額固定的死亡保障一般可用定額定期壽險；分紅終身壽險另含終身保障和可能的紅利，通常不符合此題以最低成本滿足短期需求的目的。",
+    "referenceSection": "2.1.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "27-205": {
+    "explanation": "所需保障在固定期間後消失時，定期壽險通常較配合成本要求；分紅儲蓄壽險同時有儲蓄及非保證紅利成分，並非此種純短期保障的經濟選項。",
+    "referenceSection": "2.1.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "28-558": {
+    "explanation": "信用壽險、家庭收入壽險及按揭贖回保險可因責任或收入期逐步減少而設計遞減利益；萬用壽險則是另有靈活保費及保額安排的壽險，不屬遞減定期壽險例子。",
+    "referenceSection": "2.1.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "29-487": {
+    "explanation": "定期壽險只承保指定期間的死亡風險；若被保險人在期限內沒有身故，保險人便可能毋須作死亡賠償。終身壽險及具期滿利益的儲蓄壽險則不同。",
+    "referenceSection": "2.1.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "30-345": {
+    "explanation": "按揭貸款餘額通常隨還款逐步下降，遞減定期壽險可讓死亡保障與未償還債務配合，避免長期支付高於所需的固定保額費用。",
+    "referenceSection": "2.1.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "31-74": {
+    "explanation": "定額定期壽險在指定期間提供金額固定的死亡保障；題目描述保障額和保費在該期間維持固定，與此設計相符。",
+    "referenceSection": "2.1.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "32-278": {
+    "explanation": "家庭收入保險、按揭贖回及信用壽險都可以有隨時間減少的保障需要；按揭彌償保險側重抵押物價值不足的貸款人風險，與借款人身故時償還餘額的壽險不同。",
+    "referenceSection": "2.1.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "33-367": {
+    "explanation": "信用壽險針對借款人身故後未償還的貸款責任，目的是保護債權人，並通常與貸款尚欠金額相關。",
+    "referenceSection": "2.1.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "34-318": {
+    "explanation": "遞增定期壽險可按約定比例或指數提高死亡保障，以應對通脹及保障需求變化；是否須再次證明健康不能一概說成必然，因此選 i、ii、iv。",
+    "referenceSection": "2.1.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "35-563": {
+    "explanation": "定期壽險可續保權會帶來逆選擇，保險人可透過限制續保次數、續保保障額及保費設計控制風險；實際限制須看條款。",
+    "referenceSection": "2.1.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "36-349": {
+    "explanation": "可轉換定期壽險通常准許在規定期間內轉至指定的其他壽險形式，轉換一般毋須重新證明可保性；保險人可設定年齡、年期及保額上限以控制逆選擇。",
+    "referenceSection": "2.1.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "37-370": {
+    "explanation": "儲蓄壽險可在保障期間死亡時給付身故利益，也可在生存至期滿時支付期滿利益，並可分紅或不分紅；它並非只在生存時才給付的純生存保險。",
+    "referenceSection": "2.1.2",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "38-74": {
+    "explanation": "捐款目標為身故時支付固定金額，不要求紅利；不分紅終身壽險較能配合「終身固定身故利益」的題設，免去為分紅利益額外付費。",
+    "referenceSection": "2.1.3",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "39-627": {
+    "explanation": "儲蓄壽險的核心特點之一是設有期滿利益：受保生命生存至約定期限便可按條款領取，故期滿索償主要與此類保險有關。",
+    "referenceSection": "2.1.2",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "41-305": {
+    "explanation": "終身壽險承保受保生命不論何時身故的風險；題目要求於死亡時提供事先約定利益，且不著重生前提取，與終身保障相符。",
+    "referenceSection": "2.1.3",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "42-225": {
+    "explanation": "題目要求終身身故時提供固定一百萬元，而不追求紅利或儲蓄期滿利益；在列出的選項中，不分紅終身壽險更符合成本與保障形式。",
+    "referenceSection": "2.1.3",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "43-74": {
+    "explanation": "須持續繳費直至受保生命身故的終身壽險，亦稱純粹壽險或連續繳費終身壽險（Straight Life Insurance）。",
+    "referenceSection": "2.1.3",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "44-74": {
+    "explanation": "純粹終身壽險指連續繳費終身壽險，通常保費一直繳至受保生命身故；並不是只承保意外死亡。",
+    "referenceSection": "2.1.3",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "46-614": {
+    "explanation": "萬用壽險常採用「分別列示各定價因素」的結構，向保單持有人分別披露保障成本、利息和開支等重要因素。",
+    "referenceSection": "2.2.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "47-74": {
+    "explanation": "將保障成本、利息及開支分別披露，是萬用壽險的『分別列示各定價因素』制度；目的在於讓客戶了解現金價值如何變動。",
+    "referenceSection": "2.2.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "48-74": {
+    "explanation": "萬用壽險的身故保障可能提供不同選擇，例如固定死亡保險金，或將保額與現金價值按合約方式結合；並非所有傳統定期壽險都有此彈性。",
+    "referenceSection": "2.2.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "49-548": {
+    "explanation": "萬用壽險年度報告通常反映已繳保費、死亡利益選項、計入現金價值的保證或額外利息，以及結算時的現金價值。",
+    "referenceSection": "2.2.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "50-429": {
+    "explanation": "單位相連／投資相連保單的現金價值一般與所選相關資產或基金的投資表現掛鈎，而非由傳統分紅或固定息率單獨決定。",
+    "referenceSection": "2.2.2",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "51-441": {
+    "explanation": "單位相連保單可利用保費購買基金單位，價值受基金（包括股票及定息投資）表現影響；定期壽險及一般儲蓄壽險並非題目所指的最常見單位相連類型。",
+    "referenceSection": "2.2.2",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "52-536": {
+    "explanation": "單位相連保單可與不同壽險形態結合，研習資料舉例包括終身壽險及儲蓄壽險，保障與投資價值須按具體條款理解。",
+    "referenceSection": "2.2.2",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "53-257": {
+    "explanation": "投資相連保單價值會隨相關投資表現波動，可能升亦可能跌；不能僅因屬壽險產品便假設投資回報受到保證。",
+    "referenceSection": "2.2.2",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "54-604": {
+    "explanation": "年金讓投保人先作一次或多次供款，按約定時間開始定期領取年金利益，常用於退休收入安排。",
+    "referenceSection": "2.3.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "56-221": {
+    "explanation": "確定期間終身年金通常在最低保證期間持續支付，即使年金領取人較早身故；如領取人在保證期間後仍生存，年金可按條款繼續至終身。",
+    "referenceSection": "2.3.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "59-573": {
+    "explanation": "團體壽險一般以團體方式承保，合資格成員通常不用逐人接受與個別壽險相同程度的核保；部分團體計劃可提供離職後轉為個人保單的安排。",
+    "referenceSection": "2.4",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "60-583": {
+    "explanation": "離開受保團體後，原團體保障通常依條款終止；若設有轉換權，合資格離職人士可在限定期間內申請轉為個人壽險，可能毋須重新證明可保性。",
+    "referenceSection": "2.4",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "26-183": {
+    "explanation": "選擇壽險時首先應了解客戶可負擔的保費，以及購買保障的目的；只有同時釐清需要與預算，才能選擇合適保額和保險種類。",
+    "referenceSection": "2.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "55-214": {
+    "explanation": "即期年金通常在一筆保費繳付後不久開始支付，常見為首個年金付款期結束時支付第一筆；與延後多年才開始領取的延期年金不同。",
+    "referenceSection": "2.3.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "49-467": {
+    "explanation": "萬用壽險分別顯示保障的純成本、利息與開支三項定價因素，有助解釋保費與現金價值變動。",
+    "referenceSection": "2.2.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "45-390": {
+    "explanation": "要求身故時才支付固定金額，且重點在節省成本而非分紅或期滿儲蓄，可考慮不分紅終身壽險；須以題目所列方案比較為限。",
+    "referenceSection": "2.1.3",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "34-74": {
+    "explanation": "抵押贖回保險屬遞減定期壽險的一種，以逐步減少的按揭欠款為保障基礎，讓借款人身故時有資金清償相關貸款。",
+    "referenceSection": "2.1.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "30-154": {
+    "explanation": "可續保定期壽險通常按續保時到達年齡重新計價，並可限制續保保額不可高於原額；續保權的特色是通常毋須重新提交健康可保性證明。",
+    "referenceSection": "2.1.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "59-74": {
+    "explanation": "團體保險的受保成員若未於合資格期間加入，而在日後才申請保障，保險人可能要求重新提供可保性證明，以免逆選擇。",
+    "referenceSection": "2.4",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "42-582": {
+    "explanation": "等級保費終身壽險（Graded-Premium Policy）可安排保費按若干年度定期增加，而保額不因此按比例改變。",
+    "referenceSection": "2.1.3",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "38-325": {
+    "explanation": "儲蓄壽險除身故利益外通常設有生存至期滿可領取的期滿利益，因此受保生命仍在生時也可能取得合同約定的款項。",
+    "referenceSection": "2.1.2",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "41-625": {
+    "explanation": "終身壽險的核心承諾是受保生命身故時給付，無論死亡在甚麼年齡發生；它不是只在固定期間屆滿、或按定期壽險期滿時才賠償。",
+    "referenceSection": "2.1.3",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P3_chi_2022.pdf",
+    "reviewStage": "editorial_reviewed"
+  }
+}
