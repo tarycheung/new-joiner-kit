@@ -29,6 +29,7 @@ jobs:
           node scripts/test_paper3_paper5_tracks.mjs
           node scripts/test_iiqe_quality.mjs
           node scripts/test_study_default_all.mjs
+          node scripts/test_study_navigation.mjs
           node scripts/test_iiqe_intros.mjs
       - run: npm run docs:build
       - name: Ensure current combo calculator replaces build output

@@ -3,11 +3,12 @@ import { computed, onMounted, ref, watch } from 'vue'
 import type { PracticeQuestion } from '../data/paper1-questions'
 
 const props = defineProps<{ questions: PracticeQuestion[]; chapters: string[]; inExam: boolean; storageKey?: string; initialMode?: 'exam' | 'study' }>()
-const mode = ref<'exam' | 'study'>(props.initialMode || 'exam')
+const mode = ref<'exam' | 'study' | 'mistakes'>(props.initialMode || 'exam')
 const selectedChapters = ref<number[]>(props.chapters.map((_, i) => i + 1))
 const random = ref(true)
 const amount = ref<number | 'all'>('all')
-const wrongOnly = ref(false)
+const practiceOrigin = ref<'study' | 'mistakes'>('study')
+const confirmClearWrong = ref(false)
 const sourceFilter = ref<'all' | 'company' | 'original'>('all')
 const hasMultipleSources = computed(() => new Set(props.questions.map(q => q.source).filter(Boolean)).size > 1)
 const wrongBank = ref<string[]>([])
@@ -22,7 +23,9 @@ const key = (props.storageKey || 'quiz-' + (props.questions[0]?.id || 'default')
 const byId = new Map(props.questions.map(q => [q.id, q]))
 const chapterCounts = computed(() => props.chapters.map((_, i) => props.questions.filter(q => q.chapter === i + 1).length))
 const allSelected = computed(() => selectedChapters.value.length === props.chapters.length)
-const candidates = computed(() => props.questions.filter(q => selectedChapters.value.includes(q.chapter) && (!wrongOnly.value || wrongBank.value.includes(q.id)) && (sourceFilter.value === 'all' || q.source === sourceFilter.value)))
+const wrongQuestions = computed(() => props.questions.filter(q => wrongBank.value.includes(q.id)))
+const wrongChapterCounts = computed(() => props.chapters.map((_, i) => wrongQuestions.value.filter(q => q.chapter === i + 1).length))
+const candidates = computed(() => props.questions.filter(q => selectedChapters.value.includes(q.chapter) && (sourceFilter.value === 'all' || q.source === sourceFilter.value)))
 const questions = computed(() => ids.value.map(id => byId.get(id)).filter((q): q is PracticeQuestion => !!q))
 const current = computed(() => questions.value[index.value])
 const picked = computed(() => current.value ? answers.value[current.value.id] : undefined)
@@ -46,13 +49,14 @@ function save() {
     localStorage.setItem(key, JSON.stringify({
       v: 2, selectedChapters: selectedChapters.value, random: random.value, amount: amount.value,
       allQuestionsDefaultApplied: true,
-      wrongOnly: wrongOnly.value, sourceFilter: sourceFilter.value, wrongBank: wrongBank.value, history: history.value,
+      sourceFilter: sourceFilter.value, wrongBank: wrongBank.value, history: history.value,
+      practiceOrigin: practiceOrigin.value,
       ids: ids.value, answers: answers.value, index: index.value,
       practicing: practicing.value, finished: finished.value
     }))
   } catch { /* private browsing / full storage */ }
 }
-watch([selectedChapters, random, amount, wrongOnly, sourceFilter, wrongBank, history, ids, answers, index, practicing, finished], save, { deep: true })
+watch([selectedChapters, random, amount, sourceFilter, wrongBank, history, ids, answers, index, practicing, finished, practiceOrigin], save, { deep: true })
 function toggleChapter(n: number) {
   selectedChapters.value = selectedChapters.value.includes(n)
     ? selectedChapters.value.filter(i => i !== n)
@@ -60,6 +64,7 @@ function toggleChapter(n: number) {
 }
 function toggleAll() { selectedChapters.value = allSelected.value ? [] : props.chapters.map((_, i) => i + 1) }
 function begin(redo?: string[]) {
+  practiceOrigin.value = mode.value === 'mistakes' ? 'mistakes' : 'study'
   const pool = redo ? redo.map(id => byId.get(id)).filter((q): q is PracticeQuestion => !!q) : candidates.value
   const order = random.value ? shuffle(pool) : [...pool]
   const chosen = redo ? order : order.slice(0, amount.value === 'all' ? order.length : amount.value)
@@ -69,6 +74,15 @@ function begin(redo?: string[]) {
   index.value = 0
   finished.value = false
   practicing.value = true
+}
+function beginWrongPractice() {
+  if (!wrongQuestions.value.length) return
+  mode.value = 'mistakes'
+  begin(wrongQuestions.value.map(q => q.id))
+}
+function clearWrongBook() {
+  wrongBank.value = []
+  confirmClearWrong.value = false
 }
 function selectAnswer(i: number) {
   if (!current.value || picked.value !== undefined || finished.value) return
@@ -110,7 +124,7 @@ onMounted(() => {
         // Upgrade that preference to "all" once; subsequently honor manual choices.
         migrateAmountDefault = s.allQuestionsDefaultApplied !== true
         amount.value = !migrateAmountDefault && [20, 50, 'all'].includes(s.amount) ? s.amount : 'all'
-        wrongOnly.value = s.wrongOnly === true
+        practiceOrigin.value = s.practiceOrigin === 'mistakes' ? 'mistakes' : 'study'
         sourceFilter.value = hasMultipleSources.value && ['all', 'company', 'original'].includes(s.sourceFilter) ? s.sourceFilter : 'all'
         if (Array.isArray(s.wrongBank)) wrongBank.value = s.wrongBank.filter((id: string) => byId.has(id))
         if (Array.isArray(s.history)) history.value = s.history.filter((h: { date: number; total: number; correct: number }) => Number.isFinite(h?.date) && Number.isFinite(h?.total) && Number.isFinite(h?.correct)).slice(0, 8)
@@ -122,6 +136,7 @@ onMounted(() => {
           index.value = Math.max(0, Math.min(ids.value.length - 1, Number(s.index) || 0))
           practicing.value = s.practicing === true
           finished.value = s.finished === true
+          if (practicing.value && !props.inExam) mode.value = practiceOrigin.value
         }
         if (legacyOriginal) {
           loaded.value = true
@@ -137,13 +152,15 @@ onMounted(() => {
 
 <template>
   <section class="bank-view">
-    <div v-if="!inExam" class="bank-tabs" role="group" aria-label="題庫模式">
+    <div v-if="!inExam && !practicing" class="bank-tabs" role="group" aria-label="題庫模式">
       <button type="button" :aria-pressed="mode === 'exam'" @click="mode = 'exam'">限時模擬</button>
       <button type="button" :aria-pressed="mode === 'study'" @click="mode = 'study'">章節即時練習</button>
+      <button type="button" :aria-pressed="mode === 'mistakes'" @click="mode = 'mistakes'">錯題本 <span class="wrong-tab-count">{{ wrongBank.length }}</span></button>
     </div>
     <div v-show="mode === 'exam'"><slot /></div>
-    <section v-if="mode === 'study'" class="study">
+    <section v-if="mode === 'study' || mode === 'mistakes'" class="study">
       <template v-if="!practicing">
+        <div v-if="mode === 'study'">
         <div class="study-head"><div><h3>選擇練習章節</h3><p>多章混合練習，選答案後立即顯示對錯及解析。</p></div><small>題庫 {{ props.questions.length }} 題</small></div>
         <div class="study-control"><button type="button" @click="toggleAll">{{ allSelected ? '清除選擇' : '全選章節' }}</button><span>已選 {{ selectedChapters.length }} / {{ chapters.length }} 章</span></div>
         <div class="chapter-chips" role="group" aria-label="選擇章節">
@@ -153,29 +170,67 @@ onMounted(() => {
         </div>
         <div class="study-settings">
           <label v-if="hasMultipleSources">題目來源 <select v-model="sourceFilter"><option value="all">全部來源</option><option value="company">公司整理</option><option value="original">本站原創</option></select></label>
-          <label><input v-model="random" type="checkbox"> 隨機打亂題目順序</label>
-          <label><input v-model="wrongOnly" type="checkbox" :disabled="!wrongBank.length"> 只練累積錯題（{{ wrongBank.length }}）</label>
           <label>練習題數 <select v-model="amount"><option value="all">全部可用題目</option><option :value="20">20 題</option><option :value="50">50 題</option></select></label>
+          <div class="shuffle-control">
+            <div class="shuffle-description"><strong>隨機打亂題目</strong><small>每次練習以不同順序出題</small></div>
+            <button type="button" role="switch" class="shuffle-switch" :class="{ 'is-on': random }"
+              :aria-checked="random" aria-label="隨機打亂題目" @click="random = !random">
+              <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+              <span class="switch-status">{{ random ? '開啟' : '關閉' }}</span>
+            </button>
+          </div>
         </div>
         <div class="study-start"><span>可練 {{ candidates.length }} 題 · 本次 {{ Math.min(candidates.length, amount === 'all' ? candidates.length : amount) }} 題</span><button class="primary" type="button" :disabled="!candidates.length" @click="begin()">開始練習</button></div>
         <p v-if="!selectedChapters.length" class="hint">請先選擇至少一個章節。</p>
-        <p v-else-if="!candidates.length" class="hint">沒有符合條件的題目，請更換章節或取消「只練累積錯題」。</p>
-        <div v-if="ids.length" class="resume"><span>上次練習：{{ answered }} / {{ ids.length }} 題{{ finished ? ' · 已完成' : '' }}</span><button type="button" @click="practicing = true">{{ finished ? '查看結果' : '繼續練習' }}</button></div>
-        <details v-if="wrongBank.length || history.length" class="history">
-          <summary>錯題與練習記錄</summary>
-          <p>累積錯題 {{ wrongBank.length }} 題 <button v-if="wrongBank.length" type="button" @click="wrongBank = []">清空錯題</button></p>
-          <ul v-if="history.length"><li v-for="(h, i) in history" :key="h.date + '-' + i">{{ new Date(h.date).toLocaleDateString('zh-HK') }} · {{ h.correct }} / {{ h.total }} 題 · {{ Math.round(h.correct / Math.max(h.total, 1) * 100) }}%</li></ul>
-          <button v-if="history.length" type="button" @click="history = []">清空記錄</button>
+        <p v-else-if="!candidates.length" class="hint">沒有符合條件的題目，請更換章節或題目來源。</p>
+        <div v-if="ids.length && practiceOrigin === 'study'" class="resume"><span>上次練習：{{ answered }} / {{ ids.length }} 題{{ finished ? ' · 已完成' : '' }}</span><button type="button" @click="practicing = true">{{ finished ? '查看結果' : '繼續練習' }}</button></div>
+        <details v-if="history.length" class="history">
+          <summary>練習記錄</summary>
+          <ul><li v-for="(h, i) in history" :key="h.date + '-' + i">{{ new Date(h.date).toLocaleDateString('zh-HK') }} · {{ h.correct }} / {{ h.total }} 題 · {{ Math.round(h.correct / Math.max(h.total, 1) * 100) }}%</li></ul>
+          <button type="button" @click="history = []">清空記錄</button>
         </details>
-        <p class="hint">記錄只存於目前瀏覽器，不會同步至其他裝置。題庫並非 PEAK 正式試題。</p>
+        <p class="hint">錯題請前往上方「錯題本」集中重練；記錄只存在目前瀏覽器。題庫並非 PEAK 正式試題。</p>
+        </div>
+        <div v-else class="mistake-book" aria-label="錯題本">
+          <div class="study-head"><div><h3>錯題本</h3><p>集中複習答錯的題目。重練答對後，題目會自動移出錯題本。</p></div><small>累積 {{ wrongQuestions.length }} 題</small></div>
+          <template v-if="wrongQuestions.length">
+            <div class="wrong-overview">
+              <div class="wrong-overview-heading"><span>尚待鞏固</span><strong>{{ wrongQuestions.length }} 題</strong></div>
+              <div class="wrong-chapters">
+                <span v-for="(name, i) in chapters" v-show="wrongChapterCounts[i] > 0" :key="i">第{{ i + 1 }}章 · {{ wrongChapterCounts[i] }} 題</span>
+              </div>
+            </div>
+            <button type="button" class="primary wrong-start" @click="beginWrongPractice">開始重練全部錯題（{{ wrongQuestions.length }}）</button>
+            <details class="history">
+              <summary>管理錯題本</summary>
+              <p class="hint">清空後無法還原此題庫模式的累積錯題記錄。</p>
+              <div v-if="confirmClearWrong" class="wrong-clear-confirm">
+                <span>確定清空 {{ wrongQuestions.length }} 題？</span>
+                <button type="button" class="danger-outline" @click="clearWrongBook">確定清空</button>
+                <button type="button" @click="confirmClearWrong = false">取消</button>
+              </div>
+              <button v-else type="button" @click="confirmClearWrong = true">清空錯題本</button>
+            </details>
+          </template>
+          <div v-else class="wrong-empty">
+            <strong>目前沒有累積錯題</strong>
+            <p>完成章節即時練習後，答錯的題目會自動收錄在這裡。</p>
+            <button type="button" @click="mode = 'study'">前往章節練習</button>
+          </div>
+          <div v-if="ids.length && practiceOrigin === 'mistakes'" class="resume">
+            <span>上次錯題練習：{{ answered }} / {{ ids.length }} 題{{ finished ? ' · 已完成' : '' }}</span>
+            <button type="button" @click="practicing = true">{{ finished ? '查看結果' : '繼續練習' }}</button>
+          </div>
+          <p class="hint">錯題按目前題庫模式獨立保存，只存於此瀏覽器；不受一般練習的章節或來源篩選影響。</p>
+        </div>
       </template>
       <template v-else>
-        <div class="study-top"><button type="button" @click="practicing = false">← 返回選章</button><b>{{ finished ? '練習完成' : '第 ' + (index + 1) + ' / ' + questions.length + ' 題' }}</b><span>答對 {{ correct }} · 待加強 {{ wrong }}</span></div>
+        <div class="study-top"><button type="button" @click="practicing = false">{{ practiceOrigin === "mistakes" ? "← 返回錯題本" : "← 返回選章" }}</button><b>{{ finished ? '練習完成' : '第 ' + (index + 1) + ' / ' + questions.length + ' 題' }}</b><span>答對 {{ correct }} · 待加強 {{ wrong }}</span></div>
         <div class="bar" role="progressbar" :aria-valuenow="answered" :aria-valuemax="questions.length" aria-valuemin="0" aria-label="已答題數"><span :style="{ width: (answered / Math.max(questions.length, 1) * 100) + '%' }"></span></div>
         <div v-if="finished" class="summary" aria-live="polite">
           <h3>完成本次練習</h3><strong>{{ correct }} / {{ questions.length }} 題 · {{ Math.round(correct / Math.max(questions.length, 1) * 100) }}%</strong>
           <p>答錯 {{ wrong }} 題。可回看題目，或集中重練本次錯題。</p>
-          <div class="study-actions"><button type="button" :disabled="!sessionWrong.length" @click="begin(sessionWrong)">重練本次錯題（{{ sessionWrong.length }}）</button><button type="button" @click="practicing = false">重新選章</button></div>
+          <div class="study-actions"><button type="button" :disabled="!sessionWrong.length" @click="begin(sessionWrong)">重練本次錯題（{{ sessionWrong.length }}）</button><button type="button" @click="practicing = false">{{ practiceOrigin === "mistakes" ? "返回錯題本" : "重新選章" }}</button></div>
         </div>
         <div v-if="current" class="study-question">
           <small>第{{ current.chapter }}章 <span v-if="current.source"> · {{ current.source === "original" ? "本站原創" : "公司整理" }}</span><span v-if="current.sourceNumber"> · 原題 {{ current.sourceNumber }}</span></small>
@@ -221,7 +276,30 @@ onMounted(() => {
 .chapter-chips button.active { color: var(--vp-c-brand-1); border-color: var(--vp-c-brand-1); background: var(--vp-c-brand-soft); }
 .study-settings { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 15px; padding: 15px 0; border-top: 1px solid var(--vp-c-divider); font-size: .88rem; }
 .study-settings label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
-.study-settings input { width: 16px; height: 16px; accent-color: var(--vp-c-brand-1); }
+.shuffle-control { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; border-top: 1px solid var(--vp-c-divider); padding-top: 14px; }
+.shuffle-description { display: flex; flex-direction: column; gap: 2px; }
+.shuffle-description strong { font-weight: 650; }
+.shuffle-description small { font-size: .8rem; color: var(--vp-c-text-2); }
+.study .shuffle-switch { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; flex: none; min-height: 44px; padding: 6px 8px; border: 0; background: transparent; }
+.switch-track { position: relative; display: inline-block; height: 28px; width: 49px; border-radius: 999px; background: var(--vp-c-divider); transition: background-color .2s ease; }
+.switch-thumb { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0002; transition: transform .2s ease; }
+.shuffle-switch.is-on .switch-track { background: var(--vp-c-brand-1); }
+.shuffle-switch.is-on .switch-thumb { transform: translateX(21px); }
+.switch-status { width: 2.3em; font-size: .8rem; color: var(--vp-c-text-2); }
+.shuffle-switch:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px; }
+@media(prefers-reduced-motion:reduce){ .switch-track, .switch-thumb { transition: none; } }
+.wrong-tab-count { display: inline-block; min-width: 1.5em; margin-left: 4px; padding: 1px 5px; font-size: .74rem; background: var(--vp-c-bg-alt); color: var(--vp-c-text-2); border-radius: 999px; }
+.bank-tabs button[aria-pressed="true"] .wrong-tab-count { background: #ffffff26; color: inherit; }
+.wrong-overview { margin: 17px 0; padding: 16px; border-radius: 12px; background: var(--vp-c-bg-soft); }
+.wrong-overview-heading { display: flex; align-items: center; justify-content: space-between; font-size: .88rem; color: var(--vp-c-text-2); }
+.wrong-overview-heading strong { color: var(--vp-c-brand-1); font-size: 1.2rem; }
+.wrong-chapters { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 12px; }
+.wrong-chapters span { border: 1px solid var(--vp-c-divider); padding: 5px 9px; border-radius: 14px; font-size: .78rem; color: var(--vp-c-text-2); background: var(--vp-c-bg); }
+.study .wrong-start { width: 100%; min-height: 48px; font-weight: 700; }
+.wrong-empty { margin-top: 16px; padding: 24px 12px; text-align: center; border-radius: 12px; background: var(--vp-c-bg-soft); }
+.wrong-empty p { color: var(--vp-c-text-2); font-size: .87rem; }
+.wrong-clear-confirm { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.study .danger-outline { color: var(--vp-c-danger-1); border-color: var(--vp-c-danger-1); }
 .study-start .primary { min-width: 120px; }
 .resume, .summary { margin-top: 16px; background: var(--vp-c-bg-soft); padding: 12px; border-radius: 10px; }
 .history { border-top: 1px solid var(--vp-c-divider); margin-top: 16px; padding-top: 12px; }
