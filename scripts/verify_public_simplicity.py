@@ -46,7 +46,7 @@ for path in ("promotions.html","dashboard.html","iiqe-paper1.html","iiqe-paper3.
     html=(docs/".vitepress/dist"/path).read_text(encoding="utf8")
     assert "V1.0.1" not in html, f"Public release metadata in rendered {path}"
 promo_data=json.loads((docs/".vitepress/theme/data/public-promotions.json").read_text(encoding="utf8"))
-assert re.fullmatch(r"20\\d{2}-\\d{2}-\\d{2}", promo_data["lastReviewed"]), "Invalid offer review date"
+assert re.fullmatch(r"20\d{2}-\d{2}-\d{2}", promo_data["lastReviewed"]), "Invalid offer review date"
 assert len(promo_data["offers"]) == 14, "Expected 14 official offer indexes"
 assert all(x["reviewedAt"] == promo_data["lastReviewed"] for x in promo_data["offers"]), "Offer review dates out of sync"
 assert "effectiveDate" in (docs/"public/data/premium-exchange-rate.json").read_text(encoding="utf8")
