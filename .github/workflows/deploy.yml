@@ -19,8 +19,6 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-audit --no-fund
-      - name: Test Cloudflare visitor analytics injection
-        run: node scripts/test_cloudflare_analytics.mjs
       - run: npm run docs:build
       - name: Ensure current combo calculator replaces build output
         run: |
@@ -36,18 +34,11 @@ jobs:
           node scripts/test_proposal_filenames.mjs
           grep -q '智能銷售工作台 Sales Workspace' docs/.vitepress/dist/sales-toolkit.html
           test -f docs/.vitepress/dist/data/offer-rates.js
-      - name: Add Cloudflare Web Analytics to all public pages and tools (when configured)
-        env:
-          CLOUDFLARE_WEB_ANALYTICS_TOKEN: ${{ vars.CLOUDFLARE_WEB_ANALYTICS_TOKEN || 'e9c1ae16d9964b1e83b4019c74980c53' }}
+      - name: Verify no Cloudflare analytics scripts remain in site HTML
         run: |
-          node scripts/inject_cloudflare_analytics.mjs
-          if [ -n "$CLOUDFLARE_WEB_ANALYTICS_TOKEN" ]; then
-            grep -q 'static.cloudflareinsights.com/beacon.min.js' docs/.vitepress/dist/index.html
-            grep -q 'static.cloudflareinsights.com/beacon.min.js' docs/.vitepress/dist/tools/combo-calculator/index.html
-            grep -q 'static.cloudflareinsights.com/beacon.min.js' docs/.vitepress/dist/tools/premium-calculator/index.html
-            grep -q "$CLOUDFLARE_WEB_ANALYTICS_TOKEN" docs/.vitepress/dist/index.html
-            grep -q "$CLOUDFLARE_WEB_ANALYTICS_TOKEN" docs/.vitepress/dist/tools/combo-calculator/index.html
-            grep -q "$CLOUDFLARE_WEB_ANALYTICS_TOKEN" docs/.vitepress/dist/tools/premium-calculator/index.html
+          if grep -R -i -l -E 'cloudflareinsights\\.com|data-cf-beacon' --include='*.html' docs/.vitepress/dist; then
+            echo 'Unexpected analytics beacon in generated site' >&2
+            exit 1
           fi
       - uses: actions/upload-pages-artifact@v3
         with:
