@@ -29,3 +29,10 @@ export function calculate(rows,{premium,term,d1,d2,withdrawals=null}){
  return {...r,cumulative,combined:cumulative+r.total,multiple:paid?(cumulative+r.total)/paid:null,irr:irr(flows)};
  })};
 }
+
+// Classify by the entire withdrawal scenario, not only the summary year's cash flow.
+export function proposalFilename(state,extension='jpg'){
+ const prefix=state.plan.product==='宏摯家傳承保險計劃'?'GSH':'GS';
+ const stem=[prefix,state.plan.currency,state.plan.premium,'Y'+state.last.year].join('-')+(state.growth?'':'-提款');
+ return stem+(extension==='csv'?'-audit.csv':'.jpg');
+}
