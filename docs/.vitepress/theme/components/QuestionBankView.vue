@@ -8,6 +8,8 @@ const selectedChapters = ref<number[]>(props.chapters.map((_, i) => i + 1))
 const random = ref(true)
 const amount = ref<number | 'all'>(20)
 const wrongOnly = ref(false)
+const sourceFilter = ref<'all' | 'company' | 'original'>('all')
+const hasMultipleSources = computed(() => new Set(props.questions.map(q => q.source).filter(Boolean)).size > 1)
 const wrongBank = ref<string[]>([])
 const history = ref<{ date: number; correct: number; total: number }[]>([])
 const ids = ref<string[]>([])
@@ -20,7 +22,7 @@ const key = (props.storageKey || 'quiz-' + (props.questions[0]?.id || 'default')
 const byId = new Map(props.questions.map(q => [q.id, q]))
 const chapterCounts = computed(() => props.chapters.map((_, i) => props.questions.filter(q => q.chapter === i + 1).length))
 const allSelected = computed(() => selectedChapters.value.length === props.chapters.length)
-const candidates = computed(() => props.questions.filter(q => selectedChapters.value.includes(q.chapter) && (!wrongOnly.value || wrongBank.value.includes(q.id))))
+const candidates = computed(() => props.questions.filter(q => selectedChapters.value.includes(q.chapter) && (!wrongOnly.value || wrongBank.value.includes(q.id)) && (sourceFilter.value === 'all' || q.source === sourceFilter.value)))
 const questions = computed(() => ids.value.map(id => byId.get(id)).filter((q): q is PracticeQuestion => !!q))
 const current = computed(() => questions.value[index.value])
 const picked = computed(() => current.value ? answers.value[current.value.id] : undefined)
@@ -43,13 +45,13 @@ function save() {
   try {
     localStorage.setItem(key, JSON.stringify({
       v: 2, selectedChapters: selectedChapters.value, random: random.value, amount: amount.value,
-      wrongOnly: wrongOnly.value, wrongBank: wrongBank.value, history: history.value,
+      wrongOnly: wrongOnly.value, sourceFilter: sourceFilter.value, wrongBank: wrongBank.value, history: history.value,
       ids: ids.value, answers: answers.value, index: index.value,
       practicing: practicing.value, finished: finished.value
     }))
   } catch { /* private browsing / full storage */ }
 }
-watch([selectedChapters, random, amount, wrongOnly, wrongBank, history, ids, answers, index, practicing, finished], save, { deep: true })
+watch([selectedChapters, random, amount, wrongOnly, sourceFilter, wrongBank, history, ids, answers, index, practicing, finished], save, { deep: true })
 function toggleChapter(n: number) {
   selectedChapters.value = selectedChapters.value.includes(n)
     ? selectedChapters.value.filter(i => i !== n)
@@ -86,23 +88,39 @@ function next() {
 }
 onMounted(() => {
   try {
-    const text = localStorage.getItem(key)
+    let text = localStorage.getItem(key)
+    // Preserve earlier original-only study sessions when merging Paper I.
+    const legacyOriginal = !text && props.storageKey === 'new-joiner-paper1-company-255' && hasMultipleSources.value
+      ? localStorage.getItem('new-joiner-paper1-mock-v1-study-v2')
+      : null
+    if (!text && legacyOriginal) text = legacyOriginal
     if (text) {
       const s = JSON.parse(text)
+      if (legacyOriginal) {
+        if (Array.isArray(s.ids)) s.ids = s.ids.map((id: string) => 'original-' + id)
+        if (Array.isArray(s.wrongBank)) s.wrongBank = s.wrongBank.map((id: string) => 'original-' + id)
+        if (s.answers && typeof s.answers === 'object') s.answers = Object.fromEntries(Object.entries(s.answers).map(([id, value]) => ['original-' + id, value]))
+      }
       if (s?.v === 2) {
         if (Array.isArray(s.selectedChapters)) selectedChapters.value = s.selectedChapters.filter((n: number) => Number.isInteger(n) && n > 0 && n <= props.chapters.length)
         random.value = s.random !== false
         amount.value = [20, 50, 'all'].includes(s.amount) ? s.amount : 20
         wrongOnly.value = s.wrongOnly === true
+        sourceFilter.value = hasMultipleSources.value && ['all', 'company', 'original'].includes(s.sourceFilter) ? s.sourceFilter : 'all'
         if (Array.isArray(s.wrongBank)) wrongBank.value = s.wrongBank.filter((id: string) => byId.has(id))
         if (Array.isArray(s.history)) history.value = s.history.filter((h: { date: number; total: number; correct: number }) => Number.isFinite(h?.date) && Number.isFinite(h?.total) && Number.isFinite(h?.correct)).slice(0, 8)
-        if (Array.isArray(s.ids) && s.ids.length && s.ids.every((id: string) => byId.has(id))) {
-          ids.value = s.ids
+        const validIds = Array.isArray(s.ids) ? s.ids.filter((id: string) => byId.has(id)) : []
+        if (validIds.length) {
+          ids.value = validIds
           const raw = s.answers && typeof s.answers === 'object' ? s.answers : {}
           answers.value = Object.fromEntries(Object.entries(raw).filter(([id, a]) => byId.has(id) && Number.isInteger(a) && Number(a) >= 0 && Number(a) < (byId.get(id)?.options.length || 0))) as Record<string, number>
           index.value = Math.max(0, Math.min(ids.value.length - 1, Number(s.index) || 0))
           practicing.value = s.practicing === true
           finished.value = s.finished === true
+        }
+        if (legacyOriginal) {
+          loaded.value = true
+          save()
         }
       }
     }
@@ -128,6 +146,7 @@ onMounted(() => {
           </button>
         </div>
         <div class="study-settings">
+          <label v-if="hasMultipleSources">題目來源 <select v-model="sourceFilter"><option value="all">全部來源</option><option value="company">公司整理</option><option value="original">本站原創</option></select></label>
           <label><input v-model="random" type="checkbox"> 隨機打亂題目順序</label>
           <label><input v-model="wrongOnly" type="checkbox" :disabled="!wrongBank.length"> 只練累積錯題（{{ wrongBank.length }}）</label>
           <label>練習題數 <select v-model="amount"><option :value="20">20 題</option><option :value="50">50 題</option><option value="all">全部可用題目</option></select></label>
@@ -153,7 +172,7 @@ onMounted(() => {
           <div class="study-actions"><button type="button" :disabled="!sessionWrong.length" @click="begin(sessionWrong)">重練本次錯題（{{ sessionWrong.length }}）</button><button type="button" @click="practicing = false">重新選章</button></div>
         </div>
         <div v-if="current" class="study-question">
-          <small>第{{ current.chapter }}章 <span v-if="current.sourceNumber"> · 原題 {{ current.sourceNumber }}</span></small>
+          <small>第{{ current.chapter }}章 <span v-if="current.source"> · {{ current.source === "original" ? "本站原創" : "公司整理" }}</span><span v-if="current.sourceNumber"> · 原題 {{ current.sourceNumber }}</span></small>
           <h3>{{ current.question }}</h3>
           <div class="options" role="group" aria-label="選擇答案">
             <button v-for="(choice, i) in current.options" :key="i" type="button" :aria-pressed="picked === i" :disabled="picked !== undefined || finished" :class="{ correct: picked !== undefined && i === current.answer, incorrect: picked === i && i !== current.answer }" @click="selectAnswer(i)">

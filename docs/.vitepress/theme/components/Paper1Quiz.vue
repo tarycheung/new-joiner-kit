@@ -7,6 +7,8 @@ type Mode = 'full' | 'quick' | 'chapter'
 const props = defineProps<{ companyBank?: { edition: string; questions: PracticeQuestion[] } }>()
 const practiceQuestions = props.companyBank?.questions ?? originalQuestions
 const isCompanyBank = Boolean(props.companyBank)
+const companyCount = practiceQuestions.filter(q => q.source === 'company').length
+const originalCount = practiceQuestions.filter(q => q.source === 'original').length
 type RecordAnswer = Record<string, number>
 const mode = ref<Mode>('full')
 const chapter = ref(1)
@@ -151,15 +153,26 @@ function retryWrong() {
 }
 onMounted(() => {
   try {
-    const item = window.localStorage.getItem(storageKey)
+    let item = window.localStorage.getItem(storageKey)
+    // Migrate the earlier original-only mock into the unified session ONLY when no
+    // existing company session is present. Preserve both old storage records.
+    const legacyOriginal = !item && isCompanyBank && originalCount > 0
+      ? window.localStorage.getItem('new-joiner-paper1-mock-v1')
+      : null
+    if (!item && legacyOriginal) item = legacyOriginal
     if (item) {
       const state = JSON.parse(item)
-      if (Array.isArray(state.questionIds) && state.questionIds.length > 0 && state.questionIds.every((id: string) => byId.has(id))) {
+      const compatibleIds: string[] = Array.isArray(state.questionIds)
+        ? state.questionIds.map((id: string) => legacyOriginal ? 'original-' + id : id).filter((id: string) => byId.has(id))
+        : []
+      if (compatibleIds.length > 0) {
         mode.value = ['full','quick','chapter'].includes(state.mode) ? state.mode : 'full'
         chapter.value = Number(state.chapter) || 1
-        questionIds.value = state.questionIds
-        answers.value = state.answers && typeof state.answers === 'object' ? state.answers : {}
-        index.value = Math.max(0, Math.min(Number(state.index) || 0, state.questionIds.length - 1))
+        questionIds.value = compatibleIds
+        const raw = state.answers && typeof state.answers === 'object' ? state.answers : {}
+        answers.value = Object.fromEntries(Object.entries(raw).map(([id, value]) =>
+          [legacyOriginal ? 'original-' + id : id, value]).filter(([id]) => byId.has(String(id)))) as RecordAnswer
+        index.value = Math.max(0, Math.min(Number(state.index) || 0, compatibleIds.length - 1))
         active.value = !!state.active
         finished.value = !!state.finished
         deadline.value = Number(state.deadline) || 0
@@ -167,6 +180,7 @@ onMounted(() => {
           if (deadline.value < Date.now()) doSubmit()
           else startTimer()
         }
+        if (legacyOriginal) save()
       }
     }
   } catch { /* invalid or disabled browser storage */ }
@@ -181,7 +195,7 @@ onUnmounted(stopTimer)
       <div class="paper1-intro">
         <span class="paper1-kicker">IIQE · PAPER I</span>
         <h2>保險原理及實務｜線上模擬練習</h2>
-        <p v-if="isCompanyBank">教材 {{ props.companyBank?.edition }} 版，共 <strong>{{ practiceQuestions.length }} 題</strong>。選擇練習方式即可開始。</p>
+        <p v-if="isCompanyBank">公司精選 {{ companyCount }} 題＋本站原創 {{ originalCount }} 題，共 <strong>{{ practiceQuestions.length }} 題</strong>，七章混合抽題。每題標示來源；答案於交卷後顯示。</p>
         <p v-else>按七章主題練習，支援計時、選項作答、自動評分、錯題回顧。題庫共 <strong>{{ practiceQuestions.length }} 題</strong>原創練習。全卷模擬按章隨機抽題。</p>
       </div>
       <div class="paper1-modes">
@@ -235,7 +249,7 @@ onUnmounted(stopTimer)
       </div>
 
       <div v-if="current" class="paper1-question">
-        <div class="paper1-qmeta"><span>第 {{ current.chapter }} 章 · {{ chapterNames[current.chapter - 1] }}</span><span>Q{{ index + 1 }}</span></div>
+        <div class="paper1-qmeta"><span>第 {{ current.chapter }} 章 · {{ chapterNames[current.chapter - 1] }}</span><span>{{ current.source === "original" || (!isCompanyBank && !current.source) ? "本站原創" : "公司整理" }} · Q{{ index + 1 }}</span></div>
         <h3>{{ current.question }}</h3>
         <div class="paper1-choices">
           <button v-for="(choice, c) in current.options" :key="c" type="button" :disabled="finished"

@@ -18,6 +18,7 @@ export interface PracticeQuestion {
   explanation: string
   sourceNumber?: number
   pageNumber?: number
+  source?: 'company' | 'original'
 }
 export const chapterNames = [
   '風險與保險',

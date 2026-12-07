@@ -21,6 +21,11 @@ jobs:
       - run: npm install --no-audit --no-fund
       - name: Test Cloudflare visitor analytics injection
         run: node scripts/test_cloudflare_analytics.mjs
+      - name: Validate curated and unified Paper I question coverage
+        run: |
+          node scripts/test_paper1_curated.mjs
+          node scripts/test_paper1_merged.mjs
+          node scripts/test_iiqe_intros.mjs
       - run: npm run docs:build
       - name: Ensure current combo calculator replaces build output
         run: |

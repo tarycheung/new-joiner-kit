@@ -8,6 +8,8 @@ import { pathToFileURL } from 'node:url'
 
 const read = path => readFileSync(path, 'utf8')
 const p1 = JSON.parse(read('docs/.vitepress/theme/data/company-quiz/paper1.json')).questions
+const p1Reviewed = JSON.parse(read('docs/.vitepress/theme/data/company-quiz/paper1-curated.json')).questions
+assert.equal(p1Reviewed.length, 1400)
 const p3 = JSON.parse(read('docs/.vitepress/theme/data/company-quiz/paper3.json')).questions
 assert.equal(p1.length,1427)
 assert.equal(p3.length,1070)
@@ -21,15 +23,17 @@ try {
    assert.equal(bank.practiceQuestions.length,expected)
    const page=read('docs/iiqe-paper'+paper+'.md')
    const name=paper===1?'卷一':'卷三'
-   const company=paper===1?1427:1070
+   const company=paper===1?1400:1070
    assert.ok(page.includes(company.toLocaleString('en-US')+' 題'),name+' company count is stale')
    assert.ok(page.includes(expected+' 題'),name+' original count is stale')
-   assert.ok(page.includes('公司題庫模擬練習')&&page.includes('本站原創模擬練習'),name+' missing sections')
+   if (paper === 1) assert.ok(page.includes('整合題庫練習') && page.includes('paper1UnifiedBank') && !page.includes('<Paper1Quiz />'), 'Paper I must have one unified entry')
+   else assert.ok(page.includes('公司題庫模擬練習')&&page.includes('本站原創模擬練習'),name+' missing sections')
    const home=read('docs/index.md')
-   assert.ok(home.includes('公司題庫'+company.toLocaleString('en-US')+'題＋原創'+expected+'題'),name+' homepage card outdated')
+   const expectedIntro = paper === 1 ? '公司精選1,400題與原創103題整合' : '公司題庫'+company.toLocaleString('en-US')+'題＋原創'+expected+'題'
+   assert.ok(home.includes(expectedIntro),name+' homepage card outdated')
  }
  const onboarding=read('docs/onboarding.md')
- assert.ok(onboarding.includes('公司1,427題＋原創103題'))
+ assert.ok(onboarding.includes('公司精選1,400題與原創103題已合併'))
  assert.ok(onboarding.includes('公司1,070題＋原創70題'))
  console.log('IIQE Paper I & III intros match the actual company and original question banks.')
 }finally{rmSync(dir,{recursive:true,force:true})}
