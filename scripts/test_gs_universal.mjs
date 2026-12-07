@@ -40,3 +40,13 @@ assert.ok(appSource.includes('const defaultYears=DEFAULT_DISPLAY_YEARS;'));
 assert.ok(appSource.includes('const yrs=defaultDisplayYears(max)'));
 assert.ok(readFileSync('docs/public/tools/proposal-generator/index.html','utf8').includes('id="years" value="6,10,15,20,25,30,40,50,60"'));
 console.log('PASS: seven masters, 500k proportional estimate, nine default years and age limit')
+
+const drawSource=appSource.slice(appSource.indexOf('function draw(s)'),appSource.indexOf('const defaultYears='));
+assert.ok(!drawSource.includes('gsSourceLabel('));
+assert.ok(!drawSource.includes('#945718'));
+assert.ok(drawSource.includes('利益數據為比例試算，並非正式建議書'));
+assert.ok(drawSource.includes('非保證利益可能為零'));
+assert.ok(drawSource.includes('H=855+chosen.length*54+chartHeight;'));
+assert.ok(appSource.includes("gsDataNotice').textContent=gsSourceLabel(p)"));
+assert.ok(appSource.includes("gsSourceLabel(plan)+'\\n'"));
+console.log('PASS: verbose master metadata remains on page and audit; compact JPG footer retains estimate and risk notices');
