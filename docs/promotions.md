@@ -14,7 +14,7 @@ outline: [2, 2]
 
 ## 優惠試算工具
 
-[組合投保優惠計算器](/tools/combo-calculator/) · [提前預繳優惠計算器](/tools/premium-calculator/)
+[組合投保優惠計算器](/tools/combo-calculator/){target="_self"} · [提前預繳優惠計算器](/tools/premium-calculator/){target="_self"}
 
 > 計算器只供教學參考，並非正式報價；優惠失效或尚未確認時，將暫停生成 JPG。
 

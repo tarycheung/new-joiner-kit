@@ -36,6 +36,8 @@ jobs:
           node scripts/test_proposal_filenames.mjs
           grep -q '智能銷售工作台 Sales Workspace' docs/.vitepress/dist/sales-toolkit.html
           test -f docs/.vitepress/dist/data/offer-rates.js
+      - name: Verify standalone tools use full-page navigation, not VitePress SPA routes
+        run: node scripts/test_standalone_routes.mjs
       - name: Add Cloudflare Web Analytics to all public pages and tools (when configured)
         env:
           CLOUDFLARE_WEB_ANALYTICS_TOKEN: ${{ vars.CLOUDFLARE_WEB_ANALYTICS_TOKEN || 'e9c1ae16d9964b1e83b4019c74980c53' }}

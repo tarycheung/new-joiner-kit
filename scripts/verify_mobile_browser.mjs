@@ -290,6 +290,37 @@ await test('390px restored combo switches modes and displays JPG preview',async(
   }
   await context.close()
 })
+await test('standalone tool links bypass VitePress client router on mobile and desktop',async()=>{
+  for(const width of [390,1280]){
+    const context=await browser.newContext({viewport:{width,height:844},isMobile:width===390,hasTouch:width===390})
+    const page=await context.newPage()
+    page.setDefaultTimeout(12000)
+    for(const [slug,selector,titlePart] of [
+      ['premium-calculator','#save','提前預繳優惠計算器'],
+      ['combo-calculator','#jpg','組合投保優惠計算器'],
+      ['proposal-generator','h1','計劃書宣傳圖生成器']
+    ]){
+      await page.goto(root+'/sales-toolkit',{waitUntil:'domcontentloaded'})
+      const link=page.locator(`a[href="/tools/${slug}/"]`)
+      if((await link.getAttribute('target'))!=='_self')throw Error('Standalone link not marked for full reload: '+slug)
+      await link.click()
+      await page.waitForURL(`**/tools/${slug}/`)
+      await page.locator(selector).waitFor({state:'visible'})
+      const title=await page.title()
+      if(!title.includes(titlePart)||title.includes('404'))throw Error('Standalone link opened VitePress 404: '+slug+' '+title)
+    }
+    for(const [slug,selector] of [['premium-calculator','#save'],['combo-calculator','#jpg']]){
+      await page.goto(root+'/promotions',{waitUntil:'domcontentloaded'})
+      const link=page.locator(`a[href="/tools/${slug}/"]`)
+      if((await link.getAttribute('target'))!=='_self')throw Error('Promotion tool link not marked for full reload: '+slug)
+      await link.click()
+      await page.waitForURL(`**/tools/${slug}/`)
+      await page.locator(selector).waitFor({state:'visible'})
+      if((await page.title()).includes('404'))throw Error('Promotions tool link opened 404: '+slug)
+    }
+    await context.close()
+  }
+})
 // Native iPhone Safari/WeChat WebView and physical-device behavior are explicitly not simulated here.
 writeFileSync(join(reportDir,'report.json'),JSON.stringify({date:new Date().toISOString(),cases:measurements.length,failures,warnings,measurements},null,2))
 console.log('Tested', measurements.length, 'route/viewport combinations')

@@ -13,13 +13,13 @@ const icons={calculator:'M5 3h14v18H5z M8 7h8 M8 11h1 M12 11h1 M16 11h1 M8 15h1 
 </script>
 <template>
 <div v-if="section==='tools'" class="sw-tools">
- <a class="sw-card sw-feature" href="/tools/proposal-generator/">
+ <a class="sw-card sw-feature" href="/tools/proposal-generator/" target="_self">
   <div class="sw-top"><span class="sw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18 M7 17v-5 M12 17V8 M17 17V4"/></svg></span><span class="sw-status">公開測試</span></div>
   <h3>計劃書宣傳圖生成器</h3><p>宏摯傳承及宏摯家傳承。選擇已核對的預設方案，或手動輸入關鍵年度利益數據。</p>
   <div class="sw-tags"><span>提款／不提款</span><span>自動匹配保費優惠</span><span>IRR及財富增長圖表</span><span>高清 JPG</span></div>
   <span class="sw-action">開啟生成器 <span aria-hidden="true">→</span></span>
  </a>
- <div class="sw-grid"><a v-for="tool in tools" :key="tool.href" :href="tool.href" class="sw-card"><span class="sw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="icons[tool.icon]"/></svg></span><h3>{{tool.title}}</h3><p>{{tool.description}}</p><div class="sw-tags"><span v-for="tag in tool.tags" :key="tag">{{tag}}</span></div><span class="sw-action">開始試算 <span aria-hidden="true">→</span></span></a></div>
+ <div class="sw-grid"><a v-for="tool in tools" :key="tool.href" :href="tool.href" target="_self" class="sw-card"><span class="sw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="icons[tool.icon]"/></svg></span><h3>{{tool.title}}</h3><p>{{tool.description}}</p><div class="sw-tags"><span v-for="tag in tool.tags" :key="tag">{{tag}}</span></div><span class="sw-action">開始試算 <span aria-hidden="true">→</span></span></a></div>
 </div>
 <div v-else class="sw-resources"><a v-for="r in resources" :key="r.href" :href="r.href" class="sw-resource"><span class="sw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="icons[r.icon]"/></svg></span><span class="sw-resource-text"><strong>{{r.title}}</strong><small>{{r.description}}</small></span><span aria-hidden="true" class="sw-arrow">›</span></a></div>
 </template>
