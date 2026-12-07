@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import data from '../data/public-promotions.json'
-import { hongKongISODate, promotionStatus, requiresSourceReview, type PromotionStatus } from '../data/promotion-status'
+import { hongKongISODate, promotionStatus, type PromotionStatus } from '../data/promotion-status'
 
 type Offer = (typeof data.offers)[number]
 const category = ref('全部')
-const display = ref<'current' | 'all' | 'expired' | 'review'>('current')
+const display = ref<'current' | 'all' | 'expired'>('current')
 const search = ref('')
 const today = ref(hongKongISODate(new Date()))
 let dayTimer: ReturnType<typeof setInterval> | undefined
@@ -17,17 +17,12 @@ onUnmounted(() => { if (dayTimer) clearInterval(dayTimer) })
 
 const status = (o: Offer): PromotionStatus => promotionStatus(today.value, o.startDate, o.endDate)
 const categories = computed(() => ['全部', ...new Set(data.offers.map(o => o.category))])
-const sourceMismatch = (o: Offer) => 'sourceMismatch' in o && o.sourceMismatch === true
-const requiresOfferReview = (o: Offer) => sourceMismatch(o) || requiresSourceReview(today.value, o.reviewedAt, 7)
-const reviewCount = computed(() => data.offers.filter(requiresOfferReview).length)
-const stale = computed(() => requiresSourceReview(today.value, data.lastReviewed, 7))
 const visible = computed(() => {
   const term = search.value.trim().toLocaleLowerCase('zh-HK')
   return data.offers.filter(o => {
     const state = status(o)
     if (display.value === 'current' && (state === 'expired' || state === 'upcoming')) return false
     if (display.value === 'expired' && state !== 'expired') return false
-    if (display.value === 'review' && !requiresOfferReview(o)) return false
     if (category.value !== '全部' && o.category !== category.value) return false
     return !term || [o.title, o.summary, o.category, ...o.products].join(' ').toLocaleLowerCase('zh-HK').includes(term)
   }).sort((a, b) => a.endDate.localeCompare(b.endDate) ||
@@ -39,7 +34,6 @@ function statusName(o: Offer) {
   const state = status(o)
   if (state === 'expired') return '已過期'
   if (state === 'upcoming') return '尚未開始'
-  if (sourceMismatch(o) || requiresOfferReview(o)) return '待核實'
   return state === 'ending' ? '即將截止' : '所載日期內'
 }
 </script>
@@ -49,10 +43,6 @@ function statusName(o: Offer) {
     <div class="promo-top">
       <p>快速查找適用產品、推廣期限及官方文件。</p>
       <a :href="data.officialHub" target="_blank" rel="noopener noreferrer">宏利官方優惠總覽 ↗</a>
-    </div>
-
-    <div v-if="stale || reviewCount > 0" class="promo-check" role="status">
-      部分優惠資料尚待核實。<strong>官網總覽與部分優惠 PDF 可能顯示不同版本；所載推廣日期只供查閱，實際折扣及條款必須另行確認。</strong>
     </div>
 
     <div class="promo-controls">
@@ -72,7 +62,6 @@ function statusName(o: Offer) {
         <button type="button" :aria-pressed="display==='current'" :class="{active:display==='current'}" @click="display='current'">所載期間內</button>
         <button type="button" :aria-pressed="display==='all'" :class="{active:display==='all'}" @click="display='all'">全部</button>
         <button type="button" :aria-pressed="display==='expired'" :class="{active:display==='expired'}" @click="display='expired'">已過期</button>
-        <button type="button" :aria-pressed="display==='review'" :class="{active:display==='review'}" @click="display='review'">待核實 ({{reviewCount}})</button>
       </div>
     </div>
 
@@ -85,7 +74,7 @@ function statusName(o: Offer) {
       <article v-for="o in visible" :key="o.id" class="promo-card">
         <div class="promo-card-top">
           <span class="promo-category">{{o.category}}</span>
-          <span class="promo-status" :class="sourceMismatch(o)||requiresOfferReview(o)?'review':status(o)">{{statusName(o)}}</span>
+          <span class="promo-status" :class="status(o)">{{statusName(o)}}</span>
         </div>
         <h3>{{o.title}}</h3>
         <p class="promo-summary">{{o.summary}}</p>
@@ -100,15 +89,10 @@ function statusName(o: Offer) {
         <p class="promo-date">
           {{o.startDate?'推廣日期：'+formatDate(o.startDate)+' 至 ':'截止日期：'}}<strong>{{formatDate(o.endDate)}}</strong>
         </p>
-        <p v-if="sourceMismatch(o)" class="promo-source-warning">官網總覽與所連優惠單張顯示的版本可能不同；請先核對最新正式優惠條款。</p>
         <a class="promo-source" :href="o.sourceUrl" target="_blank" rel="noopener noreferrer">查看優惠詳情（宏利官方） ↗</a>
         <details class="promo-detail">
           <summary>條件及資料說明</summary>
           <p><strong>核對重點：</strong>{{o.notes}}</p>
-          <p v-if="sourceMismatch(o)" class="promo-source-warning">
-            {{'sourceCheckNote' in o ? o.sourceCheckNote : '來源版本不一致，不可僅憑此單張確認優惠條款。'}}
-          </p>
-          <p v-else-if="requiresOfferReview(o)">優惠資訊待核實，請先查核正式條款。</p>
           <small>所載日期不代表客戶符合優惠資格，請以正式條款為準。</small>
         </details>
       </article>
@@ -129,7 +113,6 @@ function statusName(o: Offer) {
 .promo-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin:0 0 15px}
 .promo-top p{margin:0;font-size:13px;line-height:1.6;color:var(--vp-c-text-2)}
 .promo-top a{font-size:13px;font-weight:750;color:var(--vp-c-brand-1);text-underline-offset:3px}
-.promo-check{background:var(--vp-c-bg-soft);border:1px solid var(--vp-c-divider);border-left:3px solid var(--vp-c-warning-1);border-radius:9px;font-size:12px;line-height:1.7;padding:10px 13px;margin-bottom:14px}
 .promo-controls{border:1px solid var(--vp-c-divider);border-radius:13px;padding:14px;background:var(--vp-c-bg)}
 .promo-fields{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px}
 .promo-fields>div{display:flex;flex-direction:column;gap:5px}
@@ -146,7 +129,6 @@ function statusName(o: Offer) {
 .promo-category{color:var(--vp-c-brand-1);font-size:12px;font-weight:750}
 .promo-status{font-size:11px;border-radius:99px;background:var(--vp-c-bg-soft);color:var(--vp-c-text-2);padding:4px 9px;white-space:nowrap;font-weight:750}
 .promo-status.ending{color:#956018;background:var(--vp-c-warning-soft)}
-.promo-status.review{color:var(--vp-c-danger-1);background:var(--vp-c-danger-soft)}
 .promo-status.current{color:var(--vp-c-brand-1);background:var(--vp-c-brand-soft)}
 .promo-card h3{font-size:16px;line-height:1.5;margin:0;padding:0;border:0}
 .promo-summary{margin:0;font-size:13px;line-height:1.7}
@@ -156,7 +138,6 @@ function statusName(o: Offer) {
 .promo-more summary{margin-top:6px;color:var(--vp-c-brand-1);cursor:pointer;font-size:12px;font-weight:700}
 .promo-date{font-size:12px;margin:0;color:var(--vp-c-text-2)}
 .promo-date strong{color:var(--vp-c-text-1)}
-.promo-source-warning{background:var(--vp-c-danger-soft);color:var(--vp-c-danger-1);border-radius:8px;font-size:12px;line-height:1.6;margin:0;padding:8px 10px}
 .promo-source{display:block;text-align:center;padding:10px 13px;min-height:43px;border:1px solid var(--vp-c-brand-1);border-radius:9px;color:var(--vp-c-brand-1);font-size:13px;font-weight:750;text-decoration:none;margin-top:auto}
 .promo-detail{border-top:1px solid var(--vp-c-divider);padding-top:8px}
 .promo-detail summary{font-size:12px;font-weight:700;color:var(--vp-c-text-2);cursor:pointer;padding:4px 0}
