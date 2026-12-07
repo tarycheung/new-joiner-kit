@@ -28,7 +28,7 @@ expected_groups = [
     "02｜客戶開發與銷售技巧",
     "03｜簽單與業務實戰",
     "04｜保單服務與客戶維護",
-    "05｜常用業務工具",
+    "05｜常用工具",
 ]
 positions = [business.find("text: '" + label + "'") for label in expected_groups]
 assert all(p >= 0 for p in positions) and positions == sorted(positions), "Business stage order mismatch"
@@ -40,6 +40,18 @@ expected_links = [
 ]
 actual_links = re.findall(r"link:\s*'([^']+)'", business)
 assert actual_links == expected_links, f"Business navigation missing, duplicated or reordered: {actual_links}"
+
+# Keep top navigation and sidebar tool titles concise and identical.
+for title, route in [
+    ("保單管理", "/policy-management"),
+    ("產品優惠", "/promotions"),
+    ("銷售工作台", "/sales-toolkit"),
+]:
+    expression = r"text:\\s*'" + re.escape(title) + r"',\\s*link:\\s*'" + re.escape(route) + r"'"
+    assert len(re.findall(expression, config)) == 2, f"Tool title must match in top nav and sidebar: {title}"
+for retired in ("保單管理｜保費計算及付款指引", "最新產品優惠（官方公開）", "智能銷售工作台", "05｜常用業務工具"):
+    assert retired not in config, f"Outdated long navigation label remains: {retired}"
+
 assert 'href="/policy-management"' in home and 'href="/promotions"' in home, "Keep both tool links on homepage"
 for link in expected_links:
     assert (docs / (link.lstrip("/") + ".md")).is_file(), f"Broken business page: {link}"
