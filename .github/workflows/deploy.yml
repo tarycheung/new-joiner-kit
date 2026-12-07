@@ -32,6 +32,8 @@ jobs:
           node scripts/test_study_navigation.mjs
           node scripts/test_global_toggle_ui.mjs
           node scripts/test_iiqe_intros.mjs
+      - name: Verify first-premium payment channel guidance
+        run: node scripts/test_policy_payment_channels.mjs
       - run: npm run docs:build
       - name: Ensure current combo calculator replaces build output
         run: |
