@@ -240,9 +240,12 @@ await test('390px promotion source mismatch appears in review tab',async()=>{
   const page=await context.newPage()
   await page.goto(root+'/promotions',{waitUntil:'domcontentloaded'})
   await page.getByRole('button',{name:/待核實/}).click()
-  if(!(await page.locator('.promo-source-conflict').count()))throw Error('No source conflict warning')
-  const mismatch=await page.locator('.promo-card').filter({hasText:'豐收樂享'}).innerText()
-  if(!mismatch.includes('來源版本待核實'))throw Error('Harvest listing was not flagged')
+  const flagged=page.locator('.promo-card').filter({hasText:'豐收樂享'})
+  if(!(await flagged.count()))throw Error('Offer with source discrepancy is missing from review tab')
+  const mismatch=await flagged.innerText()
+  if(!mismatch.includes('待核實') || !mismatch.includes('此項優惠資料存在差異'))throw Error('Source discrepancy is no longer signposted')
+  await flagged.locator('.promo-detail summary').click()
+  if(!(await flagged.locator('.promo-detail').evaluate(el=>el.open)))throw Error('Source notes cannot expand')
   await context.close()
 })
 await test('390px both offer image generators fail closed after expiry',async()=>{
@@ -258,16 +261,65 @@ await test('390px both offer image generators fail closed after expiry',async()=
   }
   await context.close()
 })
-await test('390px both offer image generators stop when rules are over 7 days old',async()=>{
+await test('390px premium calculator pauses after 7 days; restored combo keeps previous preview behavior',async()=>{
   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
   const page=await context.newPage()
   await page.clock.install({time:new Date('2026-12-10T03:00:00Z')})
-  for(const [url,id] of [['/tools/premium-calculator/index.html','#save'],['/tools/combo-calculator/index.html','#jpg']]){
-    await page.goto(root+url,{waitUntil:'domcontentloaded'})
-    await page.locator(id).waitFor()
-    if(await page.locator(id).isEnabled())throw Error('Stale-rule JPG enabled: '+url)
+  await page.goto(root+'/tools/premium-calculator/index.html',{waitUntil:'domcontentloaded'})
+  await page.locator('#save').waitFor()
+  if(await page.locator('#save').isEnabled())throw Error('Premium calculator stale-rule JPG enabled')
+  await page.goto(root+'/tools/combo-calculator/index.html',{waitUntil:'domcontentloaded'})
+  await page.locator('#jpg').waitFor()
+  if(!(await page.locator('#jpg').isEnabled()))throw Error('Restored combo JPG unexpectedly disabled')
+  await context.close()
+})
+await test('390px restored combo switches modes and displays JPG preview',async()=>{
+  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
+  const page=await context.newPage()
+  await page.clock.install({time:new Date('2026-12-06T03:00:00Z')})
+  await page.goto(root+'/tools/combo-calculator/index.html',{waitUntil:'domcontentloaded'})
+  for (const [mode,expected] of [['人壽＋儲蓄','人壽保障'],['危疾＋儲蓄','危疾保障'],['三重組合','人壽保障']]){
+    await page.getByRole('button',{name:mode,exact:true}).click()
+    if(!(await page.locator('#form').innerText()).includes(expected))throw Error('Combo tab failed: '+mode)
+    if(!(await page.locator('#result').innerText()).includes('組合投保額外節省'))throw Error('Missing calculated result: '+mode)
+    if(!(await page.locator('#jpg').isEnabled()))throw Error('Previous JPG mode not restored: '+mode)
+    await page.locator('#jpg').click()
+    await page.locator('#jpg-preview-overlay img').waitFor()
+    if(!(await page.locator('#jpg-preview-overlay img').getAttribute('src')).startsWith('data:image/jpeg;base64,'))throw Error('JPG preview data missing: '+mode)
+    await page.getByRole('button',{name:'返回計算器'}).click()
   }
   await context.close()
+})
+await test('standalone tool links bypass VitePress client router on mobile and desktop',async()=>{
+  for(const width of [390,1280]){
+    const context=await browser.newContext({viewport:{width,height:844},isMobile:width===390,hasTouch:width===390})
+    const page=await context.newPage()
+    page.setDefaultTimeout(12000)
+    for(const [slug,selector,titlePart] of [
+      ['premium-calculator','#save','提前預繳優惠計算器'],
+      ['combo-calculator','#jpg','組合投保優惠計算器'],
+      ['proposal-generator','h1','計劃書宣傳圖生成器']
+    ]){
+      await page.goto(root+'/sales-toolkit',{waitUntil:'domcontentloaded'})
+      const link=page.locator(`a[href="/tools/${slug}/"]`)
+      if((await link.getAttribute('target'))!=='_self')throw Error('Standalone link not marked for full reload: '+slug)
+      await link.click()
+      await page.waitForURL(`**/tools/${slug}/`)
+      await page.locator(selector).waitFor({state:'visible'})
+      const title=await page.title()
+      if(!title.includes(titlePart)||title.includes('404'))throw Error('Standalone link opened VitePress 404: '+slug+' '+title)
+    }
+    for(const [slug,selector] of [['premium-calculator','#save'],['combo-calculator','#jpg']]){
+      await page.goto(root+'/promotions',{waitUntil:'domcontentloaded'})
+      const link=page.locator(`a[href="/tools/${slug}/"]`)
+      if((await link.getAttribute('target'))!=='_self')throw Error('Promotion tool link not marked for full reload: '+slug)
+      await link.click()
+      await page.waitForURL(`**/tools/${slug}/`)
+      await page.locator(selector).waitFor({state:'visible'})
+      if((await page.title()).includes('404'))throw Error('Promotions tool link opened 404: '+slug)
+    }
+    await context.close()
+  }
 })
 // Native iPhone Safari/WeChat WebView and physical-device behavior are explicitly not simulated here.
 writeFileSync(join(reportDir,'report.json'),JSON.stringify({date:new Date().toISOString(),cases:measurements.length,failures,warnings,measurements},null,2))

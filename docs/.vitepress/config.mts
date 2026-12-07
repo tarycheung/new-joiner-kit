@@ -6,10 +6,10 @@ export default defineConfig({
   description: '新人入門指南 · 從入門，到專業',
   base: '/',
   cleanUrls: true,
-  lastUpdated: true,
+  lastUpdated: false,
   markdown: {
     // Render standard Markdown task markers (- [ ] / - [x]) as accessible,
-    // native checkboxes. VitePress does not transform these by default.
+    // pill-style native checkboxes with text status. VitePress does not transform these by default.
     config(md) {
       md.core.ruler.after('inline', 'new-joiner-task-lists', (state) => {
         const tokens = state.tokens
@@ -29,9 +29,12 @@ export default defineConfig({
 
           firstText.content = firstText.content.slice(marker[0].length)
           const input = new state.Token('html_inline', '', 0)
+          const htmlEntities: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
+          const taskLabel = firstText.content.trim().slice(0, 100).replace(/[&<>"']/g, (char) => htmlEntities[char] || char)
           input.content =
-            '<input type="checkbox" class="nj-task-checkbox" aria-label="標記此項已完成"' +
-            (marker[1].toLowerCase() === 'x' ? ' checked' : '') + '>'
+            '<input type="checkbox" role="switch" class="nj-task-checkbox" aria-label="任務完成狀態：' + (taskLabel || '此項任務') + '"' +
+            (marker[1].toLowerCase() === 'x' ? ' checked' : '') +
+            '><span class="nj-task-state" aria-hidden="true"></span>'
           inline.children?.unshift(input)
           tokens[i].attrJoin('class', 'nj-task-item')
         }
@@ -57,7 +60,7 @@ export default defineConfig({
       { text: '常用工具', items: [
         { text: '保費計算及付款指引', link: '/policy-management' },
         { text: '最新產品優惠', link: '/promotions' },
-        { text: '銷售素材庫', link: '/sales-toolkit' },
+        { text: '智能銷售工作台', link: '/sales-toolkit' },
         { text: '常見問題', link: '/faq' },
         { text: '內部資料', link: '/internal' }
       ] }
@@ -131,7 +134,7 @@ export default defineConfig({
             items: [
               { text: '保單管理｜保費計算及付款指引', link: '/policy-management' },
               { text: '最新產品優惠（官方公開）', link: '/promotions' },
-              { text: '銷售素材庫', link: '/sales-toolkit' }
+              { text: '智能銷售工作台', link: '/sales-toolkit' }
             ]
           }
         ]
@@ -155,6 +158,6 @@ export default defineConfig({
     sidebarMenuLabel: '目錄',
     darkModeSwitchLabel: '外觀',
     lastUpdated: { text: '最近更新' },
-    footer: { message: '本網站提供一般入門資訊；公司政策以最新正式文件為準。請勿上傳客戶資料或公司機密文件。', copyright: 'New Joiner Kit · V1.0.1' }
+    footer: { message: '本網站提供一般入門資訊；公司政策以最新正式文件為準。請勿上傳客戶資料或公司機密文件。', copyright: 'New Joiner Kit' }
   }
 })

@@ -143,7 +143,7 @@ onUnmounted(() => { if (dayTimer) clearInterval(dayTimer) })
       <strong>{{ converted === null ? '—' : 'HK$ ' + money(converted) }}</strong>
       <small v-if="converted !== null">USD {{ amount === null ? '' : money(amount) }} × {{ usdRate }}</small>
       <small v-else-if="rate && !isToday">這是 {{ rate.effectiveDate }} 的歷史快照，已停止自動換算。請核對最新官方匯率。</small>
-      <small v-else-if="source === 'manual' && !reviewed">請核對官方匯率和日期，勾選確認後才能試算。</small>
+      <small v-else-if="source === 'manual' && !reviewed">請核對官方匯率和日期，並將核對開關設為「已核對」後才能試算。</small>
       <small v-else>待取得當日可核實 USD/HKD 匯率與有效美元保費後顯示。</small>
     </div>
     <p class="status" role="status">{{ message }}</p>
@@ -153,7 +153,13 @@ onUnmounted(() => { if (dayTimer) clearInterval(dayTimer) })
       <div v-if="source === 'manual'" class="manual-input">
         <label>1 USD = <input v-model="manualRateInput" inputmode="decimal" type="text" autocomplete="off" placeholder="請填入官方 USD/HKD 匯率"/> HKD</label>
         <label>官方頁面所載日期<input v-model="manualEffectiveDate" type="date" :max="clockDay" aria-label="官方匯率頁所載日期"/></label>
-        <label class="manual-confirm"><input v-model="manualAcknowledged" type="checkbox"/>我已在宏利官方頁面核對數值及日期，明白這不是網站自動驗證。</label>
+        <label class="manual-confirm nj-toggle-label">
+          <input v-model="manualAcknowledged" class="nj-toggle" type="checkbox" role="switch"
+            aria-label="已核對宏利官方匯率及日期"/>
+          <span class="manual-confirm-text">我已在宏利官方頁面核對數值及日期，明白這不是網站自動驗證。
+            <small :class="{confirmed:manualAcknowledged}">{{ manualAcknowledged ? '已核對' : '未核對' }}</small>
+          </span>
+        </label>
         <button type="button" :disabled="!validManual || !manualAcknowledged || !manualEffectiveDate || manualEffectiveDate > clockDay" @click="confirmManual">使用此匯率計算</button>
       </div>
     </div>
@@ -170,10 +176,13 @@ onUnmounted(() => { if (dayTimer) clearInterval(dayTimer) })
 button{cursor:pointer;border:1px solid var(--vp-c-divider);border-radius:9px;padding:10px 14px;background:var(--vp-c-bg-soft);color:var(--vp-c-text-1);font-weight:600}
 button:disabled{opacity:.55;cursor:not-allowed}.refresh-btn{border-color:var(--vp-c-brand-1);color:var(--vp-c-brand-1)}
 .input-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}.input-grid label{font-weight:600;display:flex;flex-direction:column;gap:8px}
-input{font:inherit;border:1px solid var(--vp-c-divider);border-radius:8px;background:var(--vp-c-bg);color:var(--vp-c-text-1);padding:12px;min-width:0;width:100%}
+input:not(.nj-toggle){font:inherit;border:1px solid var(--vp-c-divider);border-radius:8px;background:var(--vp-c-bg);color:var(--vp-c-text-1);padding:12px;min-width:0;width:100%}
 .exchange-rate{background:var(--vp-c-bg-soft);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:5px}.exchange-rate span{font-size:13px;color:var(--vp-c-text-2)}.exchange-rate strong{font-size:22px}.exchange-rate small,.result small{font-size:12px;color:var(--vp-c-text-2)}.old{color:var(--vp-c-danger-1)}
 .result{background:var(--vp-c-bg-soft);border-radius:12px;padding:20px;margin-top:18px;display:flex;flex-direction:column;gap:6px}.result>span{font-size:13px;color:var(--vp-c-text-2)}.result strong{font-size:clamp(26px,5vw,36px);overflow-wrap:anywhere;color:var(--vp-c-brand-1)}
 .status{font-size:14px;line-height:1.65;margin:17px 0 8px}.meta,.footnote{font-size:12px;color:var(--vp-c-text-2);line-height:1.7}
-.manual{margin:16px 0}.manual-toggle{font-size:13px}.manual-input{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}.manual-input label{display:flex;align-items:center;gap:8px;font-size:13px}.manual-input input[type="text"]{width:140px;padding:8px}.manual-input input[type="date"]{width:164px;padding:8px}.manual-input .manual-confirm{width:100%;display:flex;align-items:flex-start;line-height:1.6}.manual-input .manual-confirm input{width:20px;height:20px;flex-shrink:0;margin-top:2px}.rate-indicator{font-weight:700;color:var(--vp-c-brand-1)}.rate-indicator.old{color:var(--vp-c-danger-1)}
+.manual{margin:16px 0}.manual-toggle{font-size:13px}.manual-input{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}.manual-input label{display:flex;align-items:center;gap:8px;font-size:13px}.manual-input input[type="text"]{width:140px;padding:8px}.manual-input input[type="date"]{width:164px;padding:8px}.manual-input .manual-confirm{width:100%;display:flex;align-items:flex-start;line-height:1.6}.manual-input .manual-confirm input.nj-toggle{flex:0 0 48px;width:48px;height:28px;margin:0}
+.manual-confirm-text{display:flex;min-width:0;flex-direction:column;gap:4px}
+.manual-confirm-text small{font-size:12px;color:var(--vp-c-text-3)}
+.manual-confirm-text small.confirmed{color:var(--vp-c-brand-1);font-weight:700}.rate-indicator{font-weight:700;color:var(--vp-c-brand-1)}.rate-indicator.old{color:var(--vp-c-danger-1)}
 @media(max-width:620px){.input-grid{grid-template-columns:1fr}.premium-tool{padding:16px}.refresh-btn{width:100%}}
 </style>

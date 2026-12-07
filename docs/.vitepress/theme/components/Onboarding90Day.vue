@@ -157,8 +157,9 @@ async function copySummary() {
           <div :id="'training-tasks-'+week.id" class="training-week-tasks" v-show="isWeekExpanded(week.id)">
             <div v-for="task in week.tasks" :key="task.id" class="training-item" :class="{done:checked[task.id]}">
               <label class="training-task">
-                <input type="checkbox" :checked="!!checked[task.id]" @change="toggle(task.id)" :aria-label="'完成：'+task.title"/>
+                <input class="nj-toggle" type="checkbox" role="switch" :checked="!!checked[task.id]" @change="toggle(task.id)" :aria-label="'任務完成狀態：'+task.title"/>
                 <span class="training-task-text"><strong>{{task.title}}</strong><small>{{task.detail}}</small></span>
+                <span class="training-task-state">{{ checked[task.id] ? '已完成' : '未完成' }}</span>
               </label>
               <a class="training-link" :href="withBase(task.href)">參考教材</a>
             </div>
@@ -178,7 +179,7 @@ async function copySummary() {
         <button type="button" class="training-outline" @click="showReset=false">取消</button>
         <button type="button" class="training-primary" @click="resetAll">確定清除</button>
       </div>
-      <p class="training-footnote">勾選僅供個人自查，不是公司培訓出席紀錄或主管簽核。網站不收集姓名、客戶資料或官方考試成績；記錄只留在目前瀏覽器。未持牌或未獲授權時，不得進行受規管銷售活動。</p>
+      <p class="training-footnote">完成狀態僅供個人自查，不是公司培訓出席紀錄或主管簽核。網站不收集姓名、客戶資料或官方考試成績；記錄只留在目前瀏覽器。未持牌或未獲授權時，不得進行受規管銷售活動。</p>
     </div>
   </div>
 </template>
@@ -229,11 +230,11 @@ async function copySummary() {
 .training-item{display:flex;align-items:center;justify-content:space-between;gap:11px;padding:12px 15px}
 .training-item+.training-item{border-top:1px solid var(--vp-c-divider)}
 .training-task{display:flex;align-items:flex-start;gap:12px;flex:1;cursor:pointer;min-width:0}
-.training-task input{appearance:none;-webkit-appearance:none;flex:0 0 20px;width:20px;height:20px;margin:3px 0 0;border:1.5px solid #9aaf9f;border-radius:6px;background:var(--vp-c-bg);cursor:pointer;position:relative}
-.training-task input:checked{background:#187b5a;border-color:#187b5a}
-.training-task input:checked:after{content:'';position:absolute;left:6px;top:3px;width:5px;height:10px;border:solid white;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.training-task .nj-toggle{flex:0 0 48px;width:48px;height:28px;margin:0}
+.training-task-state{flex:none;align-self:center;font-size:11px;font-weight:700;color:var(--vp-c-text-3);white-space:nowrap}
+.training-item.done .training-task-state{color:var(--vp-c-brand-1)}
 .training-task input:focus-visible,.training-tabs button:focus-visible,.training-controls button:focus-visible{outline:3px solid var(--vp-c-brand-1);outline-offset:3px}
-.training-task-text{display:flex;flex-direction:column;gap:4px}
+.training-task-text{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
 .training-task-text strong{font-size:13px;line-height:1.55;font-weight:700}
 .training-task-text small{font-size:12px;color:var(--vp-c-text-2);line-height:1.6}
 .training-item.done .training-task-text strong{color:var(--vp-c-text-2)}
@@ -250,5 +251,5 @@ async function copySummary() {
 .training-confirm p{font-size:12px;color:var(--vp-c-text-2);margin:5px 0 12px}
 .training-confirm button{margin-right:8px}
 .training-footnote{font-size:11px;color:var(--vp-c-text-2);line-height:1.7;margin-top:18px}
-@media(max-width:640px){.training-top,.training-body{padding:16px}.training-title-row h2{font-size:19px}.training-overall strong{font-size:26px}.training-item{align-items:flex-start;flex-direction:column;gap:7px}.training-link{margin-left:31px}.training-milestones>div{padding:8px}.training-milestones span{font-size:11px}.training-controls button{flex:1}}
+@media(max-width:640px){.training-top,.training-body{padding:16px}.training-title-row h2{font-size:19px}.training-overall strong{font-size:26px}.training-item{align-items:flex-start;flex-direction:column;gap:7px}.training-link{margin-left:60px}.training-milestones>div{padding:8px}.training-milestones span{font-size:11px}.training-controls button{flex:1}}
 </style>

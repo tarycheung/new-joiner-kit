@@ -34,18 +34,16 @@ try {
       try {
         const page = await browser.newPage({ locale: 'zh-HK', timezoneId: 'Asia/Hong_Kong' })
         await page.goto(MANULIFE_RATE_URL, { waitUntil: 'domcontentloaded', timeout: 30000 })
-        // The Manulife exchange-rate table appears after the initial page load.
-        // Poll rendered text and dynamically appearing iframes up to 45 seconds.
-        // Stop as soon as the same table contains an unambiguous, dated USD/HKD
-        // premium-payment value; otherwise preserve the prior verified snapshot.
+        // Wait for official asynchronous widget and dynamically attached frames.
+        // A verified premium-payment rate and date must come from the same official frame.
         const result = await waitForOfficialRate(page, parseOfficialHtml, {
           timeoutMs: 45_000, pollMs: 1_200
         })
         rate = result.rate
         console.log('Official browser-rendered rate ' + (rate
-          ? 'verified after '+result.attempts+' checks in frame '+result.frameUrl
-          : 'not verifiable after '+result.attempts+' checks, max frames '+result.maxFrames))
-        if (!rate) console.log('Official frame URLs inspected: '+JSON.stringify(result.frameUrls || []))
+          ? 'verified after ' + result.attempts + ' checks in frame ' + result.frameUrl
+          : 'not verifiable after ' + result.attempts + ' checks, max frames ' + result.maxFrames))
+        if (!rate) console.log('Official frame URLs inspected: ' + JSON.stringify(result.frameUrls || []))
       } finally {
         await browser.close()
       }

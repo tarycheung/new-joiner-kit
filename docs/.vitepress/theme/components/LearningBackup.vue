@@ -90,9 +90,12 @@ function restoreConfirmed() {
     <div v-if="prepared" class="nj-backup-review">
       <strong>確認還原備份</strong>
       <p>備份時間（香港）：{{ exportedDate }}，包含 {{ count }} 組學習記錄。</p>
-      <label>
-        <input v-model="overwrite" type="checkbox"/>
-        覆蓋這個瀏覽器已有的學習記錄
+      <label class="nj-toggle-label nj-backup-overwrite">
+        <input v-model="overwrite" class="nj-toggle" type="checkbox" role="switch"
+          aria-label="覆蓋這個瀏覽器已有的學習記錄"/>
+        <span class="nj-toggle-copy"><strong>覆蓋這個瀏覽器已有的學習記錄</strong>
+          <small class="nj-backup-toggle-state" :class="{active:overwrite}">{{ overwrite ? '已開啟覆蓋' : '已關閉覆蓋（安全模式）' }}</small>
+        </span>
       </label>
       <small>{{ overwrite ? '注意：相同模組的現有進度會被備份檔取代，請先匯出目前進度。' : '安全模式：保留現有進度，只補入尚未存在的模組記錄。' }}</small>
       <div class="nj-backup-confirm">
@@ -123,6 +126,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vp-c-brand-1);o
 .nj-backup-review strong{font-size:14px}
 .nj-backup-review p{font-size:13px;margin:6px 0}
 .nj-backup-review label{display:flex;align-items:center;gap:9px;font-size:13px;margin:10px 0}
+.nj-backup-overwrite{padding:12px;border:1px solid var(--vp-c-divider);border-radius:10px;background:var(--vp-c-bg-soft)}
+.nj-backup-overwrite .nj-toggle{--nj-switch-on:var(--vp-c-warning-1,#bb7c13)}
+.nj-backup-toggle-state{font-size:12px;color:var(--vp-c-text-2)}
+.nj-backup-toggle-state.active{color:var(--vp-c-warning-1,#bb7c13);font-weight:700}
 .nj-backup-review small{display:block;color:var(--vp-c-text-2);font-size:12px}
 .nj-backup-status,.nj-backup-error{border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.7;margin:12px 0 0}
 .nj-backup-status{background:var(--vp-c-brand-soft);color:var(--vp-c-text-1)}

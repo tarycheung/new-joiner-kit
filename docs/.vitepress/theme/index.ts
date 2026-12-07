@@ -2,6 +2,9 @@ import DefaultTheme from 'vitepress/theme'
 import Paper3Quiz from './components/Paper3Quiz.vue'
 import Paper5Quiz from './components/Paper5Quiz.vue'
 import Paper1Quiz from './components/Paper1Quiz.vue'
+import Paper1LearningTracks from './components/Paper1LearningTracks.vue'
+import Paper3LearningTracks from './components/Paper3LearningTracks.vue'
+import Paper5LearningTracks from './components/Paper5LearningTracks.vue'
 import FirstClientSimulator from './components/FirstClientSimulator.vue'
 import Onboarding90Day from './components/Onboarding90Day.vue'
 import MentorReview from './components/MentorReview.vue'
@@ -22,6 +25,9 @@ export default {
     app.component('Paper3Quiz', Paper3Quiz)
     app.component('Paper5Quiz', Paper5Quiz)
     app.component('Paper1Quiz', Paper1Quiz)
+    app.component('Paper1LearningTracks', Paper1LearningTracks)
+    app.component('Paper3LearningTracks', Paper3LearningTracks)
+    app.component('Paper5LearningTracks', Paper5LearningTracks)
     app.component('FirstClientSimulator', FirstClientSimulator)
     app.component('Onboarding90Day', Onboarding90Day)
     app.component('MentorReview', MentorReview)

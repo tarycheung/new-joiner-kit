@@ -36,7 +36,7 @@ assert not ia_en, "IA English reference must be labeled as English fallback: " +
 assert manulife_zh_count >= 25, f"Too few verified Traditional Chinese Manulife references: {manulife_zh_count}"
 assert ia_tc_count >= 20, f"Too few Traditional Chinese IA references: {ia_tc_count}"
 
-guide = (root / "resources.md").read_text(encoding="utf-8")
+guide = Path("MAINTAINERS.md").read_text(encoding="utf-8")
 assert "繁體中文優先" in guide
 assert "英文版" in guide
 

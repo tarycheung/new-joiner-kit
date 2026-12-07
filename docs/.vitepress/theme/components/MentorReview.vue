@@ -159,7 +159,7 @@ async function copySummary() {
       </div>
 
       <h3>02｜每週主管1對1輔導</h3>
-      <p class="mentor-muted">建議每週安排約15–30分鐘的短會。按你們實際的學習週次選擇，逐項確認是否已完成討論；這不代表公司指定的會議紀錄。</p>
+      <p class="mentor-muted">建議每週安排約15–30分鐘的短會。按你們實際的學習週次選擇，逐項切換已完成／未完成狀態；這不代表公司指定的會議紀錄。</p>
       <div class="mentor-week-picker">
         <label for="mentor-week">目前學習週次</label>
         <select id="mentor-week" v-model.number="week">
@@ -173,12 +173,14 @@ async function copySummary() {
       </div>
       <div class="mentor-agenda">
         <label v-for="item in weeklyAgenda" :key="item.id" class="mentor-agenda-row">
-          <input type="checkbox" :checked="!!agendaChecks[week+':'+item.id]" @change="toggleAgenda(item.id, ($event.target as HTMLInputElement).checked)">
+          <input class="nj-toggle" type="checkbox" role="switch" :checked="!!agendaChecks[week+':'+item.id]"
+            :aria-label="'輔導議程完成狀態：'+item.label" @change="toggleAgenda(item.id, ($event.target as HTMLInputElement).checked)">
           <span>
             <strong>{{item.label}}</strong>
             <small>{{item.prompt}}</small>
             <small class="mentor-hint">{{item.hint}}</small>
           </span>
+          <small class="mentor-agenda-state" :class="{done:!!agendaChecks[week+':'+item.id]}">{{ agendaChecks[week+':'+item.id] ? '已完成' : '未完成' }}</small>
         </label>
       </div>
       <div class="mentor-done">{{selectedWeek.label}} · 已完成輔導議程 {{weeklyDone}} / 5 項</div>
@@ -242,8 +244,10 @@ async function copySummary() {
 .mentor-agenda{border:1px solid var(--vp-c-divider);border-radius:10px;overflow:hidden}
 .mentor-agenda-row{display:flex;gap:12px;padding:14px;cursor:pointer}
 .mentor-agenda-row+.mentor-agenda-row{border-top:1px solid var(--vp-c-divider)}
-.mentor-agenda-row input{flex:0 0 20px;accent-color:#187b5a;width:20px;height:20px;cursor:pointer;margin:2px 0 0}
-.mentor-agenda-row span{display:flex;flex-direction:column;gap:4px}
+.mentor-agenda-row input.nj-toggle{flex:0 0 48px;width:48px;height:28px;margin:0}
+.mentor-agenda-row span{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.mentor-agenda-row .mentor-agenda-state{align-self:center;flex:none;white-space:nowrap;color:var(--vp-c-text-3);font-size:11px;font-weight:700}
+.mentor-agenda-row .mentor-agenda-state.done{color:var(--vp-c-brand-1)}
 .mentor-agenda-row strong{font-size:13px}
 .mentor-agenda-row small{font-size:12px;line-height:1.6;color:var(--vp-c-text-2)}
 .mentor-agenda-row .mentor-hint{font-size:11px}

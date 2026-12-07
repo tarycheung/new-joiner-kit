@@ -18,6 +18,11 @@ export interface PracticeQuestion {
   explanation: string
   sourceNumber?: number
   pageNumber?: number
+  source?: 'company' | 'original'
+  reviewNeeded?: boolean
+  referenceUrl?: string
+  referenceSection?: string
+  reviewStage?: string
 }
 export const chapterNames = [
   '風險與保險',

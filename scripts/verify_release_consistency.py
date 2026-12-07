@@ -18,8 +18,10 @@ home=(root/"docs/index.md").read_text(encoding="utf-8")
 readme=(root/"README.md").read_text(encoding="utf-8")
 start=(root/"docs/start.md").read_text(encoding="utf-8")
 dashboard=(root/"docs/dashboard.md").read_text(encoding="utf-8")
-assert ("New Joiner Kit · "+version) in config
-assert version in home and version in start and version in dashboard and version in readme
+assert "title: 'New Joiner Kit'" in config, "Product name must remain consistent without exposing the release label"
+assert version in readme and version in (root/"CHANGELOG.md").read_text(encoding="utf-8")
+assert all(version not in page for page in (home,start,dashboard)), "Release metadata must remain off public learning screens"
+assert "lastUpdated: false" in config, "Public pages should not show editor update timestamps"
 
 for doc in (root/"docs").rglob("*.md"):
     content=doc.read_text(encoding="utf-8")
@@ -38,4 +40,4 @@ assert ids==expected, "Original 52 task IDs and order must remain unchanged"
 assert "nj-90-day-plan-progress-v1" in (root/"docs/.vitepress/theme/components/Onboarding90Day.vue").read_text(encoding="utf-8"), "Do not change original learner storage key"
 assert "Math.floor((Math.max(1,todayDay)-1)/7)" not in (root/"docs/.vitepress/theme/data/learning-dashboard.ts").read_text(encoding="utf-8"), "Do not calculate weeks by 7-day shortcuts"
 
-print("Release V1.0.1 verified: old prototype absent, pages build, labels consistent, Week 1 aligned and all 52 task IDs preserved.")
+print("Release V1.0.1 verified internally: public pages hide release labels, original Week 1 and 52 task IDs preserved.")

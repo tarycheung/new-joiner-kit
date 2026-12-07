@@ -14,9 +14,7 @@ outline: [2, 2]
 **客戶簽署 ≠ 正式提交 ≠ 核保批核 ≠ 保單生效。** 付款成功也不一定代表已承保。最終以公司正式系統及保單條款為準。
 :::
 
-> **適用：** 香港持牌宏利代理人新人，以下以個人長期保險（儲蓄、人壽、危疾、醫療、年金）為例。這是公開培訓指引，**不是公司核准的完整 ePOS 操作手冊**，實際流程請以公司當期指示為準。
->
-> **教材原始更新：** 2026-11-28｜**介面更新：** 2026-12-06｜**網站版本：** V1.0.1
+> 以個人長期保險為例，這是新人操作指引，**不是公司核准的 ePOS 手冊**；實際流程以公司當期規定為準。
 
 先練習再見客？[開啟虛擬客戶首單演練](/first-client-simulation)。
 
@@ -261,7 +259,7 @@ outline: [2, 2]
 
 ::::
 
-## 官方參考與版本邊界
+## 官方參考與使用提醒
 
 - [保監局：長期保險一般銷售程序／FNA／冷靜期](https://www.ia.org.hk/tc/participating_policy/sales_process.html)
 - [保監局：持牌代理人操守守則](https://www.ia.org.hk/tc/supervision/reg_ins_intermediaries/files/Agent_Code_Chi.pdf)
@@ -270,9 +268,7 @@ outline: [2, 2]
 - [宏利香港：電子付款方式與首期／續期適用情況](https://www.manulife.com.hk/zh-hk/individual/services/make-a-payment/electronic-payment.html)
 - [宏利香港：客戶數碼服務](https://www.manulife.com.hk/zh-hk/individual/services/digital-services.html)
 
-::: info 公司專屬流程仍待核實
-ePOS 具體畫面、簽署順序、內部首期保費付款方式、客戶身份及 AML 文件清單、核保補件系統、保單交付時間要求及主管審核節點，均須由宏利最新正式指引補充。本文不提供假設的系統按鈕、內部網址或審批時限。
-:::
+> **公司操作提醒：** 電子投保、簽署、保費付款、核保及交付步驟均以公司當期正式指引為準；遇到未確認的操作，先向主管或授權部門核實。
 
 
 ## 首單實戰延伸學習

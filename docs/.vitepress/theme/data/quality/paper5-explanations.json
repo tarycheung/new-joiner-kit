@@ -1,0 +1,272 @@
+{
+  "pru26-2-7": {
+    "explanation": "投資相連保單可同時設有身故保障及與投資表現掛鈎的潛在回報，並可按產品條款在不同投資選項間轉換，因此所列三項均屬可能的優點；但投資回報不保證。",
+    "referenceSection": "4.9",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "aia-main-3-4": {
+    "explanation": "保險監管制度透過類別 C（相連長期業務）的分類指引，澄清其與傳統類別 A 人壽業務的區別；本題所指是類別 C 相連長期業務分類指引。",
+    "referenceSection": "1.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "ml5-1-2-2": {
+    "explanation": "類別 C 相連長期業務的分類指引旨在區分 A 類傳統人壽／年金與 C 類相連業務；關鍵在於保單利益與指定資產或指數表現相關。",
+    "referenceSection": "1.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "pru26-3-17": {
+    "explanation": "投資相連保單在《證券及期貨條例》的相關監管架構下涉及集體投資計劃的規定，公開發售須按適用證監會認可及要約要求處理，不能視為一般固定收益產品。",
+    "referenceSection": "5.3",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "aia-main-5-13": {
+    "explanation": "變額壽險有固定保費與靈活保費的不同設計；後者容許按合約安排調整繳費，與固定保費變額壽險有別。",
+    "referenceSection": "1.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "ml5-1-20-5": {
+    "explanation": "投資相連壽險把相關投資部分記錄在與保險人一般資產區分的投資或獨立帳戶內，保單價值按所選資產及條款計算。",
+    "referenceSection": "1.2",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "ml5-1-23-6": {
+    "explanation": "英國市場傳統上使用 Unit-linked（單位相連）描述這類價值與基金單位表現掛鈎的壽險產品。",
+    "referenceSection": "1.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "pru26-2-12": {
+    "explanation": "靈活保費變額壽險可結合靈活繳費及變額投資利益；不同產品實際保障及繳費機制以個別條款為準。",
+    "referenceSection": "1.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "aia-main-2-2": {
+    "explanation": "投資相連保單單位的價值隨相關基金資產淨值和投資表現變動，而非由政府生活費指數或保險公司整體投資組合直接固定。",
+    "referenceSection": "1.2",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "pru26-3-15": {
+    "explanation": "投資相連保單價值主要取決於所選相關基金的現時價值及適用費用；基金的原始投資成本不能代表當前保單價值。",
+    "referenceSection": "1.2",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "ml5-2-50-19": {
+    "explanation": "投資一般需要在風險與預期回報間取捨；個人風險承受程度及投資目標不同，可能作出不同選擇。預期回報較高通常伴隨較高的不確定性。",
+    "referenceSection": "2.1.3",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "aia-main-12-35": {
+    "explanation": "銀行存款也可能承受通脹令購買力下降，以及金融機構違約等風險，不能因本金以存款形式持有便當作完全沒有風險。",
+    "referenceSection": "2.1.2",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "ml5-2-22-12": {
+    "explanation": "單一企業的市場佔有率下降、產品失敗或經營表現惡化，屬於該企業特有的公司風險，會影響其股份價格。",
+    "referenceSection": "2.1.2",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "pru26-6-49": {
+    "explanation": "投資外幣資產後再兌回本幣時，若匯率不利便可能出現損失；這屬貨幣風險，亦稱兌換／外匯風險，而不是單純利率變動。",
+    "referenceSection": "2.1.2",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "ml5-2-118-36": {
+    "explanation": "國內生產總值（GDP）是衡量一個經濟體在指定期間內生產活動的重要指標，可與通脹、利率等資料一起評估宏觀經濟情況。",
+    "referenceSection": "2.2.3",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "pru26-13-122": {
+    "explanation": "市值計價是把投資資產或抵押品按目前市場價格重新估值，以反映價格變動造成的風險敞口；它不同於設定交易限額或進行對沖。",
+    "referenceSection": "2.1.5",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "ml5-2-68-23": {
+    "explanation": "均衡投資組合透過持有不同類型及相關性較低的資產分散風險，有助減少單一資產波動造成的衝擊，但並不能保證回報或完全消除市場風險。",
+    "referenceSection": "2.1.4",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "aia-month-4-10": {
+    "explanation": "投資者可按風險承受能力和投資目的概分為保守、穩健及進取等取向；實際分類仍須結合資金需求、投資期限和經驗。",
+    "referenceSection": "2.2.4",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "pru26-5-41": {
+    "explanation": "系統故障、內部程序或管控不足及人為操作錯誤造成的損失，屬營運風險；與單純市場價格下跌不同。",
+    "referenceSection": "2.1.2",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "aia-main-10-30": {
+    "explanation": "當整體宏觀經濟走弱而影響不同企業與市場時，主要屬經濟風險；它通常不是單一公司的特有經營問題。",
+    "referenceSection": "2.1.2",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "ml5-2-107-33": {
+    "explanation": "供給量與需求量在某價格水平相等時，稱為市場均衡；對應價格為均衡價格。題目描述的不是必然最優或最低價格。",
+    "referenceSection": "2.2.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "ml5-2-128-38": {
+    "explanation": "『越多越好』不是可執行的投資目標。訂立投資目標應具體、可行，並兼顧個人的風險承受能力、時間和流動性需要。",
+    "referenceSection": "2.2.4",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "aia-main-28-91": {
+    "explanation": "投資前除了期望回報，也需要考慮資產變現能力、計劃持有期限和相關稅務因素，因此各項限制都可能影響投資決定。",
+    "referenceSection": "2.2.5",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "ml5-2-35-15": {
+    "explanation": "即使銀行存款的名義本金保持不變，日後物價上升仍會削弱其購買力，這是通脹風險；銀行本身亦可能有違約風險。",
+    "referenceSection": "2.1.2",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "pru26-17-177": {
+    "explanation": "投資諮詢重點是根據客戶的投資目標及需要，分析適合的投資產品和策略；不能先選產品再忽略客戶的風險及限制。",
+    "referenceSection": "2.2.6",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "pruAug26-2-4": {
+    "explanation": "投資可理解為犧牲現時可使用的價值，期望日後獲得更大價值；未來成果有不確定性，並不等於保證收益。",
+    "referenceSection": "2.2.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "pru26-15-146": {
+    "explanation": "經濟週期反映經濟活動在擴張、放緩及收縮等階段的變化；實際 GDP 是觀察整體經濟活動的重要指標。",
+    "referenceSection": "2.2.3",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "pruAug26-3-17": {
+    "explanation": "對沖是利用另一項風險方向可能相抵的安排，減少某些價格波動的影響；對沖可能增加成本，也不代表能消除全部風險。",
+    "referenceSection": "2.1.5",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "ml5-2-113-35": {
+    "explanation": "若沒有貨幣作為交易媒介及儲藏價值的工具，商品交換與價值保存都會更困難，因此需要尋找其他交換媒介及貯藏方式。",
+    "referenceSection": "2.2.1",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "ml5-2-19-11": {
+    "explanation": "資產價格受市場整體供求及價格變動影響所產生的損失風險，屬市場風險；它不同於某發行人不履行債務的違約風險。",
+    "referenceSection": "2.1.2",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "pru26-8-76": {
+    "explanation": "平均成本法是定期投入固定金額，價格較低時可買入較多單位，較高時買入較少單位；目的在分散入市時點風險，並非保證獲利。",
+    "referenceSection": "2.1.4",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "ml5-2-69-24": {
+    "explanation": "把回報相關性較低的資產放在同一組合，可降低個別資產波動對整體組合的影響；分散程度仍取決於各資產權重和相關性，非保證免虧。",
+    "referenceSection": "2.1.4",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "pru26-6-48": {
+    "explanation": "信貸風險是債務人不能按債券或貸款合約履行利息及本金付款責任的可能性，因此又稱違約／拖欠風險；與市場價格的日常波動不同。",
+    "referenceSection": "2.1.2",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "ml5-2-25-13": {
+    "explanation": "外幣投資期滿時如匯率走弱，兌換回本幣所得金額可能下降，這屬兌換／貨幣風險。",
+    "referenceSection": "2.1.2",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "pru26-11-100": {
+    "explanation": "壓力測試假設市場參數出現特定重大變化，觀察投資組合可能承受的損失，可補足單看一般波動率或風險數值的限制。",
+    "referenceSection": "2.1.5",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "ml5-3-246-118": {
+    "explanation": "集合投資基金可集中多名投資者資金，持有多類或多項證券，幫助投資者以較小金額實現分散配置；但基金仍承受市場風險。",
+    "referenceSection": "3.7.4",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "aia-main-45-149": {
+    "explanation": "世界銀行、亞洲開發銀行等跨國機構可發行債券，通常稱為超國家／超主權機構（supranational institutions）。",
+    "referenceSection": "3.2.11",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "pru26-36-381": {
+    "explanation": "認股權證屬有期限的權利工具，可分為公司發行的股本認股權證與第三方發行的衍生認股權證；它使持有人享有約定權利，而非無條件承擔買賣責任。",
+    "referenceSection": "3.3.2",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "pru26-41-438": {
+    "explanation": "基金管理年費是就基金管理服務收取的費用，一般按照基金在計算期間的平均資產淨值及約定年率計算，而不是最初的市值或單一贖回價值。",
+    "referenceSection": "3.7.3",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "pru26-23-247": {
+    "explanation": "年息票率 5% 乘以面值 100,000 元，全年票息為 5,000 元；每半年支付一次，因此每六個月收到 2,500 元。",
+    "referenceSection": "3.2.4",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "ml5-3-220-110": {
+    "explanation": "封閉型基金一般發行固定數量股份，在交易市場轉讓，基金本身通常不須因個別投資者賣出股份而贖回單位；其交易價格可偏離資產淨值。",
+    "referenceSection": "3.7.2",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "aia-main-62-210": {
+    "explanation": "股價與最近一段期間每股盈利之比，就是市盈率（P/E ratio）。它是衡量市場定價與企業盈利關係的常用指標。",
+    "referenceSection": "3.3.9",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "aia-main-76-261": {
+    "explanation": "期權買方取得在指定期限內或到期日，按約定價格買入或賣出相關資產的權利，而非必須履行的義務；這是期權與一般遠期合約的重要分別。",
+    "referenceSection": "3.4.3",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "pru26-29-311": {
+    "explanation": "供股時若現有股東不行使供股權而將權利出售，其他投資者取得新股後，原股東的持股比例可能被攤薄。",
+    "referenceSection": "3.3.2",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  },
+  "pru26-32-342": {
+    "explanation": "股市指數可反映市場整體價格水平與變動，亦常用作投資組合或基金績效比較的基準；指數不能用來直接計算 GDP。",
+    "referenceSection": "3.3.8",
+    "referenceUrl": "https://www.peak.edu.hk/exam/en/doc/SN_P5_chi_2024.pdf",
+    "reviewStage": "editorial_reviewed"
+  }
+}
