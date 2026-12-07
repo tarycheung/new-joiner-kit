@@ -6,7 +6,7 @@ const props = defineProps<{ questions: PracticeQuestion[]; chapters: string[]; i
 const mode = ref<'exam' | 'study'>(props.initialMode || 'exam')
 const selectedChapters = ref<number[]>(props.chapters.map((_, i) => i + 1))
 const random = ref(true)
-const amount = ref<number | 'all'>(20)
+const amount = ref<number | 'all'>('all')
 const wrongOnly = ref(false)
 const sourceFilter = ref<'all' | 'company' | 'original'>('all')
 const hasMultipleSources = computed(() => new Set(props.questions.map(q => q.source).filter(Boolean)).size > 1)
@@ -45,6 +45,7 @@ function save() {
   try {
     localStorage.setItem(key, JSON.stringify({
       v: 2, selectedChapters: selectedChapters.value, random: random.value, amount: amount.value,
+      allQuestionsDefaultApplied: true,
       wrongOnly: wrongOnly.value, sourceFilter: sourceFilter.value, wrongBank: wrongBank.value, history: history.value,
       ids: ids.value, answers: answers.value, index: index.value,
       practicing: practicing.value, finished: finished.value
@@ -87,6 +88,7 @@ function next() {
   else finish()
 }
 onMounted(() => {
+  let migrateAmountDefault = false
   try {
     let text = localStorage.getItem(key)
     // Preserve earlier original-only study sessions when merging Paper I.
@@ -104,7 +106,10 @@ onMounted(() => {
       if (s?.v === 2) {
         if (Array.isArray(s.selectedChapters)) selectedChapters.value = s.selectedChapters.filter((n: number) => Number.isInteger(n) && n > 0 && n <= props.chapters.length)
         random.value = s.random !== false
-        amount.value = [20, 50, 'all'].includes(s.amount) ? s.amount : 20
+        // One-time migration: older study sessions defaulted to 20 questions.
+        // Upgrade that preference to "all" once; subsequently honor manual choices.
+        migrateAmountDefault = s.allQuestionsDefaultApplied !== true
+        amount.value = !migrateAmountDefault && [20, 50, 'all'].includes(s.amount) ? s.amount : 'all'
         wrongOnly.value = s.wrongOnly === true
         sourceFilter.value = hasMultipleSources.value && ['all', 'company', 'original'].includes(s.sourceFilter) ? s.sourceFilter : 'all'
         if (Array.isArray(s.wrongBank)) wrongBank.value = s.wrongBank.filter((id: string) => byId.has(id))
@@ -126,6 +131,7 @@ onMounted(() => {
     }
   } catch { /* invalid saved state */ }
   loaded.value = true
+  if (migrateAmountDefault) save()
 })
 </script>
 
@@ -149,7 +155,7 @@ onMounted(() => {
           <label v-if="hasMultipleSources">題目來源 <select v-model="sourceFilter"><option value="all">全部來源</option><option value="company">公司整理</option><option value="original">本站原創</option></select></label>
           <label><input v-model="random" type="checkbox"> 隨機打亂題目順序</label>
           <label><input v-model="wrongOnly" type="checkbox" :disabled="!wrongBank.length"> 只練累積錯題（{{ wrongBank.length }}）</label>
-          <label>練習題數 <select v-model="amount"><option :value="20">20 題</option><option :value="50">50 題</option><option value="all">全部可用題目</option></select></label>
+          <label>練習題數 <select v-model="amount"><option value="all">全部可用題目</option><option :value="20">20 題</option><option :value="50">50 題</option></select></label>
         </div>
         <div class="study-start"><span>可練 {{ candidates.length }} 題 · 本次 {{ Math.min(candidates.length, amount === 'all' ? candidates.length : amount) }} 題</span><button class="primary" type="button" :disabled="!candidates.length" @click="begin()">開始練習</button></div>
         <p v-if="!selectedChapters.length" class="hint">請先選擇至少一個章節。</p>
