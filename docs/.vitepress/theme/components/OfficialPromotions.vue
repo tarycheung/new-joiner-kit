@@ -25,7 +25,7 @@ const visible = computed(() => {
   const term = search.value.trim().toLocaleLowerCase('zh-HK')
   return data.offers.filter(o => {
     const state = status(o)
-    if (display.value === 'current' && (state === 'expired' || state === 'upcoming' || sourceMismatch(o))) return false
+    if (display.value === 'current' && (state === 'expired' || state === 'upcoming')) return false
     if (display.value === 'expired' && state !== 'expired') return false
     if (display.value === 'review' && !requiresOfferReview(o)) return false
     if (category.value !== '全部' && o.category !== category.value) return false
@@ -36,10 +36,10 @@ const visible = computed(() => {
 const formatDate = (day: string) => day.replace(/-/g, '/')
 function reset() { category.value = '全部'; display.value = 'current'; search.value = '' }
 function statusName(o: Offer) {
-  if (sourceMismatch(o) || requiresOfferReview(o)) return '待核實'
   const state = status(o)
   if (state === 'expired') return '已過期'
   if (state === 'upcoming') return '尚未開始'
+  if (sourceMismatch(o) || requiresOfferReview(o)) return '待核實'
   return state === 'ending' ? '即將截止' : '所載日期內'
 }
 </script>
@@ -51,8 +51,8 @@ function statusName(o: Offer) {
       <a :href="data.officialHub" target="_blank" rel="noopener noreferrer">宏利官方優惠總覽 ↗</a>
     </div>
 
-    <div v-if="stale" class="promo-check" role="status">
-      部分優惠資料尚待核實。<strong>使用前請以宏利最新官方條款確認。</strong>
+    <div v-if="stale || reviewCount > 0" class="promo-check" role="status">
+      部分優惠資料尚待核實。<strong>官網總覽與部分優惠 PDF 可能顯示不同版本；所載推廣日期只供查閱，實際折扣及條款必須另行確認。</strong>
     </div>
 
     <div class="promo-controls">
@@ -100,13 +100,13 @@ function statusName(o: Offer) {
         <p class="promo-date">
           {{o.startDate?'推廣日期：'+formatDate(o.startDate)+' 至 ':'截止日期：'}}<strong>{{formatDate(o.endDate)}}</strong>
         </p>
-        <p v-if="sourceMismatch(o)" class="promo-source-warning">此項優惠資料存在差異，使用前請核對宏利最新公告。</p>
+        <p v-if="sourceMismatch(o)" class="promo-source-warning">官網總覽與所連優惠單張顯示的版本可能不同；請先核對最新正式優惠條款。</p>
         <a class="promo-source" :href="o.sourceUrl" target="_blank" rel="noopener noreferrer">查看優惠詳情（宏利官方） ↗</a>
         <details class="promo-detail">
           <summary>條件及資料說明</summary>
           <p><strong>核對重點：</strong>{{o.notes}}</p>
           <p v-if="sourceMismatch(o)" class="promo-source-warning">
-            {{'sourceCheckNote' in o ? o.sourceCheckNote : '來源版本不一致，不能當作有效推廣。'}}
+            {{'sourceCheckNote' in o ? o.sourceCheckNote : '來源版本不一致，不可僅憑此單張確認優惠條款。'}}
           </p>
           <p v-else-if="requiresOfferReview(o)">優惠資訊待核實，請先查核正式條款。</p>
           <small>所載日期不代表客戶符合優惠資格，請以正式條款為準。</small>

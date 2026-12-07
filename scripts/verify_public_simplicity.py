@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Public pages show the learning task, not internal change logs or release metadata."""
 from pathlib import Path
+import json
 import re
 
 docs=Path("docs")
@@ -44,6 +45,9 @@ assert (Path("sales-toolkit/archive-2026-11.md")).exists()
 for path in ("promotions.html","dashboard.html","iiqe-paper1.html","iiqe-paper3.html","iiqe-paper5.html"):
     html=(docs/".vitepress/dist"/path).read_text(encoding="utf8")
     assert "V1.0.1" not in html, f"Public release metadata in rendered {path}"
-assert "2026-11-30" in (docs/".vitepress/theme/data/public-promotions.json").read_text(encoding="utf8")
+promo_data=json.loads((docs/".vitepress/theme/data/public-promotions.json").read_text(encoding="utf8"))
+assert re.fullmatch(r"20\d{2}-\d{2}-\d{2}", promo_data["lastReviewed"]), "Invalid offer review date"
+assert len(promo_data["offers"]) == 14, "Expected 14 official offer indexes"
+assert all(x["reviewedAt"] == promo_data["lastReviewed"] for x in promo_data["offers"]), "Offer review dates out of sync"
 assert "effectiveDate" in (docs/"public/data/premium-exchange-rate.json").read_text(encoding="utf8")
 print("Verified 26 concise public pages, hidden release metadata, accessible safety notices and retained admin sources.")
