@@ -8,6 +8,12 @@ import { build } from 'esbuild'
 import { OFFICIAL_PREMIUM_PAGES, chooseVerifiedRate, officialHost, safeDiagnosticUrl, hongKongDay } from './premium_rate_sources.mjs'
 
 assert.equal(OFFICIAL_PREMIUM_PAGES.length, 3)
+const workflow=readFileSync('.github/workflows/refresh-premium-rate.yml','utf8')
+assert.ok(workflow.includes('actions: write') && workflow.includes("gh workflow run deploy.yml --ref main"),
+  'A data commit made by GITHUB_TOKEN must explicitly dispatch the Pages deployment')
+assert.ok(workflow.includes("if: steps.publish.outputs.changed == 'true'"),
+  'No extra Pages rebuild when verified rate is unchanged')
+
 assert.ok(OFFICIAL_PREMIUM_PAGES.every(url => url.startsWith('https://www.manulife.com.hk/')))
 assert.equal(officialHost('https://www.manulife.com.hk/zh-cn/x'), true)
 assert.equal(officialHost('https://example.com/premium-exchange-rate.html'), false)
