@@ -36,6 +36,7 @@ on:
         type: string
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: premium-rate-refresh
   cancel-in-progress: false
@@ -71,6 +72,7 @@ jobs:
             node scripts/refresh_premium_rate.mjs
           fi
       - name: Commit only verified changes
+        id: publish
         run: |
           if ! git diff --quiet -- docs/public/data/premium-exchange-rate.json; then
             git config user.name "github-actions[bot]"
@@ -78,4 +80,15 @@ jobs:
             git add docs/public/data/premium-exchange-rate.json
             git commit -m "data: refresh verified premium USD-HKD rate"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
+      - name: Dispatch GitHub Pages rebuild when rate data changed
+        if: steps.publish.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # GITHUB_TOKEN commit pushes do not trigger push-event workflows.
+          # workflow_dispatch explicitly triggers the existing complete Pages build.
+          gh workflow run deploy.yml --ref main
