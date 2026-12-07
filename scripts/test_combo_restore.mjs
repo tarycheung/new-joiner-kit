@@ -9,6 +9,7 @@ const end = html.indexOf('const palette=', begin)
 assert.ok(begin > 0 && end > begin, 'Cannot extract combination pricing model')
 const sandbox = { module: { exports: {} }, Date, Intl, Math, Object, Number, Error }
 const context = createContext(sandbox)
+runInContext(readFileSync('docs/public/data/offer-rates.js','utf8'),context,{timeout:1000})
 runInContext(html.slice(begin, end), context, { timeout: 1000 })
 const { calculate, active } = sandbox.module.exports
 const D = runInContext('D', context)

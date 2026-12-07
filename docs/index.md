@@ -49,7 +49,7 @@ outline: false
   <div class="nj-quick-links">
     <a href="/policy-management"><span>💱</span><strong>保費計算及付款</strong></a>
     <a href="/promotions"><span>📣</span><strong>最新產品優惠</strong></a>
-    <a href="/sales-toolkit"><span>🗂️</span><strong>銷售素材庫</strong></a>
+    <a href="/sales-toolkit"><span>🗂️</span><strong>智能銷售工作台</strong></a>
   </div>
 </section>
 

@@ -29,6 +29,11 @@ jobs:
           cmp docs/public/tools/combo-calculator/index.html docs/.vitepress/dist/tools/combo-calculator/index.html
       - name: Verify restored combination pricing and JPG preview
         run: node scripts/test_combo_restore.mjs
+      - name: Verify shared offer rates and workspace
+        run: |
+          node scripts/test_shared_offer_rates.mjs
+          grep -q '智能銷售工作台 Sales Workspace' docs/.vitepress/dist/sales-toolkit.html
+          test -f docs/.vitepress/dist/data/offer-rates.js
       - name: Add Cloudflare Web Analytics to all public pages and tools (when configured)
         env:
           CLOUDFLARE_WEB_ANALYTICS_TOKEN: ${{ vars.CLOUDFLARE_WEB_ANALYTICS_TOKEN || 'e9c1ae16d9964b1e83b4019c74980c53' }}

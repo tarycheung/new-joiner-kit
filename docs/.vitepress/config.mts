@@ -57,7 +57,7 @@ export default defineConfig({
       { text: '常用工具', items: [
         { text: '保費計算及付款指引', link: '/policy-management' },
         { text: '最新產品優惠', link: '/promotions' },
-        { text: '銷售素材庫', link: '/sales-toolkit' },
+        { text: '智能銷售工作台', link: '/sales-toolkit' },
         { text: '常見問題', link: '/faq' },
         { text: '內部資料', link: '/internal' }
       ] }
@@ -131,7 +131,7 @@ export default defineConfig({
             items: [
               { text: '保單管理｜保費計算及付款指引', link: '/policy-management' },
               { text: '最新產品優惠（官方公開）', link: '/promotions' },
-              { text: '銷售素材庫', link: '/sales-toolkit' }
+              { text: '智能銷售工作台', link: '/sales-toolkit' }
             ]
           }
         ]

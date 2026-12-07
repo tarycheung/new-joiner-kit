@@ -36,7 +36,9 @@ for name,details in {"iiqe-paper1.md":5,"iiqe-paper3.md":4,"iiqe-paper5.md":3}.i
     assert "## 公司題庫模擬練習" in text and "## 本站原創模擬練習" in text
 assert (docs/"mentor-review.md").read_text(encoding="utf8").count(":::: details ")==7
 assert (docs/"policy-management.md").read_text(encoding="utf8").count(":::: details ")==2
-assert (docs/"sales-toolkit.md").read_text(encoding="utf8").count(":::: details ")==2
+workspace=(docs/"sales-toolkit.md").read_text(encoding="utf8")
+assert "# 智能銷售工作台 Sales Workspace" in workspace and "<SalesToolkit />" not in workspace
+assert (Path("sales-toolkit/archive-2026-11.md")).exists()
 for path in ("promotions.html","dashboard.html","iiqe-paper1.html","iiqe-paper3.html","iiqe-paper5.html"):
     html=(docs/".vitepress/dist"/path).read_text(encoding="utf8")
     assert "V1.0.1" not in html, f"Public release metadata in rendered {path}"
