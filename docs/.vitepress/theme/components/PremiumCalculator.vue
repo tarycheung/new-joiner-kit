@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
-import { MANULIFE_RATE_URL, parseOfficialHtml, validRate, premiumHkd, type PremiumRate } from '../data/premium-exchange'
+import { MANULIFE_RATE_URL, validRate, premiumHkd, type PremiumRate } from '../data/premium-exchange'
 
 const usdInput = ref('10000')
 const manualRateInput = ref('')
@@ -47,55 +47,32 @@ async function loadRate() {
   source.value = 'none'
   reviewed.value = false
   manualAcknowledged.value = false
-  message.value = '正在檢查最近可核實的保費匯率…'
+  message.value = '正在讀取網站同步的宏利官方保費匯率…'
   try {
-    // Show the most recent date-labelled snapshot promptly, rather than leaving
-    // the premium conversion blank while the official site blocks cross-site fetch.
+    // Manulife does not grant public cross-origin browser fetch to this site.
+    // Hourly GitHub Actions verifies the official site server-side instead.
     const response = await fetch('/data/premium-exchange-rate.json?_=' + Date.now(), {
-      cache: 'no-store', signal: AbortSignal.timeout(5000)
+      cache: 'no-store', signal: AbortSignal.timeout(8000)
     })
-    if (response.ok) {
-      const snapshot = await response.json()
-      if (validRate(snapshot) && source.value !== 'manual') {
-        rate.value = snapshot
-        source.value = 'published-cache'
-        message.value = snapshot.verification === 'user-screenshot'
-          ? '根據宏利官方頁面截圖核實的日期匯率；不是成功的即時連線。'
-          : '已載入官方匯率資料快照，正在嘗試核對最新版本。'
-      }
-    }
-  } catch { /* No verified snapshot on the public site. */ }
-  let issue = ''
-  try {
-    // Each opening and refresh tries the official page, never a market FX provider.
-    const res = await fetch(MANULIFE_RATE_URL + '?_=' + Date.now(), {
-      cache: 'no-store', mode: 'cors', signal: AbortSignal.timeout(5000)
-    })
-    if (!res.ok) throw new Error('HTTP ' + res.status)
-    const extracted = parseOfficialHtml(await res.text())
-    if (extracted && source.value !== 'manual') {
-      rate.value = extracted
-      source.value = 'official-live'
-      message.value = '已從官方頁面重新讀取 USD→HKD 保費匯率；請核對其適用日期。'
-      loading.value = false
-      return
-    }
-    issue = '官方頁面的匯率表暫未能自動辨識'
+    if (!response.ok) throw new Error('HTTP ' + response.status)
+    const snapshot = await response.json()
+    if (!validRate(snapshot)) throw new Error('已發布資料格式不完整')
+    rate.value = snapshot
+    source.value = 'published-cache'
+    const description = snapshot.verification === 'user-screenshot'
+      ? '以宏利官方截圖核對的歷史資料'
+      : snapshot.verification === 'operator-confirmed-official'
+        ? '由網站維護者按宏利官方頁面確認的資料'
+        : '自動從宏利官方網站擷取並同步的資料'
+    message.value = description + '（' + snapshot.effectiveDate + '）。' +
+      (snapshot.effectiveDate === hkToday()
+        ? '日期為今日，付款前仍須核對官方付款安排。'
+        : '目前非今日匯率，只供教學試算；可按下方連結核對後手動輸入。')
   } catch {
-    issue = '官方網站限制跨網站讀取或暫時無法連線'
-  }
-  if (source.value === 'manual') { loading.value = false; return }
-  if (rate.value) {
-    message.value = (rate.value.verification === 'user-screenshot'
-      ? '使用已核對的官方截圖匯率'
-      : '使用上次擷取的官方匯率快照') +
-      (isToday.value ? '（日期為今日）' : '（非今日，請勿當作最新）') +
-      '；' + issue + '。' + (isToday.value ? '僅供估算。' : '歷史匯率只供教學試算，不能用作付款依據。') + '請開啟官方來源核實。'
-  } else {
-    message.value = issue + '。請開啟宏利官方頁面核對後手動輸入匯率。'
-  }
-  loading.value = false
+    message.value = '無法載入網站已同步的匯率資料。請查看宏利官方網站，並使用手動核對模式。'
+  } finally { loading.value = false }
 }
+
 function chooseManual() {
   rate.value = null
   source.value = 'manual'
@@ -122,10 +99,10 @@ onUnmounted(() => { if (dayTimer) clearInterval(dayTimer) })
   <section class="premium-tool" aria-label="美元保費兌港幣計算器">
     <div class="tool-head"><div>
       <h2>美元保費 → 港幣計算器</h2>
-      <p>輸入美元保費，自動換算港幣供付款前參考。</p>
+      <p>輸入美元保費，按網站最近同步的宏利官方匯率試算港幣。</p>
     </div>
       <button type="button" class="refresh-btn" :disabled="loading" @click="loadRate">
-        {{ loading ? '正在更新…' : '↻ 重新提取匯率' }}
+        {{ loading ? '正在讀取…' : '↻ 重新讀取資料' }}
       </button>
     </div>
     <div class="input-grid">
@@ -150,7 +127,7 @@ onUnmounted(() => { if (dayTimer) clearInterval(dayTimer) })
     </div>
     <p v-if="historicalEstimate" class="historical-warning" role="alert">⚠ 目前使用 {{ rate?.effectiveDate }} 的歷史匯率，只供了解換算方式；實際付款前必須使用宏利最新官方匯率及正式付款通知。你亦可在下方手動輸入已核對的官方匯率。</p>
     <p class="status" role="status">{{ message }}</p>
-    <p v-if="rate" class="meta">資料記錄時間（香港）：{{ timestamp(rate.retrievedAt) }}；{{ source === 'official-live' ? '官方網站即時提取' : rate.verification === 'user-screenshot' ? '官方網站截圖核對（非即時連線）' : '已核實的官方網站快照（非即時連線）' }}。</p>
+    <p v-if="rate" class="meta">資料記錄時間（香港）：{{ timestamp(rate.retrievedAt) }}；{{ rate.verification === 'user-screenshot' ? '官方網站截圖核對（非即時連線）' : rate.verification === 'operator-confirmed-official' ? '網站維護者核對的官方資料（非即時連線）' : '官方網站自動同步快照（非即時連線）' }}。</p>
     <div class="manual">
       <button type="button" class="manual-toggle" @click="chooseManual">無法讀取？手動輸入官方匯率</button>
       <div v-if="source === 'manual'" class="manual-input">
