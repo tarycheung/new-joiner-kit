@@ -32,6 +32,7 @@ jobs:
       - name: Verify shared offer rates and workspace
         run: |
           node scripts/test_shared_offer_rates.mjs
+          node scripts/test_gs40_presets.mjs
           grep -q '智能銷售工作台 Sales Workspace' docs/.vitepress/dist/sales-toolkit.html
           test -f docs/.vitepress/dist/data/offer-rates.js
       - name: Add Cloudflare Web Analytics to all public pages and tools (when configured)
