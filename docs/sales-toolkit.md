@@ -9,7 +9,7 @@ import SalesToolkit from './.vitepress/theme/components/SalesToolkit.vue'
 ## 互動銷售工具
 
 <div class="sales-tool-cards">
-<a class="sales-tool-card" href="/tools/proposal-generator/"><strong>計劃書宣傳圖生成器</strong><span>標準預設方案／上傳原版 PDF，計算 IRR、保證及非保證價值，輸出高清 JPG。</span><em>開啟生成器 →</em></a>
+<a class="sales-tool-card" href="/tools/proposal-generator/"><strong>計劃書宣傳圖生成器</strong><span>標準預設方案／手動輸入，計算 IRR、保證及非保證價值，輸出高清 JPG。</span><em>開啟生成器 →</em></a>
 <a class="sales-tool-card" href="/tools/premium-calculator/"><strong>提前預繳優惠計算器</strong><span>美元五年繳費、首兩年折扣、預繳利息及徵費試算。</span><em>開啟計算器 →</em></a>
 <a class="sales-tool-card" href="/tools/combo-calculator/"><strong>組合投保優惠計算器</strong><span>指定保障及儲蓄計劃配對、第二年度額外折扣試算。</span><em>開啟計算器 →</em></a>
 </div>

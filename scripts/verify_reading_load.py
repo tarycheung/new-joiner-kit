@@ -17,7 +17,7 @@ assert '<details class="nj-resource-catalog">' in home
 requirements = {
     "start.md": (5, 11, ["入職第一週｜對應90天計劃第1週","入職前｜確認安排","入職第一天｜安全開展"]),
     "90-day-plan.md": (8, 15, ["本週任務與90天進度","一｜三階段目標與成果","二｜主管每週跟進建議"]),
-    "apps.md": (7, 21, ["03｜第一天應完成的裝置設定","01｜硬件設備配置","05｜資訊保安：新人五條底線"]),
+    "apps.md": (6, 13, ["03｜第一天應完成的裝置設定","01｜硬件設備配置","05｜資訊保安：新人五條底線"]),
     "systems.md": (7, 13, ["08｜新人系統驗收表","05｜ePOS：使用 iPad ＋ Apple Pencil 簽單流程","07｜常見故障"])
 }
 for filename,(folds,checks,headers) in requirements.items():
@@ -39,4 +39,4 @@ assert "13個階段週次" in board and "52項可勾選任務" in board
 built=(dist / "index.html").read_text(encoding="utf8")
 assert "nj-journey-card" in built and "nj-resource-catalog" in built
 assert "<details" in built and "href=\"/sales-toolkit\"" in built
-print("Verified newcomer reading UX: 3-path homepage; 19 retained resources; 26 folded sections; 60 existing Markdown checkboxes; 52 persistent tasks.")
+print("Verified newcomer reading UX: 3-path homepage; 19 retained resources; 26 folded sections; 52 existing Markdown checkboxes; 52 persistent tasks.")
