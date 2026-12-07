@@ -19,6 +19,7 @@ export interface PracticeQuestion {
   sourceNumber?: number
   pageNumber?: number
   source?: 'company' | 'original'
+  reviewNeeded?: boolean
 }
 export const chapterNames = [
   '風險與保險',

@@ -1,6 +1,6 @@
 // Public-domain-independent original teaching questions; no restricted PDF is reproduced.
 // Informal practice only; not a reproduction of the 80-question IIQE Paper V.
-export interface PracticeQuestion { id:string; chapter:number; question:string; options:string[]; answer:number; explanation:string; sourceNumber?:number; pageNumber?:number }
+export interface PracticeQuestion { id:string; chapter:number; question:string; options:string[]; answer:number; explanation:string; sourceNumber?:number; pageNumber?:number; source?:'company'|'original'; reviewNeeded?:boolean }
 export const chapterNames = [
   "投資相連保單基礎",
   "投資與風險",

@@ -4,9 +4,12 @@ import QuestionBankView from './QuestionBankView.vue'
 import { practiceQuestions as originalQuestions, chapterNames, type PracticeQuestion } from '../data/paper3-questions'
 
 type Mode = 'full' | 'quick' | 'chapter'
-const props = defineProps<{ companyBank?: { edition: string; questions: PracticeQuestion[] } }>()
+const props = defineProps<{ companyBank?: { edition: string; questions: PracticeQuestion[] }; track?: 'core' | 'full' | 'blind' }>()
+const isBlind = props.track === 'blind'
 const practiceQuestions = props.companyBank?.questions ?? originalQuestions
 const isCompanyBank = Boolean(props.companyBank)
+const companyCount = practiceQuestions.filter(q=>q.source==='company').length
+const originalCount = practiceQuestions.filter(q=>q.source==='original').length
 type RecordAnswer = Record<string, number>
 const mode = ref<Mode>('full')
 const chapter = ref(1)
@@ -19,8 +22,9 @@ const index = ref(0)
 const deadline = ref(0)
 const remaining = ref(0)
 const reviewWrongOnly = ref(false)
-const storageKey = props.companyBank
-  ? `new-joiner-paper3-company-${props.companyBank.edition}`
+const storageKey = props.track === 'core' ? 'new-joiner-paper3-core300-v1'
+  : props.track === 'blind' ? 'new-joiner-paper3-blind50-v1'
+  : props.companyBank ? `new-joiner-paper3-company-${props.companyBank.edition}`
   : 'new-joiner-paper3-mock-v1'
 let timer: ReturnType<typeof setInterval> | undefined
 
@@ -151,15 +155,24 @@ function retryWrong() {
 }
 onMounted(() => {
   try {
-    const item = window.localStorage.getItem(storageKey)
+    let item = window.localStorage.getItem(storageKey)
+    const legacyOriginal = !item && isCompanyBank && props.track === 'full' && originalCount > 0
+      ? window.localStorage.getItem('new-joiner-paper3-mock-v1') : null
+    if (!item && legacyOriginal) item = legacyOriginal
     if (item) {
       const state = JSON.parse(item)
-      if (Array.isArray(state.questionIds) && state.questionIds.length > 0 && state.questionIds.every((id: string) => byId.has(id))) {
+      const compatibleIds: string[] = Array.isArray(state.questionIds)
+        ? state.questionIds.map((id: string) => legacyOriginal ? 'original-' + id : id).filter((id: string) => byId.has(id))
+        : []
+      if (compatibleIds.length > 0) {
         mode.value = ['full','quick','chapter'].includes(state.mode) ? state.mode : 'full'
         chapter.value = Number(state.chapter) || 1
-        questionIds.value = state.questionIds
-        answers.value = state.answers && typeof state.answers === 'object' ? state.answers : {}
-        index.value = Math.max(0, Math.min(Number(state.index) || 0, state.questionIds.length - 1))
+        questionIds.value = compatibleIds
+        const raw = state.answers && typeof state.answers === 'object' ? state.answers : {}
+        answers.value = Object.fromEntries(Object.entries(raw)
+          .map(([id,value]) => [legacyOriginal ? 'original-' + id : id, value])
+          .filter(([id]) => byId.has(String(id)))) as RecordAnswer
+        index.value = Math.max(0, Math.min(Number(state.index) || 0, compatibleIds.length - 1))
         active.value = !!state.active
         finished.value = !!state.finished
         deadline.value = Number(state.deadline) || 0
@@ -167,6 +180,7 @@ onMounted(() => {
           if (deadline.value < Date.now()) doSubmit()
           else startTimer()
         }
+        if (legacyOriginal) save()
       }
     }
   } catch { /* invalid or disabled browser storage */ }
@@ -175,16 +189,16 @@ onUnmounted(stopTimer)
 </script>
 
 <template>
-  <QuestionBankView :questions="practiceQuestions" :chapters="chapterNames" :in-exam="active && !finished" :storage-key="storageKey">
+  <QuestionBankView :questions="practiceQuestions" :chapters="chapterNames" :in-exam="(active && !finished) || isBlind" :initial-mode="props.track === 'core' ? 'study' : 'exam'" :storage-key="storageKey">
   <div class="paper3-wrap">
     <div v-if="!active" class="paper3-setup">
       <div class="paper3-intro">
         <span class="paper3-kicker">IIQE · PAPER III</span>
-        <h2>長期保險｜線上模擬練習</h2>
-        <p v-if="isCompanyBank">教材 {{ props.companyBank?.edition }} 版，共 <strong>{{ practiceQuestions.length }} 題</strong>。選擇練習方式即可開始。</p>
+        <h2>{{ isBlind ? '50 題盲測模擬' : props.track === 'core' ? '核心精選 300 題' : '長期保險｜線上模擬練習' }}</h2>
+        <p v-if="isCompanyBank">公司整理 {{ companyCount }} 題＋本站原創 {{ originalCount }} 題，共 <strong>{{ practiceQuestions.length }}</strong> 題；可按章複習及查看題目來源。</p>
         <p v-else>按五章主題練習，支援計時、選項作答、自動評分、錯題回顧。題庫共 <strong>{{ practiceQuestions.length }} 題</strong>原創練習。全卷模擬按章隨機抽題。</p>
       </div>
-      <div class="paper3-modes">
+      <div v-if="!isBlind" class="paper3-modes">
         <label :class="{ picked: mode === 'full' }"><input v-model="mode" type="radio" value="full"><strong>全卷模擬</strong><small>50 題 · 75 分鐘</small></label>
         <label :class="{ picked: mode === 'quick' }"><input v-model="mode" type="radio" value="quick"><strong>快速練習</strong><small>10 題 · 15 分鐘</small></label>
         <label :class="{ picked: mode === 'chapter' }"><input v-model="mode" type="radio" value="chapter"><strong>按章練習</strong><small>{{ isCompanyBank ? '20 題 · 按章抽題' : '9–16 題 · 30 分鐘' }}</small></label>
@@ -200,7 +214,7 @@ onUnmounted(stopTimer)
         <div><strong>75 分鐘</strong><span>正式考試時間</span></div>
         <div><strong>70%</strong><span>正式合格標準</span></div>
       </div>
-      <button class="paper3-main-btn" type="button" @click="start">開始 {{ mode === 'full' ? '全卷模擬練習' : '練習' }}</button>
+      <button class="paper3-main-btn" type="button" @click="start">開始 {{ isBlind ? '50 題盲測' : mode === 'full' ? '全卷模擬練習' : '練習' }}</button>
       <p class="paper3-small">答題進度只保存在本機瀏覽器；中途關閉再開啟可恢復，計時不會暫停。答案於交卷後顯示。</p>
     </div>
 
@@ -235,7 +249,7 @@ onUnmounted(stopTimer)
       </div>
 
       <div v-if="current" class="paper3-question">
-        <div class="paper3-qmeta"><span>第 {{ current.chapter }} 章 · {{ chapterNames[current.chapter - 1] }}</span><span>Q{{ index + 1 }}</span></div>
+        <div class="paper3-qmeta"><span>第 {{ current.chapter }} 章 · {{ chapterNames[current.chapter - 1] }}</span><span>{{ current.source === 'original' ? '本站原創' : '公司整理' }} · Q{{ index + 1 }}</span></div>
         <h3>{{ current.question }}</h3>
         <div class="paper3-choices">
           <button v-for="(choice, c) in current.options" :key="c" type="button" :disabled="finished"
@@ -246,7 +260,8 @@ onUnmounted(stopTimer)
         </div>
         <div v-if="finished" class="paper3-explain">
           <strong>正確答案：{{ String.fromCharCode(65 + current.answer) }}</strong>
-          <p>{{ current.explanation }}</p>
+          <p v-if="current.reviewNeeded"><strong>解析待補／待核實：</strong>來源僅提供參考答案，未附足夠的解題理由；請對照最新官方研習資料。此題的正答亦未經本站逐題獨立核實。</p>
+          <p v-else>{{ current.explanation }}</p>
           <small v-if="current.pageNumber">原始 PDF 第 {{ current.pageNumber }} 頁 · 第 {{ current.sourceNumber }} 題</small>
         </div>
       </div>

@@ -27,13 +27,14 @@ try {
    assert.ok(page.includes(company.toLocaleString('en-US')+' 題'),name+' company count is stale')
    assert.ok(page.includes(expected+' 題'),name+' original count is stale')
    if (paper === 1) assert.ok(page.includes('三段式題庫練習') && page.includes('<Paper1LearningTracks />') && !page.includes('<Paper1Quiz />'), 'Paper I must have one unified entry')
-   else assert.ok(page.includes('公司題庫模擬練習')&&page.includes('本站原創模擬練習'),name+' missing sections')
+   else assert.ok(page.includes('三段式題庫練習') && page.includes('<Paper3LearningTracks />') && !page.includes('<Paper3Quiz />'),name+' missing three-stage entry')
    const home=read('docs/index.md')
-   const expectedIntro = paper === 1 ? '核心精選300題 → 完整1,503題 → 75題限時盲測' : '公司題庫'+company.toLocaleString('en-US')+'題＋原創'+expected+'題'
+   const expectedIntro = paper === 1 ? '核心精選300題 → 完整1,503題 → 75題限時盲測' : '核心精選300題 → 完整題庫 → 50題盲測'
    assert.ok(home.includes(expectedIntro),name+' homepage card outdated')
  }
  const onboarding=read('docs/onboarding.md')
  assert.ok(onboarding.includes('核心300題＋完整1,503題＋75題盲測'))
- assert.ok(onboarding.includes('公司1,070題＋原創70題'))
+ assert.ok(onboarding.includes('卷三｜長期保險（核心300題＋完整題庫＋50題盲測'))
+ assert.ok(onboarding.includes('卷五｜投資相連長期保險（核心300題＋完整題庫＋50題盲測'))
  console.log('IIQE Paper I & III intros match the actual company and original question banks.')
 }finally{rmSync(dir,{recursive:true,force:true})}

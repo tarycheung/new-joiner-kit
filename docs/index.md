@@ -73,8 +73,8 @@ outline: false
   <a href="/first-case-playbook" class="nj-card"><span>🧭</span><strong>首單實戰｜流程圖指南</strong><p>由上而下10個環節；點擊展開來港接待、繳費、簽署清單及首三單陪跑。</p></a>
   <a href="/first-client-simulation" class="nj-card"><span>🧑‍💼</span><strong>虛擬客戶｜流程式演練</strong><p>選個案 → 逐關作答 → 檢討成績；三個情境、10關決策及100分回饋。</p></a>
   <a href="/iiqe-paper1" class="nj-card"><span>🧩</span><strong>卷一｜保險原理及實務模擬練習</strong><p>核心精選300題 → 完整1,503題 → 75題限時盲測；七章學習及錯題重練。</p></a>
-  <a href="/iiqe-paper3" class="nj-card"><span>🧠</span><strong>卷三｜長期保險模擬練習</strong><p>公司題庫1,070題＋原創70題；五章分類、50題／75分鐘及錯題回顧。</p></a>
-  <a href="/iiqe-paper5" class="nj-card"><span>📈</span><strong>卷五｜投資相連長期保險模擬練習</strong><p>公司題庫1,457題＋30題原創練習，支援限時、按章及錯題回顧。</p></a>
+  <a href="/iiqe-paper3" class="nj-card"><span>🧠</span><strong>卷三｜長期保險模擬練習</strong><p>核心精選300題 → 完整題庫 → 50題盲測；五章分類及錯題回顧。</p></a>
+  <a href="/iiqe-paper5" class="nj-card"><span>📈</span><strong>卷五｜投資相連長期保險模擬練習</strong><p>核心精選300題 → 完整題庫 → 50題盲測；投資相連概念及錯題回顧。</p></a>
   <a href="/compliance" class="nj-card"><span>🛡️</span><strong>合規與服務</strong><p>明白基本合規原則及保單服務流程。</p></a>
 </div>
 </details>

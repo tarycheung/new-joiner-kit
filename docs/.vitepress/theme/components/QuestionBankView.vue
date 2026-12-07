@@ -181,7 +181,8 @@ onMounted(() => {
           </div>
           <div v-if="picked !== undefined" class="feedback" aria-live="polite">
             <strong>{{ picked === current.answer ? '✓ 答對了' : '正確答案：' + letter(current.answer) }}</strong>
-            <p>{{ current.explanation || '本題暫無詳細解析，請以最新官方教材核對。' }}</p>
+            <p v-if="current.reviewNeeded"><strong>解析待補／待核實：</strong>此題原始來源只提供參考答案，未附可供核對的解題理由；請參考最新官方研習資料。本站尚未逐題驗證此題的正確答案。</p>
+            <p v-else>{{ current.explanation || '本題暫無詳細解析，請以最新官方教材核對。' }}</p>
             <small v-if="current.pageNumber">教材第 {{ current.pageNumber }} 頁 <span v-if="current.sourceNumber">· 原題 {{ current.sourceNumber }}</span></small>
           </div>
         </div>
