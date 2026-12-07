@@ -1,17 +1,17 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {buildGSPlan,gsSourceLabel,parseRows,calculate,proposalFilename} from '../docs/public/tools/proposal-generator/proposal-engine.mjs'
+import {buildGSPlan,gsSourceLabel,parseRows,calculate,proposalFilename,defaultDisplayYears} from '../docs/public/tools/proposal-generator/proposal-engine.mjs'
 const {items}=JSON.parse(readFileSync('docs/public/tools/proposal-generator/gs-masters.json','utf8'))
-const hashes={"5000":[477264939,514586739],"10000":[44713882,559362467],"15000":[555215546,470471022],"20000":[755462500,612179075],"30000":[803059753,180600368],"50000":[944296692,768786925],"100000":[292741435,850229058],"500000":[848368766,379724602]}
-assert.equal(items.length,8)
+const hashes={"5000":[477264939,514586739],"10000":[44713882,559362467],"15000":[555215546,470471022],"20000":[755462500,612179075],"30000":[803059753,180600368],"50000":[944296692,768786925],"100000":[292741435,850229058]}
+assert.equal(items.length,7)
 for(const p of items)for(const [i,k] of ['growth','cashflow'].entries()){
  const rows=parseRows(p.variants[k]);assert.equal(rows.length,120)
  assert.equal(rows.flatMap(r=>[r.year,r.withdraw,r.guaranteed,r.bonus,r.total]).reduce((h,v)=>(h*131+v)%1000000007,0),hashes[p.premium][i])
  const q=buildGSPlan(items,{premium:p.premium,age:0,gender:'男'});assert.equal(q.variants[k],p.variants[k]);assert.equal(q.estimated,false)
  const older=buildGSPlan(items,{premium:p.premium,age:65,gender:'女'});assert.equal(parseRows(older.variants[k]).length,55);assert.deepEqual(parseRows(older.variants[k]),rows.slice(0,55))
 }
-for(const [premium,base] of [[8000,10000],[25000,30000],[40000,50000],[60000,50000],[80000,100000],[200000,100000],[300000,500000],[400000,500000],[750000,500000],[1000000,500000]]){
- const p=buildGSPlan(items,{premium,age:40,gender:'女'});assert.equal(p.basePremium,base);assert.equal(p.estimated,true);assert.equal(p.extrapolated,premium>500000)
+for(const [premium,base] of [[8000,10000],[25000,30000],[40000,50000],[60000,50000],[80000,100000],[200000,100000],[300000,100000],[400000,100000],[500000,100000],[750000,100000],[1000000,100000]]){
+ const p=buildGSPlan(items,{premium,age:40,gender:'女'});assert.equal(p.basePremium,base);assert.equal(p.estimated,true);assert.equal(p.extrapolated,premium>100000)
  const rows=parseRows(p.variants.cashflow);assert.equal(rows.length,80)
  assert.equal(rows[24].total,Math.round(parseRows(items.find(x=>x.premium===base).variants.cashflow)[24].total*premium/base))
  assert.equal(rows[5].withdraw,premium*.3);assert.equal(rows[25].withdraw,0)
@@ -21,7 +21,7 @@ for(const [premium,base] of [[8000,10000],[25000,30000],[40000,50000],[60000,500
 }
 for(const invalid of [4999,1000001,1.5,NaN])assert.throws(()=>buildGSPlan(items,{premium:invalid,age:40,gender:'女'}))
 assert.throws(()=>buildGSPlan(items,{premium:50000,age:66,gender:'女'}))
-console.log('PASS: 1920 original rows, exact-match, nearest master, age limits, cashflows, extrapolation labels and filenames')
+console.log('PASS: 1680 original rows, exact-match, nearest master, age limits, cashflows, extrapolation labels and filenames')
 
 const appSource=readFileSync('docs/public/tools/proposal-generator/app.mjs','utf8')
 assert.equal((appSource.match(/option\(\$\('preset'\),/g)||[]).length,1)
@@ -29,8 +29,14 @@ assert.ok(appSource.includes("option($('preset'),'gs-universal'"))
 assert.ok(readFileSync('docs/public/tools/proposal-generator/index.html','utf8').includes('<select id="manualProduct"><option>宏摯傳承保險計劃</option><option>宏摯家傳承保險計劃</option>'))
 console.log('PASS: GS-only preset entry, GSH retained in manual mode')
 
+
 const large=buildGSPlan(items,{premium:500000,age:0,gender:'男'});
-assert.equal(large.estimated,false);assert.equal(large.extrapolated,false);
-assert.equal(parseRows(large.variants.growth)[119].total,4235596536);
-assert.equal(parseRows(large.variants.cashflow)[119].total,1926623216);
-console.log('PASS: 500k original full-term data, eight masters, upper extrapolation boundary')
+assert.equal(large.estimated,true);assert.equal(large.extrapolated,true);assert.equal(large.basePremium,100000);
+assert.equal(parseRows(large.variants.growth)[49].total,51575330);
+assert.equal(parseRows(large.variants.growth)[59].total,96813985);
+assert.deepEqual(defaultDisplayYears(80),[6,10,15,20,25,30,40,50,60]);
+assert.deepEqual(defaultDisplayYears(55),[6,10,15,20,25,30,40,50]);
+assert.ok(appSource.includes('const defaultYears=DEFAULT_DISPLAY_YEARS;'));
+assert.ok(appSource.includes('const yrs=defaultDisplayYears(max)'));
+assert.ok(readFileSync('docs/public/tools/proposal-generator/index.html','utf8').includes('id="years" value="6,10,15,20,25,30,40,50,60"'));
+console.log('PASS: seven masters, 500k proportional estimate, nine default years and age limit')
