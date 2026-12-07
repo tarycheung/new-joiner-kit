@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { build } from 'esbuild'
+import { waitForOfficialRate } from './wait_official_rate.mjs'
 
 const tmp = mkdtempSync(join(tmpdir(), 'nj-premium-rate-'))
 try {
@@ -24,22 +25,25 @@ try {
   // Prefer a real Chromium session, including official embedded frames, over proxies or invented data.
   if (!rate) {
     try {
-      const chrome = ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium']
-        .find(existsSync)
-      if (!chrome) throw new Error('Chrome not installed on runner')
       const { chromium } = await import('playwright-core')
+      const chrome = ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable',
+        '/usr/bin/chromium', chromium.executablePath()].find(path => existsSync(path))
+      if (!chrome) throw new Error('Chrome not installed on runner; check Playwright install step')
       const browser = await chromium.launch({ executablePath: chrome, headless: true,
         args: ['--no-sandbox', '--disable-dev-shm-usage'] })
       try {
         const page = await browser.newPage({ locale: 'zh-HK', timezoneId: 'Asia/Hong_Kong' })
         await page.goto(MANULIFE_RATE_URL, { waitUntil: 'domcontentloaded', timeout: 30000 })
-        await page.waitForTimeout(7000)
-        for (const frame of page.frames()) {
-          if (rate) break
-          try { rate = parseOfficialHtml(await frame.content()) } catch {}
-          if (!rate) try { rate = parseOfficialHtml(await frame.locator('body').innerText()) } catch {}
-        }
-        console.log('Official browser-rendered rate ' + (rate ? 'extracted' : 'not verifiable'))
+        // Wait for official asynchronous widget and dynamically attached frames.
+        // A verified premium-payment rate and date must come from the same official frame.
+        const result = await waitForOfficialRate(page, parseOfficialHtml, {
+          timeoutMs: 45_000, pollMs: 1_200
+        })
+        rate = result.rate
+        console.log('Official browser-rendered rate ' + (rate
+          ? 'verified after ' + result.attempts + ' checks in frame ' + result.frameUrl
+          : 'not verifiable after ' + result.attempts + ' checks, max frames ' + result.maxFrames))
+        if (!rate) console.log('Official frame URLs inspected: ' + JSON.stringify(result.frameUrls || []))
       } finally {
         await browser.close()
       }
