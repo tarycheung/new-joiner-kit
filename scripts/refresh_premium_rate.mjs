@@ -25,10 +25,10 @@ try {
   // Prefer a real Chromium session, including official embedded frames, over proxies or invented data.
   if (!rate) {
     try {
-      const chrome = ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium']
-        .find(existsSync)
-      if (!chrome) throw new Error('Chrome not installed on runner')
       const { chromium } = await import('playwright-core')
+      const chrome = ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable',
+        '/usr/bin/chromium', chromium.executablePath()].find(path => existsSync(path))
+      if (!chrome) throw new Error('Chrome not installed on runner; check Playwright install step')
       const browser = await chromium.launch({ executablePath: chrome, headless: true,
         args: ['--no-sandbox', '--disable-dev-shm-usage'] })
       try {
