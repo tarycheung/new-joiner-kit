@@ -16,6 +16,7 @@ import PolicyServiceTrainer from './components/PolicyServiceTrainer.vue'
 import ServiceReplyLibrary from './components/ServiceReplyLibrary.vue'
 import OfficialPromotions from './components/OfficialPromotions.vue'
 import PremiumCalculator from './components/PremiumCalculator.vue'
+import PaymentChannelChooser from './components/PaymentChannelChooser.vue'
 import FirstPolicyFlow from './components/FirstPolicyFlow.vue'
 import BusinessPracticeFlow from './components/BusinessPracticeFlow.vue'
 import './custom.css'
@@ -39,6 +40,7 @@ export default {
     app.component('ServiceReplyLibrary', ServiceReplyLibrary)
     app.component('OfficialPromotions', OfficialPromotions)
     app.component('PremiumCalculator', PremiumCalculator)
+    app.component('PaymentChannelChooser', PaymentChannelChooser)
     app.component('FirstPolicyFlow', FirstPolicyFlow)
     app.component('BusinessPracticeFlow', BusinessPracticeFlow)
   }
