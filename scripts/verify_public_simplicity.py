@@ -30,10 +30,12 @@ component=(docs/".vitepress/theme/components/OfficialPromotions.vue").read_text(
 assert "promo-detail" in component and "promo-source" in component
 assert "待核實" in component and "sourceMismatch" in component
 assert "{{o.reviewedAt}}" not in component
-for name,details in {"iiqe-paper1.md":5,"iiqe-paper3.md":4,"iiqe-paper5.md":3}.items():
+for name,details in {"iiqe-paper1.md":5,"iiqe-paper3.md":3,"iiqe-paper5.md":4}.items():
     text=(docs/name).read_text(encoding="utf8")
     assert text.count(":::: details ")==details, f"Quiz references not folded in {name}"
-    assert "## 公司題庫模擬練習" in text and "## 本站原創模擬練習" in text
+    paper = {"iiqe-paper1.md": 1, "iiqe-paper3.md": 3, "iiqe-paper5.md": 5}[name]
+    assert f"<Paper{paper}LearningTracks />" in text, f"Missing current three-stage practice component: {name}"
+    assert "300 題" in text and "盲測" in text, f"Missing core 300 / blind test summary: {name}"
 assert (docs/"mentor-review.md").read_text(encoding="utf8").count(":::: details ")==7
 assert (docs/"policy-management.md").read_text(encoding="utf8").count(":::: details ")==2
 workspace=(docs/"sales-toolkit.md").read_text(encoding="utf8")
