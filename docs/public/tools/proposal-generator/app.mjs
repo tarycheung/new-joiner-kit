@@ -66,7 +66,7 @@ function syncManualOffer(force=false){
  const msgs={matched:'已匹配共用優惠資料庫：首年 '+o.d1+'%／次年 '+o.d2+'%，至 '+o.end+'。須核對實際優惠資格。',stale:'資料庫參考折扣：首年 '+o.d1+'%／次年 '+o.d2+'%。上次核對 '+o.reviewedAt+'，已超過7天；須確認正式條款方可生成。',unsupported:'請輸入合資格產品、美元保費及繳費期；未匹配優惠，預設0%。',below:'未達資料庫優惠門檻，預設0%。',inactive:'優惠未生效或已到期，預設0%。',unverified:'優惠資料尚未核實，預設0%。',unavailable:'共用優惠資料庫未載入，預設0%；請核對正式條款。'};
  $('promoNotice').textContent=msgs[o.status]||msgs.unavailable;
 }
-function validateManualOffer(){if(!automaticOfferMode())return;syncManualOffer();if((offerOverride||offerState?.status==='stale')&&(Number($('d1').value)>0||Number($('d2').value)>0)&&!$('offerConfirm').checked)throw Error('請先核對正式優惠條款，並勾選優惠確認。')}
+function validateManualOffer(){if(!automaticOfferMode())return;syncManualOffer();if((offerOverride||offerState?.status==='stale')&&(Number($('d1').value)>0||Number($('d2').value)>0)&&!$('offerConfirm').checked)throw Error('請先核對正式優惠條款，並將核對開關設為「已核對」。')}
 $('restoreOffer').onclick=()=>{syncManualOffer(true);if(plan)refresh()};
 $('offerConfirm').onchange=()=>{if(plan)refresh()};
 for(const id of ['d1','d2'])$(id).addEventListener('input',()=>{if(!automaticOfferMode())return;offerOverride=true;$('offerMode').textContent='手動修改';$('promoNotice').textContent='已手動修改優惠，不代表資料庫確認適用；請核對正式條款。';$('offerConfirm').checked=false;$('offerConfirmWrap').hidden=false});

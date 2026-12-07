@@ -46,17 +46,64 @@
 @media(max-width:540px) { .nj-features { grid-template-columns: 1fr; } .nj-hero { padding-top: 8px; } .vp-doc .nj-hero h1 { font-size: 34px; } }
 
 
-/* SOP task lists: replace the browser bullet + literal "[ ]" with a clean,
-   forest-green checkbox. Applies to all Markdown task lists site-wide. */
+/* Sitewide accessible on/off switches. Each page inherits the active VitePress
+   brand color; sensitive overwrite actions may override --nj-switch-on. */
+.nj-toggle {
+  --nj-switch-on: var(--vp-c-brand-1, #187b5a);
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  flex: 0 0 48px;
+  width: 48px;
+  min-width: 48px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  background: var(--vp-c-bg-alt);
+  cursor: pointer;
+  vertical-align: middle;
+  transition: background-color .18s ease, border-color .18s ease;
+}
+.nj-toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0,0,0,.23);
+  transition: transform .18s ease;
+}
+.nj-toggle:checked {
+  background: var(--nj-switch-on);
+  border-color: var(--nj-switch-on);
+}
+.nj-toggle:checked::after { transform: translateX(20px); }
+.nj-toggle:focus-visible { outline: 3px solid var(--nj-switch-on); outline-offset: 3px; }
+.nj-toggle:disabled { opacity: .5; cursor: not-allowed; }
+.nj-toggle-label { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.nj-toggle-label .nj-toggle-copy { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 4px; }
+.nj-toggle-label .nj-toggle-state { color: var(--vp-c-text-2); font-size: 12px; white-space: nowrap; }
+.nj-toggle-label .nj-toggle:checked ~ .nj-toggle-state { color: var(--nj-switch-on, var(--vp-c-brand-1)); }
+@media(prefers-reduced-motion: reduce) {
+  .nj-toggle, .nj-toggle::after { transition: none; }
+}
+
+/* Markdown task lists: retain native input keyboard/checkbox behavior, but
+   render a pill switch and visibly label whether the task is complete. */
 .vp-doc li.nj-task-item {
   position: relative;
   list-style: none;
-  padding-left: 34px;
-  min-height: 27px;
+  padding-left: 60px;
+  min-height: 29px;
   line-height: 1.8;
 }
-/* Explicitly override VitePress's own list marker rules for every
-   checklist, including the 3 separate checklist blocks in workflow.md. */
 .vp-doc ul > li.nj-task-item,
 .vp-doc ol > li.nj-task-item {
   list-style: none !important;
@@ -67,52 +114,70 @@
 .vp-doc li.nj-task-item + li.nj-task-item { margin-top: 10px; }
 .vp-doc li.nj-task-item > p { margin: 0; }
 .vp-doc li.nj-task-item .nj-task-checkbox {
-  appearance: none;
+  --nj-switch-on: var(--vp-c-brand-1, #187b5a);
   -webkit-appearance: none;
+  appearance: none;
   position: absolute;
+  top: 0.32em;
   left: 0;
-  top: 0.28em;
-  display: block;
-  width: 21px;
-  height: 21px;
-  margin: 0;
+  display: inline-block;
+  box-sizing: border-box;
+  width: 46px;
+  height: 26px;
   padding: 0;
-  flex-shrink: 0;
-  border: 1.5px solid #aabfb3;
-  border-radius: 6px;
-  background: var(--vp-c-bg);
-  box-shadow: inset 0 0 0 1px rgba(24, 123, 90, .025);
+  margin: 0;
+  border-radius: 999px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-alt);
   cursor: pointer;
-  transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+  transition: border-color .18s ease, background-color .18s ease;
 }
-.vp-doc li.nj-task-item .nj-task-checkbox:hover {
+.vp-doc li.nj-task-item .nj-task-checkbox::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 2px;
+  top: 2px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,.22);
+  transform: none;
+  transition: transform .18s ease;
+}
+.vp-doc li.nj-task-item .nj-task-checkbox:checked {
+  background: var(--vp-c-brand-1);
   border-color: var(--vp-c-brand-1);
-  box-shadow: 0 0 0 3px var(--vp-c-brand-soft);
+}
+.vp-doc li.nj-task-item .nj-task-checkbox:checked::after {
+  transform: translateX(20px);
+  border: none;
 }
 .vp-doc li.nj-task-item .nj-task-checkbox:focus-visible {
   outline: 3px solid var(--vp-c-brand-1);
   outline-offset: 3px;
 }
-.vp-doc li.nj-task-item .nj-task-checkbox:checked {
-  background: #187b5a;
-  border-color: #187b5a;
+.vp-doc li.nj-task-item .nj-task-state::after {
+  content: '未完成';
+  display: inline-block;
+  margin-right: 8px;
+  color: var(--vp-c-text-3);
+  font-size: 11px;
+  font-weight: 600;
 }
-.vp-doc li.nj-task-item .nj-task-checkbox:checked::after {
-  content: '';
-  position: absolute;
-  top: 3px;
-  left: 6px;
-  width: 5px;
-  height: 10px;
-  border: solid white;
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
+.vp-doc li.nj-task-item .nj-task-checkbox:checked + .nj-task-state::after {
+  content: '已完成';
+  color: var(--vp-c-brand-1);
 }
 @media (max-width: 540px) {
-  .vp-doc li.nj-task-item { padding-left: 31px; }
+  .vp-doc li.nj-task-item { padding-left: 56px; }
   .vp-doc li.nj-task-item + li.nj-task-item { margin-top: 12px; }
 }
-
+@media(prefers-reduced-motion: reduce) {
+  .vp-doc li.nj-task-item .nj-task-checkbox,
+  .vp-doc li.nj-task-item .nj-task-checkbox::after { transition: none; }
+}
 
 /* Newcomer-first IA: three choices and daily tools before the complete catalog. */
 .nj-choice,.nj-quick { margin: 26px 0; }

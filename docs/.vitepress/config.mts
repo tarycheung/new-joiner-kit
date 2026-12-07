@@ -9,7 +9,7 @@ export default defineConfig({
   lastUpdated: false,
   markdown: {
     // Render standard Markdown task markers (- [ ] / - [x]) as accessible,
-    // native checkboxes. VitePress does not transform these by default.
+    // pill-style native checkboxes with text status. VitePress does not transform these by default.
     config(md) {
       md.core.ruler.after('inline', 'new-joiner-task-lists', (state) => {
         const tokens = state.tokens
@@ -29,9 +29,12 @@ export default defineConfig({
 
           firstText.content = firstText.content.slice(marker[0].length)
           const input = new state.Token('html_inline', '', 0)
+          const htmlEntities: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
+          const taskLabel = firstText.content.trim().slice(0, 100).replace(/[&<>"']/g, (char) => htmlEntities[char] || char)
           input.content =
-            '<input type="checkbox" class="nj-task-checkbox" aria-label="標記此項已完成"' +
-            (marker[1].toLowerCase() === 'x' ? ' checked' : '') + '>'
+            '<input type="checkbox" role="switch" class="nj-task-checkbox" aria-label="任務完成狀態：' + (taskLabel || '此項任務') + '"' +
+            (marker[1].toLowerCase() === 'x' ? ' checked' : '') +
+            '><span class="nj-task-state" aria-hidden="true"></span>'
           inline.children?.unshift(input)
           tokens[i].attrJoin('class', 'nj-task-item')
         }
