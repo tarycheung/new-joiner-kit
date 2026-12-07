@@ -58,9 +58,9 @@ export default defineConfig({
         { text: '卷五｜投資相連長期保險模擬練習', link: '/iiqe-paper5' }
       ] },
       { text: '常用工具', items: [
-        { text: '保費計算及付款指引', link: '/policy-management' },
-        { text: '最新產品優惠', link: '/promotions' },
-        { text: '智能銷售工作台', link: '/sales-toolkit' },
+        { text: '保單管理', link: '/policy-management' },
+        { text: '產品優惠', link: '/promotions' },
+        { text: '銷售工作台', link: '/sales-toolkit' },
         { text: '常見問題', link: '/faq' },
         { text: '內部資料', link: '/internal' }
       ] }
@@ -129,12 +129,12 @@ export default defineConfig({
             ]
           },
           {
-            text: '05｜常用業務工具',
+            text: '05｜常用工具',
             collapsed: true,
             items: [
-              { text: '保單管理｜保費計算及付款指引', link: '/policy-management' },
-              { text: '最新產品優惠（官方公開）', link: '/promotions' },
-              { text: '智能銷售工作台', link: '/sales-toolkit' }
+              { text: '保單管理', link: '/policy-management' },
+              { text: '產品優惠', link: '/promotions' },
+              { text: '銷售工作台', link: '/sales-toolkit' }
             ]
           }
         ]
