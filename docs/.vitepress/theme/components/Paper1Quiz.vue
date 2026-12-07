@@ -4,7 +4,8 @@ import QuestionBankView from './QuestionBankView.vue'
 import { practiceQuestions as originalQuestions, chapterNames, type PracticeQuestion } from '../data/paper1-questions'
 
 type Mode = 'full' | 'quick' | 'chapter'
-const props = defineProps<{ companyBank?: { edition: string; questions: PracticeQuestion[] } }>()
+const props = defineProps<{ companyBank?: { edition: string; questions: PracticeQuestion[] }; track?: 'core' | 'full' | 'blind' }>()
+const isBlind = props.track === 'blind'
 const practiceQuestions = props.companyBank?.questions ?? originalQuestions
 const isCompanyBank = Boolean(props.companyBank)
 const companyCount = practiceQuestions.filter(q => q.source === 'company').length
@@ -21,8 +22,9 @@ const index = ref(0)
 const deadline = ref(0)
 const remaining = ref(0)
 const reviewWrongOnly = ref(false)
-const storageKey = props.companyBank
-  ? `new-joiner-paper1-company-${props.companyBank.edition}`
+const storageKey = props.track === 'core' ? 'new-joiner-paper1-core300-v1'
+  : props.track === 'blind' ? 'new-joiner-paper1-blind75-v1'
+  : props.companyBank ? `new-joiner-paper1-company-${props.companyBank.edition}`
   : 'new-joiner-paper1-mock-v1'
 let timer: ReturnType<typeof setInterval> | undefined
 
@@ -156,7 +158,7 @@ onMounted(() => {
     let item = window.localStorage.getItem(storageKey)
     // Migrate the earlier original-only mock into the unified session ONLY when no
     // existing company session is present. Preserve both old storage records.
-    const legacyOriginal = !item && isCompanyBank && originalCount > 0
+    const legacyOriginal = !item && isCompanyBank && props.track !== 'core' && props.track !== 'blind' && originalCount > 0
       ? window.localStorage.getItem('new-joiner-paper1-mock-v1')
       : null
     if (!item && legacyOriginal) item = legacyOriginal
@@ -189,16 +191,17 @@ onUnmounted(stopTimer)
 </script>
 
 <template>
-  <QuestionBankView :questions="practiceQuestions" :chapters="chapterNames" :in-exam="active && !finished" :storage-key="storageKey">
+  <QuestionBankView :questions="practiceQuestions" :chapters="chapterNames" :in-exam="(active && !finished) || isBlind" :initial-mode="props.track === 'core' ? 'study' : 'exam'" :storage-key="storageKey">
   <div class="paper1-wrap">
     <div v-if="!active" class="paper1-setup">
       <div class="paper1-intro">
         <span class="paper1-kicker">IIQE · PAPER I</span>
-        <h2>保險原理及實務｜線上模擬練習</h2>
-        <p v-if="isCompanyBank">公司精選 {{ companyCount }} 題＋本站原創 {{ originalCount }} 題，共 <strong>{{ practiceQuestions.length }} 題</strong>，七章混合抽題。每題標示來源；答案於交卷後顯示。</p>
+        <h2>{{ isBlind ? "75 題盲測模擬" : props.track === "core" ? "核心 300 題｜基礎練習" : "保險原理及實務｜線上模擬練習" }}</h2>
+        <p v-if="isBlind">從核心 300 題以外的 <strong>{{ practiceQuestions.length }}</strong> 題中，按七章配比隨機抽取 75 題，限時 120 分鐘；交卷前不顯示答案。</p>
+        <p v-else-if="isCompanyBank">公司題 {{ companyCount }} 題＋本站原創 {{ originalCount }} 題，共 <strong>{{ practiceQuestions.length }}</strong> 題。可按章練習，查看來源與答案解析。</p>
         <p v-else>按七章主題練習，支援計時、選項作答、自動評分、錯題回顧。題庫共 <strong>{{ practiceQuestions.length }} 題</strong>原創練習。全卷模擬按章隨機抽題。</p>
       </div>
-      <div class="paper1-modes">
+      <div v-if="!isBlind" class="paper1-modes">
         <label :class="{ picked: mode === 'full' }"><input v-model="mode" type="radio" value="full"><strong>全卷模擬</strong><small>75 題 · 120 分鐘</small></label>
         <label :class="{ picked: mode === 'quick' }"><input v-model="mode" type="radio" value="quick"><strong>快速練習</strong><small>15 題 · 25 分鐘</small></label>
         <label :class="{ picked: mode === 'chapter' }"><input v-model="mode" type="radio" value="chapter"><strong>按章練習</strong><small>{{ isCompanyBank ? '20 題 · 按章抽題' : '10–26 題 · 按題量計時' }}</small></label>
@@ -214,7 +217,7 @@ onUnmounted(stopTimer)
         <div><strong>120 分鐘</strong><span>正式考試時間</span></div>
         <div><strong>70%</strong><span>正式合格標準</span></div>
       </div>
-      <button class="paper1-main-btn" type="button" @click="start">開始 {{ mode === 'full' ? '全卷模擬練習' : '練習' }}</button>
+      <button class="paper1-main-btn" type="button" @click="start">開始 {{ isBlind ? "75 題盲測" : mode === 'full' ? "全卷模擬練習" : "練習" }}</button>
       <p class="paper1-small">答題進度只保存在本機瀏覽器；中途關閉再開啟可恢復，計時不會暫停。答案於交卷後顯示。</p>
     </div>
 

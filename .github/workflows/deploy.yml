@@ -25,6 +25,7 @@ jobs:
         run: |
           node scripts/test_paper1_curated.mjs
           node scripts/test_paper1_merged.mjs
+          node scripts/test_paper1_tracks.mjs
           node scripts/test_iiqe_intros.mjs
       - run: npm run docs:build
       - name: Ensure current combo calculator replaces build output

@@ -2,8 +2,8 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import type { PracticeQuestion } from '../data/paper1-questions'
 
-const props = defineProps<{ questions: PracticeQuestion[]; chapters: string[]; inExam: boolean; storageKey?: string }>()
-const mode = ref<'exam' | 'study'>('exam')
+const props = defineProps<{ questions: PracticeQuestion[]; chapters: string[]; inExam: boolean; storageKey?: string; initialMode?: 'exam' | 'study' }>()
+const mode = ref<'exam' | 'study'>(props.initialMode || 'exam')
 const selectedChapters = ref<number[]>(props.chapters.map((_, i) => i + 1))
 const random = ref(true)
 const amount = ref<number | 'all'>(20)
