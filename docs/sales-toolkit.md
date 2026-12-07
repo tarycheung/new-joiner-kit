@@ -22,6 +22,12 @@ import SalesToolkit from './.vitepress/theme/components/SalesToolkit.vue'
 
 優惠資訊未獲確認或活動已結束時，JPG 輸出會暫停。符合條件時可預覽、儲存或下載圖片。
 
+### 計劃書宣傳圖生成器（V1.7.2 公開測試）
+
+<a href="/tools/proposal-generator/" target="_self">開啟 GS／宏摯家傳承計劃書宣傳圖生成器</a>
+
+支援已核對的匿名預設方案、手動輸入關鍵年度利益及完整提款現金流、自訂保費優惠、年化 IRR、圖表及 JPG。僅供學習試算；對客使用須核對正式建議書、優惠條款及公司宣傳審核。不支援上傳 PDF。
+
 ### 最新產品優惠
 
 [查看最新產品優惠及官方推廣條款](/promotions)
