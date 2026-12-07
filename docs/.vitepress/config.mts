@@ -134,7 +134,7 @@ export default defineConfig({
             items: [
               { text: '保單管理', link: '/policy-management' },
               { text: '產品優惠', link: '/promotions' },
-              { text: '智能銷售工作台', link: '/sales-toolkit' }
+              { text: '銷售工作台', link: '/sales-toolkit' }
             ]
           }
         ]
