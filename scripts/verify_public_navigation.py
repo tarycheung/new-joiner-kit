@@ -47,8 +47,8 @@ for title, route in [
     ("產品優惠", "/promotions"),
     ("銷售工作台", "/sales-toolkit"),
 ]:
-    expression = r"text:\\s*'" + re.escape(title) + r"',\\s*link:\\s*'" + re.escape(route) + r"'"
-    assert len(re.findall(expression, config)) == 2, f"Tool title must match in top nav and sidebar: {title}"
+    item = f"{{ text: '{title}', link: '{route}' }}"
+    assert config.count(item) == 2, f"Tool title must match in top nav and sidebar: {title}"
 for retired in ("保單管理｜保費計算及付款指引", "最新產品優惠（官方公開）", "智能銷售工作台", "05｜常用業務工具"):
     assert retired not in config, f"Outdated long navigation label remains: {retired}"
 
