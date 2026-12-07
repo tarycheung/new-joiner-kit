@@ -33,9 +33,34 @@ export function calculate(rows,{premium,term,d1,d2,withdrawals=null}){
 // Classify by the entire withdrawal scenario, not only the summary year's cash flow.
 export function proposalFilename(state,extension='jpg'){
  const prefix=state.plan.product==='宏摯家傳承保險計劃'?'GSH':'GS';
- const stem=[prefix,state.plan.currency,state.plan.premium,'Y'+state.last.year].join('-')+(state.growth?'':'-提款');
+ const stem=[prefix,state.plan.currency,state.plan.premium,'Y'+state.last.year].join('-')+(state.growth?'':'-提款')+(state.plan.estimated?'-試算':'');
  return stem+(extension==='csv'?'-audit.csv':'.jpg');
 }
 
 // Prefer no withdrawals whenever that illustrated scenario exists.
 export function defaultProposalVariant(variants){return Object.hasOwn(variants,'growth')?'growth':Object.keys(variants)[0]}
+
+ // Only these seven full original GS illustrations are permitted as ratio bases.
+export function buildGSPlan(masters,{premium,age,gender}){
+ if(!Number.isSafeInteger(premium)||premium<5000||premium>1000000)throw Error('年繳保費須為5,000至1,000,000美元的整數');
+ if(!Number.isInteger(age)||age<0||age>65||!['男','女'].includes(gender))throw Error('通用試算暫限投保年齡0至65歲');
+ const sorted=[...masters].sort((a,b)=>a.premium-b.premium);
+ if(sorted.length!==7||sorted.map(p=>p.premium).join(',')!=='5000,10000,15000,20000,30000,50000,100000')throw Error('GS母版資料庫不完整');
+ const base=sorted.reduce((a,b)=>Math.abs(b.premium-premium)<=Math.abs(a.premium-premium)?b:a);
+ const estimated=premium!==base.premium,extrapolated=premium>sorted.at(-1).premium,ratio=premium/base.premium,max=120-age;
+ const variants={};
+ for(const key of ['growth','cashflow']){
+  const rows=parseRows(base.variants[key]);if(rows.length!==120)throw Error('GS母版年度不完整');
+  variants[key]=rows.slice(0,max).map(r=>{
+   if(!estimated)return [r.year,r.withdraw,r.guaranteed,r.bonus,r.total].join('\t');
+   const total=Math.round(r.total*ratio),guaranteed=Math.round(r.guaranteed*ratio),withdraw=key==='cashflow'&&r.year>=6&&r.year<=25?Math.round(premium*0.3*100)/100:0;
+   return [r.year,withdraw,guaranteed,total-guaranteed,total].join('\t');
+  }).join('\n');
+ }
+ return {...base,id:'gs-universal',age,gender,premium,variants,universal:true,estimated,extrapolated,basePremium:base.premium,ratio,ageAdjusted:age!==0||gender!=='男'};
+}
+export function gsSourceLabel(p){
+ if(!p.universal)return '';
+ const type=p.extrapolated?'比例外推試算':p.estimated?'比例試算':'原版母版數據';
+ return type+'｜基準 USD '+p.basePremium.toLocaleString('en-US')+'｜0歲男性母版'+(p.ageAdjusted?'；年齡及性別按設定換算':'')+(p.extrapolated?'；超出完整母版驗證範圍':'');
+}

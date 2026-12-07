@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {buildGSPlan,gsSourceLabel,parseRows,calculate,proposalFilename} from '../docs/public/tools/proposal-generator/proposal-engine.mjs'
+const {items}=JSON.parse(readFileSync('docs/public/tools/proposal-generator/gs-masters.json','utf8'))
+const hashes={"5000":[477264939,514586739],"10000":[44713882,559362467],"15000":[555215546,470471022],"20000":[755462500,612179075],"30000":[803059753,180600368],"50000":[944296692,768786925],"100000":[292741435,850229058]}
+assert.equal(items.length,7)
+for(const p of items)for(const [i,k] of ['growth','cashflow'].entries()){
+ const rows=parseRows(p.variants[k]);assert.equal(rows.length,120)
+ assert.equal(rows.flatMap(r=>[r.year,r.withdraw,r.guaranteed,r.bonus,r.total]).reduce((h,v)=>(h*131+v)%1000000007,0),hashes[p.premium][i])
+ const q=buildGSPlan(items,{premium:p.premium,age:0,gender:'男'});assert.equal(q.variants[k],p.variants[k]);assert.equal(q.estimated,false)
+ const older=buildGSPlan(items,{premium:p.premium,age:65,gender:'女'});assert.equal(parseRows(older.variants[k]).length,55);assert.deepEqual(parseRows(older.variants[k]),rows.slice(0,55))
+}
+for(const [premium,base] of [[8000,10000],[25000,30000],[40000,50000],[60000,50000],[80000,100000],[500000,100000],[1000000,100000]]){
+ const p=buildGSPlan(items,{premium,age:40,gender:'女'});assert.equal(p.basePremium,base);assert.equal(p.estimated,true);assert.equal(p.extrapolated,premium>100000)
+ const rows=parseRows(p.variants.cashflow);assert.equal(rows.length,80)
+ assert.equal(rows[24].total,Math.round(parseRows(items.find(x=>x.premium===base).variants.cashflow)[24].total*premium/base))
+ assert.equal(rows[5].withdraw,premium*.3);assert.equal(rows[25].withdraw,0)
+ const result=calculate(rows,{premium,term:5,d1:8,d2:6});assert.equal(result.rows[24].cumulative,premium*6)
+ assert.match(proposalFilename({plan:p,growth:false,last:result.rows[24]}),/-提款-試算\.jpg$/)
+ assert.match(gsSourceLabel(p),/比例/)
+}
+for(const invalid of [4999,1000001,1.5,NaN])assert.throws(()=>buildGSPlan(items,{premium:invalid,age:40,gender:'女'}))
+assert.throws(()=>buildGSPlan(items,{premium:50000,age:66,gender:'女'}))
+console.log('PASS: 1680 original rows, exact-match, nearest master, age limits, cashflows, extrapolation labels and filenames')
