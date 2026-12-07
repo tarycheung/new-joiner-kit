@@ -22,3 +22,9 @@ for(const [premium,base] of [[8000,10000],[25000,30000],[40000,50000],[60000,500
 for(const invalid of [4999,1000001,1.5,NaN])assert.throws(()=>buildGSPlan(items,{premium:invalid,age:40,gender:'女'}))
 assert.throws(()=>buildGSPlan(items,{premium:50000,age:66,gender:'女'}))
 console.log('PASS: 1680 original rows, exact-match, nearest master, age limits, cashflows, extrapolation labels and filenames')
+
+const appSource=readFileSync('docs/public/tools/proposal-generator/app.mjs','utf8')
+assert.equal((appSource.match(/option\(\$\('preset'\),/g)||[]).length,1)
+assert.ok(appSource.includes("option($('preset'),'gs-universal'"))
+assert.ok(readFileSync('docs/public/tools/proposal-generator/index.html','utf8').includes('<select id="manualProduct"><option>宏摯傳承保險計劃</option><option>宏摯家傳承保險計劃</option>'))
+console.log('PASS: GS-only preset entry, GSH retained in manual mode')

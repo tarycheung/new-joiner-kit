@@ -125,7 +125,6 @@ try{
  registry=(await response.json()).items;gsMasters=(await masterResponse.json()).items;
  buildGSPlan(gsMasters,{premium:50000,age:40,gender:'女'});
  option($('preset'),'gs-universal','宏摯傳承 GS · 通用預設／比例試算');
- for(const p of registry.filter(p=>p.product==='宏摯家傳承保險計劃'))option($('preset'),p.id,p.product+' · '+p.age+'歲'+p.gender+'性 · '+p.currency+' '+money(p.premium)+' × '+p.term+'年');
  for(const p of gsMasters){const b=document.createElement('button');b.type='button';b.textContent=money(p.premium);b.onclick=()=>{$('gsAmount').value=p.premium;updateGS()};$('gsAmounts').append(b)}
  if(mode==='preset'){$('preset').value='gs-universal';selectPreset()}
 }catch(e){fail(e)}

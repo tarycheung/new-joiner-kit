@@ -15,7 +15,7 @@ const icons={calculator:'M5 3h14v18H5z M8 7h8 M8 11h1 M12 11h1 M16 11h1 M8 15h1 
 <div v-if="section==='tools'" class="sw-tools">
  <a class="sw-card sw-feature" href="/tools/proposal-generator/" target="_self">
   <div class="sw-top"><span class="sw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18 M7 17v-5 M12 17V8 M17 17V4"/></svg></span><span class="sw-status">公開測試</span></div>
-  <h3>計劃書宣傳圖生成器</h3><p>宏摯傳承及宏摯家傳承。選擇已核對的預設方案，或手動輸入關鍵年度利益數據。</p>
+  <h3>計劃書宣傳圖生成器</h3><p>宏摯傳承 GS 通用預設及比例試算，或手動輸入關鍵年度利益數據（支援宏摯傳承及宏摯家傳承）。</p>
   <div class="sw-tags"><span>提款／不提款</span><span>自動匹配保費優惠</span><span>IRR及財富增長圖表</span><span>高清 JPG</span></div>
   <span class="sw-action">開啟生成器 <span aria-hidden="true">→</span></span>
  </a>
