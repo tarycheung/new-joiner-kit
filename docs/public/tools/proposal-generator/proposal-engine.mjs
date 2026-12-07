@@ -40,12 +40,12 @@ export function proposalFilename(state,extension='jpg'){
 // Prefer no withdrawals whenever that illustrated scenario exists.
 export function defaultProposalVariant(variants){return Object.hasOwn(variants,'growth')?'growth':Object.keys(variants)[0]}
 
- // Only these seven full original GS illustrations are permitted as ratio bases.
+ // Only these eight full original GS illustrations are permitted as ratio bases.
 export function buildGSPlan(masters,{premium,age,gender}){
  if(!Number.isSafeInteger(premium)||premium<5000||premium>1000000)throw Error('年繳保費須為5,000至1,000,000美元的整數');
  if(!Number.isInteger(age)||age<0||age>65||!['男','女'].includes(gender))throw Error('通用試算暫限投保年齡0至65歲');
  const sorted=[...masters].sort((a,b)=>a.premium-b.premium);
- if(sorted.length!==7||sorted.map(p=>p.premium).join(',')!=='5000,10000,15000,20000,30000,50000,100000')throw Error('GS母版資料庫不完整');
+ if(sorted.length!==8||sorted.map(p=>p.premium).join(',')!=='5000,10000,15000,20000,30000,50000,100000,500000')throw Error('GS母版資料庫不完整');
  const base=sorted.reduce((a,b)=>Math.abs(b.premium-premium)<=Math.abs(a.premium-premium)?b:a);
  const estimated=premium!==base.premium,extrapolated=premium>sorted.at(-1).premium,ratio=premium/base.premium,max=120-age;
  const variants={};

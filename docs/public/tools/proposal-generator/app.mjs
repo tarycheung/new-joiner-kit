@@ -1,4 +1,4 @@
-import {parseRows,calculate,proposalFilename,defaultProposalVariant,buildGSPlan,gsSourceLabel} from './proposal-engine.mjs?v=1.8';
+import {parseRows,calculate,proposalFilename,defaultProposalVariant,buildGSPlan,gsSourceLabel} from './proposal-engine.mjs?v=1.8.2';
 const $=id=>document.getElementById(id);let plan=null,mode='preset',state=null,revision=0,registry=[],gsMasters=[],layoutGrowth=null;
 const money=n=>n.toLocaleString('en-US',{maximumFractionDigits:2}),wan=n=>(n/10000).toLocaleString('en-US',{maximumFractionDigits:2}),percent=n=>n===null?'—':(100*n).toFixed(2)+'%',multiple=n=>n===null?'—':n.toFixed(2);
 function option(select,value,label,disabled=false){const o=new Option(label,value);o.disabled=disabled;select.add(o)}
@@ -120,7 +120,7 @@ $('preset').onchange=selectPreset;
 $('variant').addEventListener('change',refresh);for(const id of ['d1','d2','theme','years','finalYear','display','showChart'])$(id).addEventListener('input',refresh);$('refresh').onclick=refresh;$('jpg').onclick=()=>{if(automaticOfferMode()&&plan)refresh();if(state)openJpgPreview($('canvas'),proposalFilename(state))};
 $('csv').onclick=()=>{if(automaticOfferMode()&&plan)refresh();if(!state)return;const text=(state.growth?'year,guaranteed,non_guaranteed,total,multiple,irr,source,base_premium,ratio,age,gender\n':'year,withdraw,guaranteed,non_guaranteed,total,cumulative,combined,multiple,irr,source,base_premium,ratio,age,gender\n')+(mode==='manual'&&!state.growth?Array.from({length:Math.max(...state.result.rows.map(r=>r.year),...Object.keys(state.withdrawals).map(Number))},(_,i)=>state.result.rows.find(r=>r.year===i+1)||{year:i+1,withdraw:state.withdrawals[i+1]||0,guaranteed:'',bonus:'',total:'',cumulative:Object.entries(state.withdrawals).filter(([y])=>+y<=i+1).reduce((a,[y,v])=>a+v,0),combined:'',multiple:null,irr:null}):state.result.rows).map(r=>(state.growth?[r.year,r.guaranteed,r.bonus,r.total,r.multiple??'',r.irr??'']:[r.year,r.withdraw,r.guaranteed,r.bonus,r.total,r.cumulative,r.combined,r.multiple??'',r.irr??'']).concat([state.plan.extrapolated?'extrapolated':state.plan.estimated?'scaled':state.plan.universal?'original_master':mode==='manual'?'manual':'original',state.plan.basePremium??'',state.plan.ratio??'',state.plan.age,state.plan.gender]).join(',')).join('\n');const u=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=proposalFilename(state,'csv');a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 try{
- const [response,masterResponse]=await Promise.all([fetch('./proposal-presets.json'),fetch('./gs-masters.json?v=1.8')]);
+ const [response,masterResponse]=await Promise.all([fetch('./proposal-presets.json'),fetch('./gs-masters.json?v=1.8.2')]);
  if(!response.ok||!masterResponse.ok)throw Error('預設方案未能載入');
  registry=(await response.json()).items;gsMasters=(await masterResponse.json()).items;
  buildGSPlan(gsMasters,{premium:50000,age:40,gender:'女'});
