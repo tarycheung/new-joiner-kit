@@ -20,6 +20,8 @@ jobs:
         run: node scripts/test_premium_exchange.mjs
       - name: Verify asynchronously rendered official rate table and embedded frame
         run: node scripts/test_wait_official_rate.mjs
+      - name: Validate Manulife official language sources and confirmed backup publication
+        run: node scripts/test_premium_rate_sources.mjs
       - name: Verify Paper I and III introductions match question banks
         run: node scripts/test_iiqe_intros.mjs
       - name: Validate learner backup exports and safe restore
