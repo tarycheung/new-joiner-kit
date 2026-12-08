@@ -5,7 +5,7 @@ const read=p=>readFileSync(p,'utf8')
 const context={};runInNewContext(read('docs/public/data/offer-rates.js'),context)
 const {lookupBase,D,hkDate}=context.NJ_OFFER_RATES
 for(const id of ['gs','family'])for(const [amount,d1,d2] of D[id].rates[5]){
- const o=lookupBase(id,'USD',5,amount,'2026-12-07')
+ const o=lookupBase(id,'USD',5,amount,'2026-12-08')
  assert.equal(o.status,'matched');assert.equal(o.d1,d1);assert.equal(o.d2,d2)
 }
 assert.equal(lookupBase('gs','USD',5,4999,'2026-12-07').status,'below')
