@@ -375,3 +375,81 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 @media (max-width: 540px) {
   .vp-doc .nj-eyebrow { font-size: 11px; letter-spacing: .09em; }
 }
+
+/* IIQE 卷一／三／五：答案及解析統一折疊，窄屏文字可完整換行。 */
+.vp-doc details.nj-answer-details {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 10px 0 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+}
+.vp-doc details.nj-answer-details[open] { border-color: var(--vp-c-brand-1); }
+.vp-doc details.nj-answer-details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  min-height: 44px;
+  margin: 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 650;
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-bg-soft);
+  overflow-wrap: anywhere;
+}
+.vp-doc details.nj-answer-details > summary::-webkit-details-marker { display: none; }
+.vp-doc details.nj-answer-details > summary::marker { content: ''; }
+.vp-doc details.nj-answer-details > summary:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: -3px;
+  border-radius: 9px;
+}
+.vp-doc details.nj-answer-details .nj-answer-chevron {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform .15s ease;
+}
+.vp-doc details.nj-answer-details[open] .nj-answer-chevron { transform: rotate(225deg); }
+.vp-doc details.nj-answer-details .nj-answer-body {
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--vp-c-divider);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.vp-doc details.nj-answer-details .nj-answer-body > strong { color: var(--vp-c-brand-1); }
+.vp-doc details.nj-answer-details .nj-answer-body p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+.vp-doc details.nj-answer-details .nj-answer-body small {
+  display: block;
+  margin-top: 8px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .vp-doc details.nj-answer-details { border-radius: 9px; }
+  .vp-doc details.nj-answer-details > summary { padding: 12px; gap: 8px; }
+  .vp-doc details.nj-answer-details .nj-answer-body { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vp-doc details.nj-answer-details .nj-answer-chevron { transition: none; }
+}
