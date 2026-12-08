@@ -49,6 +49,6 @@ try {
   assert.equal(edited.sourceNumber,48)
   assert.ok(edited.explanation.includes('債權人身故'))
   assert.ok(edited.explanation.endsWith('。'))
-  assert.ok(!/[\\u3400-\\u9fff] +[\\u3400-\\u9fff]/u.test(edited.explanation))
+  assert.ok(!/[\u3400-\u9fff] +[\u3400-\u9fff]/u.test(edited.explanation))
   console.log('PASS: explanations display without extra clicks; OCR spaces, sentence endings and proofread Paper 3 item verified.')
 } finally { rmSync(dir,{recursive:true,force:true}) }
