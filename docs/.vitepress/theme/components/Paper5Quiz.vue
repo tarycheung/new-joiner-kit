@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import QuestionBankView from './QuestionBankView.vue'
+import { formatExplanation } from '../data/format-explanation'
 import { practiceQuestions as originalQuestions, chapterNames as originalChapterNames, type PracticeQuestion } from '../data/paper5-questions'
 
 type Mode = 'full' | 'quick' | 'chapter'
@@ -261,16 +262,13 @@ onUnmounted(stopTimer)
             <span class="paper5-letter">{{ String.fromCharCode(65+c) }}</span><span>{{ choice }}</span>
           </button>
         </div>
-        <details v-if="finished" :key="'answer-' + current.id" class="paper5-explain nj-answer-details">
-          <summary><span>查看正確答案與解析</span><span class="nj-answer-chevron" aria-hidden="true"></span></summary>
-          <div class="nj-answer-body">
-              <strong>正確答案：{{ String.fromCharCode(65 + current.answer) }}</strong>
-              <p v-if="current.reviewNeeded"><strong>解析待補／待核實：</strong>來源僅提供參考答案，未附足夠的解題理由；請對照最新官方研習資料。此題的正答亦未經本站逐題獨立核實。</p>
-              <p v-else>{{ current.explanation || '本題暫無詳細解析，請以最新官方教材核對。' }}</p>
-              <small v-if="current.referenceUrl">本站整理解析 · 參考 <a :href="current.referenceUrl" target="_blank" rel="noopener noreferrer">PEAK 研習資料第 {{ current.referenceSection }} 節</a>（並非官方試題解答）</small>
-              <small v-if="current.pageNumber">來源 PDF 第 {{ current.pageNumber }} 頁 · 第 {{ current.sourceNumber }} 題</small>
-          </div>
-        </details>
+        <div v-if="finished" class="paper5-explain nj-answer-content">
+          <strong>正確答案：{{ String.fromCharCode(65 + current.answer) }}</strong>
+          <p v-if="current.reviewNeeded"><strong>解析待補／待核實：</strong>來源僅提供參考答案，未附足夠的解題理由；請對照最新官方研習資料。此題的正答亦未經本站逐題獨立核實。</p>
+          <p v-else class="nj-answer-text">{{ formatExplanation(current.explanation) }}</p>
+          <small v-if="current.referenceUrl">本站整理解析 · 參考 <a :href="current.referenceUrl" target="_blank" rel="noopener noreferrer">PEAK 研習資料第 {{ current.referenceSection }} 節</a>（並非官方試題解答）</small>
+          <small v-if="current.pageNumber">來源 PDF 第 {{ current.pageNumber }} 頁 · 第 {{ current.sourceNumber }} 題</small>
+        </div>
       </div>
       <div class="paper5-controls">
         <button type="button" class="paper5-light-btn" :disabled="index === 0" @click="move(-1)">上一題</button>
@@ -292,7 +290,7 @@ onUnmounted(stopTimer)
 .paper5-wrap{margin:20px 0 34px;border:1px solid var(--vp-c-divider);border-radius:16px;background:var(--vp-c-bg);overflow:hidden;color:var(--vp-c-text-1)}
 .paper5-setup,.paper5-exam{padding:26px}
 .paper5-intro{background:var(--vp-c-bg-soft);margin:-26px -26px 24px;padding:25px 26px;border-bottom:1px solid var(--vp-c-divider)}
-.paper5-question h3,.paper5-explain p{white-space:pre-line}
+.paper5-question h3{white-space:pre-line}
 .paper5-kicker{display:block;color:var(--vp-c-brand-1);font-weight:750;font-size:11px;letter-spacing:.09em;margin-bottom:6px}
 .paper5-intro h2{border:0;padding:0;margin:0 0 9px;font-size:24px}
 .paper5-intro p,.paper5-result p{margin:0;font-size:14px;color:var(--vp-c-text-2);line-height:1.65}
