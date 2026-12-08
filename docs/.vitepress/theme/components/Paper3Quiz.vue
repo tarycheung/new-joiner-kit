@@ -258,13 +258,16 @@ onUnmounted(stopTimer)
             <span class="paper3-letter">{{ String.fromCharCode(65+c) }}</span><span>{{ choice }}</span>
           </button>
         </div>
-        <div v-if="finished" class="paper3-explain">
-          <strong>正確答案：{{ String.fromCharCode(65 + current.answer) }}</strong>
-          <p v-if="current.reviewNeeded"><strong>解析待補／待核實：</strong>來源僅提供參考答案，未附足夠的解題理由；請對照最新官方研習資料。此題的正答亦未經本站逐題獨立核實。</p>
-          <p v-else>{{ current.explanation }}</p>
-          <small v-if="current.referenceUrl">本站整理解析 · 參考 <a :href="current.referenceUrl" target="_blank" rel="noopener noreferrer">PEAK 研習資料第 {{ current.referenceSection }} 節</a>（並非官方試題解答）</small>
-          <small v-if="current.pageNumber">原始 PDF 第 {{ current.pageNumber }} 頁 · 第 {{ current.sourceNumber }} 題</small>
-        </div>
+        <details v-if="finished" :key="'answer-' + current.id" class="paper3-explain nj-answer-details">
+          <summary><span>查看正確答案與解析</span><span class="nj-answer-chevron" aria-hidden="true"></span></summary>
+          <div class="nj-answer-body">
+              <strong>正確答案：{{ String.fromCharCode(65 + current.answer) }}</strong>
+              <p v-if="current.reviewNeeded"><strong>解析待補／待核實：</strong>來源僅提供參考答案，未附足夠的解題理由；請對照最新官方研習資料。此題的正答亦未經本站逐題獨立核實。</p>
+              <p v-else>{{ current.explanation || '本題暫無詳細解析，請以最新官方教材核對。' }}</p>
+              <small v-if="current.referenceUrl">本站整理解析 · 參考 <a :href="current.referenceUrl" target="_blank" rel="noopener noreferrer">PEAK 研習資料第 {{ current.referenceSection }} 節</a>（並非官方試題解答）</small>
+              <small v-if="current.pageNumber">原始 PDF 第 {{ current.pageNumber }} 頁 · 第 {{ current.sourceNumber }} 題</small>
+          </div>
+        </details>
       </div>
       <div class="paper3-controls">
         <button type="button" class="paper3-light-btn" :disabled="index === 0" @click="move(-1)">上一題</button>
@@ -331,9 +334,8 @@ onUnmounted(stopTimer)
 .paper3-choices button.right{border-color:#2da66a;background:#e3f6ea;color:#145c39}
 .paper3-choices button.wrong{border-color:#e18f87;background:#ffedeb;color:#943c33}
 .paper3-letter{flex:0 0 25px;text-align:center;border:1px solid currentColor;border-radius:6px;font-weight:700}
-.paper3-explain{margin-top:18px;background:var(--vp-c-brand-soft);border-left:3px solid var(--vp-c-brand-1);border-radius:7px;padding:14px}
-.paper3-explain strong{color:var(--vp-c-brand-1)}
-.paper3-explain p{margin:7px 0 0;color:var(--vp-c-text-1);font-size:14px;line-height:1.65}
+.paper3-explain{margin-top:18px;min-width:0}
+
 .paper3-controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:18px}
 .paper3-confirm{margin-top:20px;border:1px solid #c89149;padding:16px;border-radius:10px;background:var(--vp-c-bg-soft)}
 .paper3-confirm p{margin:9px 0;font-size:13px}
