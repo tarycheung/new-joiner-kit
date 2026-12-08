@@ -36,9 +36,19 @@ try {
     bundle:true,platform:'node',format:'esm',logLevel:'warning'})
   const { formatExplanation }=await import(pathToFileURL(out).href)
   assert.equal(formatExplanation('基本風險和投機風險一般情況下不可保；\n有多種風險管理方法，而保險只是其中一種；\n風險定義為不確定性'),
-    '基本風險和投機風險一般情況下不可保； 有多種風險管理方法，而保險只是其中一種； 風險定義為不確定性')
-  assert.equal(formatExplanation('第一段\n跨行\n\n第二段\n跨行'),'第一段 跨行\n\n第二段 跨行')
+    '基本風險和投機風險一般情況下不可保；有多種風險管理方法，而保險只是其中一種；風險定義為不確定性。')
+  assert.equal(formatExplanation('第一段\n跨行\n\n第二段\n跨行'),'第一段跨行。\n\n第二段跨行。')
   assert.equal(formatExplanation('其中包括：\n1他們正在承保\n2所保危險'),'其中包括：\n1他們正在承保\n2所保危險')
-  assert.equal(formatExplanation('中文\r\n換行'),'中文 換行')
-  console.log('PASS: explanation displayed immediately, PDF hard-breaks flow naturally and paragraphs/numbering remain.')
+  assert.equal(formatExplanation('中文\r\n換行'),'中文換行。')
+  assert.equal(formatExplanation('債 務人、生意合夥人、關鍵人物身等\n債主身故不會令債仔的有財務損失，故沒有可保\n權益'),
+    '債務人、生意合夥人、關鍵人物身等債主身故不會令債仔的有財務損失，故沒有可保權益。')
+  const edited=JSON.parse(read('docs/.vitepress/theme/data/company-quiz/paper3-curated.json'))
+    .questions.find(q=>q.id==='10-74')
+  assert.equal(edited.answer,1,'Editorial punctuation changes must never change answer B')
+  assert.equal(edited.pageNumber,10)
+  assert.equal(edited.sourceNumber,48)
+  assert.ok(edited.explanation.includes('債權人身故'))
+  assert.ok(edited.explanation.endsWith('。'))
+  assert.ok(!/[\u3400-\u9fff] +[\u3400-\u9fff]/u.test(edited.explanation))
+  console.log('PASS: explanations display without extra clicks; OCR spaces, sentence endings and proofread Paper 3 item verified.')
 } finally { rmSync(dir,{recursive:true,force:true}) }
