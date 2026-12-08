@@ -2,7 +2,7 @@
 // First cover EVERY company source-textbook page, then add diverse questions with substantive
 // explanations and different examination forms. The 75-question blind exam draws ONLY from
 // the 1,203 questions NOT selected for the core 300.
-import { paper1UnifiedBank, type TaggedQuestion } from './paper1-unified'
+import { paper1UnifiedBank, paper1RankingExplanation, type TaggedQuestion } from './paper1-unified'
 
 export const coreChapterTargets = [25, 55, 90, 30, 20, 55, 25] as const
 const companyTargets = [20, 48, 80, 26, 17, 49, 20] as const
@@ -24,8 +24,8 @@ function dice(a: Set<string>, b: Set<string>): number {
 }
 const all = paper1UnifiedBank.questions
 const qgrams = new Map(all.map(q => [q.id, grams(q.question)]))
-const egrams = new Map(all.map(q => [q.id, grams(q.explanation)]))
-const explanationLengths = new Map(all.map(q => [q.id, normalized(q.explanation).length]))
+const egrams = new Map(all.map(q => [q.id, grams(paper1RankingExplanation(q))]))
+const explanationLengths = new Map(all.map(q => [q.id, normalized(paper1RankingExplanation(q)).length]))
 const substantive = (q: TaggedQuestion): boolean => (explanationLengths.get(q.id) || 0) >= 18
 function quality(q: TaggedQuestion): number {
   const e = explanationLengths.get(q.id) || 0
