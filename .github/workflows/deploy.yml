@@ -22,7 +22,8 @@ jobs:
       - name: Ensure Rollup native binary on Ubuntu runner
         run: |
           if ! node -e "require('rollup')" >/dev/null 2>&1; then
-            npm install --no-save --no-audit --no-fund "@rollup/rollup-linux-x64-gnu@$(node -p "require('rollup/package.json').version")"
+            # Work around the temporarily mismatched latest Rollup/core native releases.
+            npm install --no-save --no-audit --no-fund "rollup@4.70.0" "@rollup/rollup-linux-x64-gnu@4.70.0"
           fi
           node -e "require('rollup')"
 
