@@ -10,7 +10,9 @@ const read = path => readFileSync(path, 'utf8')
 for (const file of ['QuestionBankView','Paper1Quiz','Paper3Quiz','Paper5Quiz']) {
   const vue=read('docs/.vitepress/theme/components/'+file+'.vue')
   assert.ok(vue.includes('import { formatExplanation }'), file+': missing display-only OCR wrap cleanup')
-  assert.ok(vue.includes('formatExplanation(current.explanation)'),file+': original line breaks still being rendered')
+  assert.ok(vue.includes('formatExplanation(current.explanation)') ||
+    (['QuestionBankView','Paper1Quiz'].includes(file) && vue.includes('formatExplanation(displayExplanationForQuestion(current,')),
+    file+': explanation must pass through the existing OCR normalizer')
   assert.ok(vue.includes('class="nj-answer-content"') || vue.includes('nj-answer-content"'),
     file+': full width answer block missing')
   assert.ok(!vue.includes('查看正確答案與解析'),file+': retired click-to-expand interaction still appears')

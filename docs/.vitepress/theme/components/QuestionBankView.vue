@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import type { PracticeQuestion } from '../data/paper1-questions'
 import { formatExplanation } from '../data/format-explanation'
+import { displayExplanationForQuestion } from '../data/paper1-editorial'
 
 const props = defineProps<{ questions: PracticeQuestion[]; chapters: string[]; inExam: boolean; storageKey?: string; initialMode?: 'exam' | 'study' }>()
 const mode = ref<'exam' | 'study' | 'mistakes'>(props.initialMode || 'exam')
@@ -246,7 +247,7 @@ onMounted(() => {
             <div class="nj-answer-content">
               <strong>正確答案：{{ letter(current.answer) }}</strong>
               <p v-if="current.reviewNeeded"><strong>解析待補／待核實：</strong>此題原始來源只提供參考答案，未附可供核對的解題理由；請參考最新官方研習資料。本站尚未逐題驗證此題的正確答案。</p>
-              <p v-else class="nj-answer-text">{{ formatExplanation(current.explanation) }}</p>
+              <p v-else class="nj-answer-text">{{ formatExplanation(displayExplanationForQuestion(current, props.storageKey)) }}</p>
               <small v-if="current.referenceUrl">本站整理解析 · 參考 <a :href="current.referenceUrl" target="_blank" rel="noopener noreferrer">PEAK 研習資料第 {{ current.referenceSection }} 節</a>（並非官方試題解答）</small>
               <small v-if="current.pageNumber">教材第 {{ current.pageNumber }} 頁 <span v-if="current.sourceNumber">· 原題 {{ current.sourceNumber }}</span></small>
             </div>

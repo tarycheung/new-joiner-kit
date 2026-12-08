@@ -1,0 +1,1446 @@
+{
+  "batch": "paper1-core-company-first100-2026-12-08",
+  "source": "paper1-curated.json, identifiers matched to first 100 company questions in computed paper1CoreQuestions order",
+  "scope": "100 company-origin core questions; excludes original-created questions",
+  "total": 100,
+  "languageEdited": 20,
+  "sourceVerified": 0,
+  "notice": "Language edits are editorial drafts; technical/insurance accuracy not yet verified against latest PEAK materials. Never change answer or question stem through this overlay.",
+  "records": [
+    {
+      "position": 1,
+      "id": "4-320",
+      "chapter": 1,
+      "pageNumber": 4,
+      "sourceNumber": 2,
+      "answer": 1,
+      "flags": [
+        "pdf_hard_linebreaks"
+      ],
+      "status": "language_edited_source_verification_pending",
+      "originalExplanation": "基本風險和投機風險一般情況下不可保；\n有多種風險管理方法，而保險只是其中一種；\n風險定義為「與潛在損失有關的不確定性」，另外\n，保險人在使用「風險」一詞時，可能有其他意思\n，其中包括：\n1 他們正在承保或考慮承保的受風險財物或人身；\n2 所保危險（即造成損失的原因或成因）",
+      "editedExplanation": "基本風險和投機風險在一般情況下不可保；保險只是多種風險管理方法之一。\n\n風險是指「與潛在損失有關的不確定性」。保險人在使用「風險」一詞時，也可能指：\n1. 正在承保或考慮承保的受風險財物或人身。\n2. 所保危險，即造成損失的原因或成因。"
+    },
+    {
+      "position": 2,
+      "id": "5-633",
+      "chapter": 1,
+      "pageNumber": 5,
+      "sourceNumber": 12,
+      "answer": 2,
+      "flags": [
+        "pdf_hard_linebreaks"
+      ],
+      "status": "language_edited_source_verification_pending",
+      "originalExplanation": "風險定義為「與潛在損失有關的不確定性」；\n保險人在使用「風險」一詞時，可能有其他意思，\n其中包括：\n1 他們正在承保或考慮承保的受風險財物或人身；\n2 所保危險（即造成損失的原因或成因）",
+      "editedExplanation": "風險是指「與潛在損失有關的不確定性」。保險人在使用「風險」一詞時，也可能指：\n1. 正在承保或考慮承保的受風險財物或人身。\n2. 所保危險，即造成損失的原因或成因。"
+    },
+    {
+      "position": 3,
+      "id": "6-138",
+      "chapter": 1,
+      "pageNumber": 6,
+      "sourceNumber": 17,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation",
+        "suspected_ocr_or_grammar"
+      ],
+      "status": "language_edited_source_verification_pending",
+      "originalExplanation": "基本風險和投機風險一般情況下不可保，而純粹風\n險／純風險和特定風險一般情況下可保；\n財務上及身體上的風險的可保性相對於情緒上的風\n險為高，但並非「任何情形下」都是可保的",
+      "editedExplanation": "基本風險和投機風險在一般情況下不可保；純粹風險及特定風險在一般情況下可以承保。財務風險及人身風險通常較情緒風險容易投保，但不能因此認為它們在任何情況下都可保。"
+    },
+    {
+      "position": 4,
+      "id": "6-1398",
+      "chapter": 1,
+      "pageNumber": 6,
+      "sourceNumber": 24,
+      "answer": 0,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "language_edited_source_verification_pending",
+      "originalExplanation": "「全險」是指除非出事原因屬保障範圍以外，否則\n由任何原因造成的任何損失均屬受保的；造成損失\n的原因正正就是形容不同類型危險／風險所引致的\n損失",
+      "editedExplanation": "「全險」通常指承保由不同原因引致的損失，但仍須遵守保單列明的除外責任。題目中的「風險」是指可能造成損失的危險或原因。"
+    },
+    {
+      "position": 5,
+      "id": "7-138",
+      "chapter": 1,
+      "pageNumber": 7,
+      "sourceNumber": 25,
+      "answer": 0,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation",
+        "suspected_ocr_or_grammar"
+      ],
+      "status": "language_edited_source_verification_pending",
+      "originalExplanation": "基本風險和投機風險一般情況下不可保，而純粹風\n險／純風險和特定風險一般情況下可保；\n保險只是眾多風險管理方法之中的其中一種",
+      "editedExplanation": "基本風險和投機風險在一般情況下不可保，純粹風險及特定風險在一般情況下可保。保險只是眾多風險管理方法中的其中一種。"
+    },
+    {
+      "position": 6,
+      "id": "8-295",
+      "chapter": 1,
+      "pageNumber": 8,
+      "sourceNumber": 34,
+      "answer": 3,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation",
+        "suspected_ocr_or_grammar"
+      ],
+      "status": "language_edited_source_verification_pending",
+      "originalExplanation": "以潛在的財務後果分類的風險可以分為純粹風險及\n投機風險，投機風險主要形容有損失或收益的可能\n性，純綷風險主要形只有損失而沒有收益",
+      "editedExplanation": "按潛在財務後果分類，風險可分為純粹風險及投機風險。投機風險有損失或收益的可能；純粹風險則只有損失的可能，沒有收益的可能。"
+    },
+    {
+      "position": 7,
+      "id": "9-138",
+      "chapter": 1,
+      "pageNumber": 9,
+      "sourceNumber": 40,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation",
+        "suspected_ocr_or_grammar"
+      ],
+      "status": "language_edited_source_verification_pending",
+      "originalExplanation": "以潛在的財務後果分類的風險可以分為純粹風險及\n投機風險，純綷風險主要形只有損失而沒有收益",
+      "editedExplanation": "按潛在財務後果分類，風險可分為純粹風險及投機風險。純粹風險只有損失的可能，沒有收益的可能。"
+    },
+    {
+      "position": 8,
+      "id": "10-700",
+      "chapter": 1,
+      "pageNumber": 10,
+      "sourceNumber": 62,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation",
+        "suspected_ocr_or_grammar"
+      ],
+      "status": "language_edited_source_verification_pending",
+      "originalExplanation": "以影響程度作分類的風險可以是基本風險及特定風\n險，而特定風險是指影響程度是有限的，較為小的",
+      "editedExplanation": "按影響範圍分類，風險可分為基本風險及特定風險。特定風險的影響通常局限於個人或較小範圍，而非廣泛影響整個社會。"
+    },
+    {
+      "position": 9,
+      "id": "11-1263",
+      "chapter": 1,
+      "pageNumber": 11,
+      "sourceNumber": 55,
+      "answer": 3,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "language_edited_source_verification_pending",
+      "originalExplanation": "基本風險發生的原因是超逾一個人或甚至一群人所\n能操控的，受影響的人不計其數，影響到整個社會\n或人類，當中包括饑荒、戰爭、恐怖襲擊、大規模\n洪災和其他天災人禍等。一般情況下不可保，財產\n保單往往會利用除外責任條款豁免承保基本風險",
+      "editedExplanation": "基本風險的成因通常超出個人或群體所能控制的範圍，受影響的人數眾多，甚至涉及整個社會。例如饑荒、戰爭、恐怖襲擊、大規模洪災及其他自然或人為災害。這類風險在一般情況下不可保，財產保單亦可能透過除外責任條款排除相關保障。"
+    },
+    {
+      "position": 10,
+      "id": "12-295",
+      "chapter": 1,
+      "pageNumber": 12,
+      "sourceNumber": 58,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "language_edited_source_verification_pending",
+      "originalExplanation": "基本風險包括饑荒、戰爭、恐怖襲擊、核風險、大\n規模洪災和其他天災人禍等，一般情況下不可保",
+      "editedExplanation": "基本風險包括饑荒、戰爭、恐怖襲擊、核風險、大規模洪災及其他自然或人為災害。這類風險在一般情況下不可保。"
+    },
+    {
+      "position": 11,
+      "id": "13-543",
+      "chapter": 1,
+      "pageNumber": 13,
+      "sourceNumber": 73,
+      "answer": 0,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "language_edited_source_verification_pending",
+      "originalExplanation": "在銀行業及其他非保險金融服務領域，風險管理大\n概是指對投資及其他投機風險的管理；\n就保險公司而言，這可能僅指對純粹風險的管理，\n甚至可把範圍進一步收窄至只對可保風險的管理",
+      "editedExplanation": "在銀行業及其他非保險金融服務領域，風險管理通常包括對投資及其他投機風險的管理。就保險公司而言，風險管理可能較着重純粹風險，甚至收窄至可保風險的管理。"
+    },
+    {
+      "position": 12,
+      "id": "14-295",
+      "chapter": 1,
+      "pageNumber": 14,
+      "sourceNumber": 80,
+      "answer": 0,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation",
+        "suspected_ocr_or_grammar"
+      ],
+      "status": "language_edited_source_verification_pending",
+      "originalExplanation": "作為一個獨立的知識與研究的領域，風險管理三個\n步驟包括：識別、量化及應對那些對某家機構構成\n威脅的風險，不論是純粹風險／純風險還是投機風\n險，當中保險只是風險管理工具其中的一類；\n就保險公司而言，這可能僅指對純粹風險的管理，\n甚至可把範圍進一步收窄至只對可保風險的管理",
+      "editedExplanation": "風險管理作為獨立的研究領域，涉及識別、量化及應對可能威脅機構的各類風險，包括純粹風險和投機風險。保險只是風險管理工具之一。\n\n對保險公司而言，風險管理可能較着重純粹風險，甚至只聚焦於可保風險。"
+    },
+    {
+      "position": 13,
+      "id": "14-543",
+      "chapter": 1,
+      "pageNumber": 14,
+      "sourceNumber": 81,
+      "answer": 3,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "suspected_ocr_or_grammar"
+      ],
+      "status": "language_edited_source_verification_pending",
+      "originalExplanation": "風險並非必然帶來損失，如投機風險；\n保險從業員在使用「風險」一詞時，除其定義外，\n可能有其他意思，所以應用很廣泛；純粹風險/純風\n險和特定風險一般可保，投機風險和基本風險一般\n不可保；風險管理可以描述為管理投機風險（銀行\n業）和純粹風險／純風險（保險公司）",
+      "editedExplanation": "風險不一定造成損失；投機風險也可能帶來收益。保險從業員使用「風險」一詞時，除一般定義外，也可能指不同的保險概念。\n\n純粹風險及特定風險在一般情況下可以承保；投機風險及基本風險在一般情況下不可保。風險管理的範圍亦因行業而異，例如銀行較着重投機風險，保險公司較着重純粹風險。"
+    },
+    {
+      "position": 14,
+      "id": "14-858",
+      "chapter": 1,
+      "pageNumber": 14,
+      "sourceNumber": 83,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "language_edited_source_verification_pending",
+      "originalExplanation": "作為一個獨立的知識與研究的領域，風險管理應對\n那些對某家機構構成威脅的風險，不論是純粹風險\n／純風險還是投機風險；\n在銀行業及其他非保險金融服務領域，風險管理大\n概是指對投資及其他投機風險的管理；\n就保險公司而言，這可能僅指對純粹風險的管理，\n甚至可把範圍進一步收窄至只對可保風險的管理",
+      "editedExplanation": "作為獨立的研究領域，風險管理涵蓋對機構構成威脅的不同風險，包括純粹風險及投機風險。\n\n銀行業及其他非保險金融服務通常較着重投資及其他投機風險；保險公司則可能較着重純粹風險，甚至聚焦於可保風險。"
+    },
+    {
+      "position": 15,
+      "id": "15-340",
+      "chapter": 1,
+      "pageNumber": 15,
+      "sourceNumber": 88,
+      "answer": 1,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "language_edited_source_verification_pending",
+      "originalExplanation": "作為一個獨立的知識與研究的領域，風險管理適用\n於所有的行業，其應對那些對某家機構構成威脅的\n風險，不論是純粹風險／純風險還是投機風險；\n就保險公司而言，這可能僅指對純粹風險的管理，\n甚至可把範圍進一步收窄至只對可保風險的管理；\n當保險公司決定是否作出承保時可能採取不同措施\n，包括要求投保人作出適當的方法預防、減低受保\n物件的損失程度，可稱之為風險管理的一部份",
+      "editedExplanation": "風險管理適用於不同的行業，涵蓋可能威脅機構的純粹風險及投機風險。保險公司通常較着重純粹風險或可保風險。\n\n保險公司在決定承保條件時，可能要求投保人採取預防措施，降低受保財物的損失風險或損失程度，這亦屬風險管理的一部分。"
+    },
+    {
+      "position": 16,
+      "id": "16-1263",
+      "chapter": 1,
+      "pageNumber": 16,
+      "sourceNumber": 100,
+      "answer": 0,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "language_edited_source_verification_pending",
+      "originalExplanation": "作為一個獨立的知識與研究的領域，風險管理（管\n理學的一個分支）應對那些對某家機構構成威脅的\n風險，不論是純粹風險還是投機風險；\n就保險公司而言，這可能僅指對純粹風險的管理，\n甚至可把範圍進一步收窄至只對可保風險的管理；\n保險與風險管理息息相關，不同的風險管理方法中\n，保險是當中一種",
+      "editedExplanation": "風險管理是一個獨立的知識與研究領域，涵蓋可能威脅機構的純粹風險及投機風險。\n\n保險公司通常較着重純粹風險或可保風險，而保險是其眾多風險管理工具之一。"
+    },
+    {
+      "position": 17,
+      "id": "17-1353",
+      "chapter": 1,
+      "pageNumber": 17,
+      "sourceNumber": 109,
+      "answer": 1,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation",
+        "suspected_ocr_or_grammar"
+      ],
+      "status": "language_edited_source_verification_pending",
+      "originalExplanation": "保險人首先進行與風險管理有關的各種調查及勘察\n之後再提出改良風險的要求（即接受投保的條件）\n或／和建議。這樣，火災、意外及其他我們不希望\n發生的事情少了出現了",
+      "editedExplanation": "保險人在承保前可能進行風險調查及勘察，並提出改善風險的要求或建議，例如加強防火及預防意外的措施。這些措施有助減少火災、意外及其他不希望發生的事件。"
+    },
+    {
+      "position": 18,
+      "id": "18-453",
+      "chapter": 1,
+      "pageNumber": 18,
+      "sourceNumber": 112,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "language_edited_source_verification_pending",
+      "originalExplanation": "基本功能是指保險直接帶出來的好處，就是保險人\n提供財務上的補償／金錢上的賠償，即風險轉移機\n制",
+      "editedExplanation": "保險的基本功能，是透過風險轉移機制，在發生受保損失時提供財務補償或金錢賠償。"
+    },
+    {
+      "position": 19,
+      "id": "19-385",
+      "chapter": 1,
+      "pageNumber": 19,
+      "sourceNumber": 120,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "language_edited_source_verification_pending",
+      "originalExplanation": "基本功能是指保險直接帶出來的好處，就是保險人\n提供財務上的補償（如被保險人／商家經歷火災或\n負上法律責任），即風險轉移機制",
+      "editedExplanation": "保險的基本功能，是在發生受保損失時提供財務補償，例如被保險人遭受火災損失或須承擔受保法律責任。這反映保險的風險轉移機制。"
+    },
+    {
+      "position": 20,
+      "id": "20-543",
+      "chapter": 1,
+      "pageNumber": 20,
+      "sourceNumber": 128,
+      "answer": 2,
+      "flags": [
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "language_edited_source_verification_pending",
+      "originalExplanation": "輔助功能是指保險間接帶出來的好處，包括：就業\n、金融服務、損失防範和降低（統稱『損失控制』\n）、儲蓄及投資、經濟增長/發展",
+      "editedExplanation": "保險的輔助功能是指保險間接帶來的好處，包括促進就業、提供金融服務、預防及減少損失（統稱「損失控制」）、鼓勵儲蓄和投資，以及促進經濟增長與發展。"
+    },
+    {
+      "position": 21,
+      "id": "21-143",
+      "chapter": 2,
+      "pageNumber": 21,
+      "sourceNumber": 1,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation",
+        "suspected_ocr_or_grammar"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 22,
+      "id": "21-1176",
+      "chapter": 2,
+      "pageNumber": 21,
+      "sourceNumber": 7,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 23,
+      "id": "22-118",
+      "chapter": 2,
+      "pageNumber": 22,
+      "sourceNumber": 9,
+      "answer": 1,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 24,
+      "id": "22-999",
+      "chapter": 2,
+      "pageNumber": 22,
+      "sourceNumber": 14,
+      "answer": 0,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 25,
+      "id": "23-751",
+      "chapter": 2,
+      "pageNumber": 23,
+      "sourceNumber": 21,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 26,
+      "id": "24-932",
+      "chapter": 2,
+      "pageNumber": 24,
+      "sourceNumber": 30,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 27,
+      "id": "25-1022",
+      "chapter": 2,
+      "pageNumber": 25,
+      "sourceNumber": 39,
+      "answer": 1,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 28,
+      "id": "26-366",
+      "chapter": 2,
+      "pageNumber": 26,
+      "sourceNumber": 43,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 29,
+      "id": "27-593",
+      "chapter": 2,
+      "pageNumber": 27,
+      "sourceNumber": 53,
+      "answer": 0,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 30,
+      "id": "28-1429",
+      "chapter": 2,
+      "pageNumber": 28,
+      "sourceNumber": 67,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 31,
+      "id": "29-1157",
+      "chapter": 2,
+      "pageNumber": 29,
+      "sourceNumber": 74,
+      "answer": 3,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 32,
+      "id": "30-570",
+      "chapter": 2,
+      "pageNumber": 30,
+      "sourceNumber": 78,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 33,
+      "id": "31-960",
+      "chapter": 2,
+      "pageNumber": 31,
+      "sourceNumber": 89,
+      "answer": 1,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 34,
+      "id": "32-638",
+      "chapter": 2,
+      "pageNumber": 32,
+      "sourceNumber": 96,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 35,
+      "id": "32-1170",
+      "chapter": 2,
+      "pageNumber": 32,
+      "sourceNumber": 99,
+      "answer": 1,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 36,
+      "id": "33-321",
+      "chapter": 2,
+      "pageNumber": 33,
+      "sourceNumber": 102,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 37,
+      "id": "33-1251",
+      "chapter": 2,
+      "pageNumber": 33,
+      "sourceNumber": 107,
+      "answer": 1,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 38,
+      "id": "34-999",
+      "chapter": 2,
+      "pageNumber": 34,
+      "sourceNumber": 113,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 39,
+      "id": "34-1180",
+      "chapter": 2,
+      "pageNumber": 34,
+      "sourceNumber": 114,
+      "answer": 1,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 40,
+      "id": "35-1384",
+      "chapter": 2,
+      "pageNumber": 35,
+      "sourceNumber": 125,
+      "answer": 0,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 41,
+      "id": "36-118",
+      "chapter": 2,
+      "pageNumber": 36,
+      "sourceNumber": 126,
+      "answer": 1,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 42,
+      "id": "37-909",
+      "chapter": 2,
+      "pageNumber": 37,
+      "sourceNumber": 139,
+      "answer": 1,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 43,
+      "id": "38-638",
+      "chapter": 2,
+      "pageNumber": 38,
+      "sourceNumber": 146,
+      "answer": 0,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 44,
+      "id": "38-796",
+      "chapter": 2,
+      "pageNumber": 38,
+      "sourceNumber": 147,
+      "answer": 0,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 45,
+      "id": "39-118",
+      "chapter": 2,
+      "pageNumber": 39,
+      "sourceNumber": 151,
+      "answer": 0,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 46,
+      "id": "39-434",
+      "chapter": 2,
+      "pageNumber": 39,
+      "sourceNumber": 153,
+      "answer": 3,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 47,
+      "id": "40-615",
+      "chapter": 2,
+      "pageNumber": 40,
+      "sourceNumber": 162,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 48,
+      "id": "41-118",
+      "chapter": 2,
+      "pageNumber": 41,
+      "sourceNumber": 168,
+      "answer": 0,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 49,
+      "id": "42-1247",
+      "chapter": 2,
+      "pageNumber": 42,
+      "sourceNumber": 184,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 50,
+      "id": "43-666",
+      "chapter": 2,
+      "pageNumber": 43,
+      "sourceNumber": 189,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 51,
+      "id": "43-1241",
+      "chapter": 2,
+      "pageNumber": 43,
+      "sourceNumber": 192,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 52,
+      "id": "44-525",
+      "chapter": 2,
+      "pageNumber": 44,
+      "sourceNumber": 196,
+      "answer": 1,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 53,
+      "id": "44-743",
+      "chapter": 2,
+      "pageNumber": 44,
+      "sourceNumber": 197,
+      "answer": 1,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 54,
+      "id": "44-924",
+      "chapter": 2,
+      "pageNumber": 44,
+      "sourceNumber": 198,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 55,
+      "id": "44-1489",
+      "chapter": 2,
+      "pageNumber": 44,
+      "sourceNumber": 201,
+      "answer": 1,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 56,
+      "id": "45-276",
+      "chapter": 2,
+      "pageNumber": 45,
+      "sourceNumber": 203,
+      "answer": 3,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 57,
+      "id": "45-434",
+      "chapter": 2,
+      "pageNumber": 45,
+      "sourceNumber": 204,
+      "answer": 3,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 58,
+      "id": "45-593",
+      "chapter": 2,
+      "pageNumber": 45,
+      "sourceNumber": 205,
+      "answer": 3,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 59,
+      "id": "46-366",
+      "chapter": 2,
+      "pageNumber": 46,
+      "sourceNumber": 211,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 60,
+      "id": "46-615",
+      "chapter": 2,
+      "pageNumber": 46,
+      "sourceNumber": 212,
+      "answer": 3,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 61,
+      "id": "47-1153",
+      "chapter": 2,
+      "pageNumber": 47,
+      "sourceNumber": 224,
+      "answer": 3,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 62,
+      "id": "48-593",
+      "chapter": 2,
+      "pageNumber": 48,
+      "sourceNumber": 230,
+      "answer": 0,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 63,
+      "id": "49-1497",
+      "chapter": 2,
+      "pageNumber": 49,
+      "sourceNumber": 242,
+      "answer": 1,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 64,
+      "id": "50-434",
+      "chapter": 2,
+      "pageNumber": 50,
+      "sourceNumber": 245,
+      "answer": 0,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 65,
+      "id": "51-276",
+      "chapter": 2,
+      "pageNumber": 51,
+      "sourceNumber": 253,
+      "answer": 3,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 66,
+      "id": "51-841",
+      "chapter": 2,
+      "pageNumber": 51,
+      "sourceNumber": 256,
+      "answer": 1,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 67,
+      "id": "52-615",
+      "chapter": 2,
+      "pageNumber": 52,
+      "sourceNumber": 264,
+      "answer": 0,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 68,
+      "id": "53-118",
+      "chapter": 2,
+      "pageNumber": 53,
+      "sourceNumber": 270,
+      "answer": 3,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 69,
+      "id": "54-685",
+      "chapter": 3,
+      "pageNumber": 54,
+      "sourceNumber": 4,
+      "answer": 3,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 70,
+      "id": "55-480",
+      "chapter": 3,
+      "pageNumber": 55,
+      "sourceNumber": 11,
+      "answer": 1,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 71,
+      "id": "55-1357",
+      "chapter": 3,
+      "pageNumber": 55,
+      "sourceNumber": 16,
+      "answer": 3,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 72,
+      "id": "56-817",
+      "chapter": 3,
+      "pageNumber": 56,
+      "sourceNumber": 21,
+      "answer": 0,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 73,
+      "id": "57-502",
+      "chapter": 3,
+      "pageNumber": 57,
+      "sourceNumber": 27,
+      "answer": 3,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 74,
+      "id": "58-165",
+      "chapter": 3,
+      "pageNumber": 58,
+      "sourceNumber": 33,
+      "answer": 2,
+      "flags": [
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 75,
+      "id": "59-1267",
+      "chapter": 3,
+      "pageNumber": 59,
+      "sourceNumber": 47,
+      "answer": 1,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 76,
+      "id": "60-975",
+      "chapter": 3,
+      "pageNumber": 60,
+      "sourceNumber": 54,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 77,
+      "id": "61-502",
+      "chapter": 3,
+      "pageNumber": 61,
+      "sourceNumber": 59,
+      "answer": 3,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 78,
+      "id": "61-997",
+      "chapter": 3,
+      "pageNumber": 61,
+      "sourceNumber": 61,
+      "answer": 3,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 79,
+      "id": "62-502",
+      "chapter": 3,
+      "pageNumber": 62,
+      "sourceNumber": 66,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 80,
+      "id": "62-907",
+      "chapter": 3,
+      "pageNumber": 62,
+      "sourceNumber": 68,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 81,
+      "id": "62-1223",
+      "chapter": 3,
+      "pageNumber": 62,
+      "sourceNumber": 69,
+      "answer": 3,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 82,
+      "id": "63-1110",
+      "chapter": 3,
+      "pageNumber": 63,
+      "sourceNumber": 75,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 83,
+      "id": "64-862",
+      "chapter": 3,
+      "pageNumber": 64,
+      "sourceNumber": 81,
+      "answer": 3,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 84,
+      "id": "65-165",
+      "chapter": 3,
+      "pageNumber": 65,
+      "sourceNumber": 85,
+      "answer": 3,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 85,
+      "id": "66-322",
+      "chapter": 3,
+      "pageNumber": 66,
+      "sourceNumber": 93,
+      "answer": 3,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 86,
+      "id": "67-345",
+      "chapter": 3,
+      "pageNumber": 67,
+      "sourceNumber": 100,
+      "answer": 1,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 87,
+      "id": "68-795",
+      "chapter": 3,
+      "pageNumber": 68,
+      "sourceNumber": 108,
+      "answer": 1,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 88,
+      "id": "69-975",
+      "chapter": 3,
+      "pageNumber": 69,
+      "sourceNumber": 117,
+      "answer": 1,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 89,
+      "id": "69-1402",
+      "chapter": 3,
+      "pageNumber": 69,
+      "sourceNumber": 119,
+      "answer": 0,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 90,
+      "id": "70-480",
+      "chapter": 3,
+      "pageNumber": 70,
+      "sourceNumber": 122,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 91,
+      "id": "70-1065",
+      "chapter": 3,
+      "pageNumber": 70,
+      "sourceNumber": 125,
+      "answer": 0,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 92,
+      "id": "71-480",
+      "chapter": 3,
+      "pageNumber": 71,
+      "sourceNumber": 129,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 93,
+      "id": "72-165",
+      "chapter": 3,
+      "pageNumber": 72,
+      "sourceNumber": 135,
+      "answer": 0,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 94,
+      "id": "72-1043",
+      "chapter": 3,
+      "pageNumber": 72,
+      "sourceNumber": 139,
+      "answer": 3,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 95,
+      "id": "73-345",
+      "chapter": 3,
+      "pageNumber": 73,
+      "sourceNumber": 142,
+      "answer": 1,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 96,
+      "id": "73-592",
+      "chapter": 3,
+      "pageNumber": 73,
+      "sourceNumber": 143,
+      "answer": 3,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 97,
+      "id": "74-1200",
+      "chapter": 3,
+      "pageNumber": 74,
+      "sourceNumber": 154,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 98,
+      "id": "75-165",
+      "chapter": 3,
+      "pageNumber": 75,
+      "sourceNumber": 155,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 99,
+      "id": "75-412",
+      "chapter": 3,
+      "pageNumber": 75,
+      "sourceNumber": 156,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    },
+    {
+      "position": 100,
+      "id": "76-1290",
+      "chapter": 3,
+      "pageNumber": 76,
+      "sourceNumber": 170,
+      "answer": 2,
+      "flags": [
+        "ocr_han_whitespace",
+        "pdf_hard_linebreaks",
+        "missing_terminal_punctuation"
+      ],
+      "status": "awaiting_individual_review"
+    }
+  ]
+}

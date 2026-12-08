@@ -2,6 +2,7 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import QuestionBankView from './QuestionBankView.vue'
 import { formatExplanation } from '../data/format-explanation'
+import { displayExplanationForQuestion } from '../data/paper1-editorial'
 import { practiceQuestions as originalQuestions, chapterNames, type PracticeQuestion } from '../data/paper1-questions'
 
 type Mode = 'full' | 'quick' | 'chapter'
@@ -264,7 +265,7 @@ onUnmounted(stopTimer)
         </div>
         <div v-if="finished" class="paper1-explain nj-answer-content">
           <strong>正確答案：{{ String.fromCharCode(65 + current.answer) }}</strong>
-          <p class="nj-answer-text">{{ formatExplanation(current.explanation) }}</p>
+          <p class="nj-answer-text">{{ formatExplanation(displayExplanationForQuestion(current, storageKey)) }}</p>
           <small v-if="current.pageNumber">原始 PDF 第 {{ current.pageNumber }} 頁 · 第 {{ current.sourceNumber }} 題</small>
         </div>
       </div>
