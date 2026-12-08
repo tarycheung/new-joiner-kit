@@ -261,11 +261,14 @@ onUnmounted(stopTimer)
             <span class="paper1-letter">{{ String.fromCharCode(65+c) }}</span><span>{{ choice }}</span>
           </button>
         </div>
-        <div v-if="finished" class="paper1-explain">
-          <strong>正確答案：{{ String.fromCharCode(65 + current.answer) }}</strong>
-          <p>{{ current.explanation }}</p>
-          <small v-if="current.pageNumber">原始 PDF 第 {{ current.pageNumber }} 頁 · 第 {{ current.sourceNumber }} 題</small>
-        </div>
+        <details v-if="finished" :key="'answer-' + current.id" class="paper1-explain nj-answer-details">
+          <summary><span>查看正確答案與解析</span><span class="nj-answer-chevron" aria-hidden="true"></span></summary>
+          <div class="nj-answer-body">
+              <strong>正確答案：{{ String.fromCharCode(65 + current.answer) }}</strong>
+              <p>{{ current.explanation || '本題暫無詳細解析，請以最新官方教材核對。' }}</p>
+              <small v-if="current.pageNumber">原始 PDF 第 {{ current.pageNumber }} 頁 · 第 {{ current.sourceNumber }} 題</small>
+          </div>
+        </details>
       </div>
       <div class="paper1-controls">
         <button type="button" class="paper1-light-btn" :disabled="index === 0" @click="move(-1)">上一題</button>
@@ -332,9 +335,8 @@ onUnmounted(stopTimer)
 .paper1-choices button.right{border-color:#2da66a;background:#e3f6ea;color:#145c39}
 .paper1-choices button.wrong{border-color:#e18f87;background:#ffedeb;color:#943c33}
 .paper1-letter{flex:0 0 25px;text-align:center;border:1px solid currentColor;border-radius:6px;font-weight:700}
-.paper1-explain{margin-top:18px;background:var(--vp-c-brand-soft);border-left:3px solid var(--vp-c-brand-1);border-radius:7px;padding:14px}
-.paper1-explain strong{color:var(--vp-c-brand-1)}
-.paper1-explain p{margin:7px 0 0;color:var(--vp-c-text-1);font-size:14px;line-height:1.65}
+.paper1-explain{margin-top:18px;min-width:0}
+
 .paper1-controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:18px}
 .paper1-confirm{margin-top:20px;border:1px solid #c89149;padding:16px;border-radius:10px;background:var(--vp-c-bg-soft)}
 .paper1-confirm p{margin:9px 0;font-size:13px}

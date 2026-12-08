@@ -241,11 +241,17 @@ onMounted(() => {
             </button>
           </div>
           <div v-if="picked !== undefined" class="feedback" aria-live="polite">
-            <strong>{{ picked === current.answer ? '✓ 答對了' : '正確答案：' + letter(current.answer) }}</strong>
-            <p v-if="current.reviewNeeded"><strong>解析待補／待核實：</strong>此題原始來源只提供參考答案，未附可供核對的解題理由；請參考最新官方研習資料。本站尚未逐題驗證此題的正確答案。</p>
-            <p v-else>{{ current.explanation || '本題暫無詳細解析，請以最新官方教材核對。' }}</p>
-            <small v-if="current.referenceUrl">本站整理解析 · 參考 <a :href="current.referenceUrl" target="_blank" rel="noopener noreferrer">PEAK 研習資料第 {{ current.referenceSection }} 節</a>（並非官方試題解答）</small>
-            <small v-if="current.pageNumber">教材第 {{ current.pageNumber }} 頁 <span v-if="current.sourceNumber">· 原題 {{ current.sourceNumber }}</span></small>
+            <strong class="answer-outcome">{{ picked === current.answer ? '✓ 答對了' : '✕ 答錯了' }}</strong>
+            <details :key="'answer-' + current.id" class="nj-answer-details">
+              <summary><span>查看正確答案與解析</span><span class="nj-answer-chevron" aria-hidden="true"></span></summary>
+              <div class="nj-answer-body">
+                <strong>正確答案：{{ letter(current.answer) }}</strong>
+                <p v-if="current.reviewNeeded"><strong>解析待補／待核實：</strong>此題原始來源只提供參考答案，未附可供核對的解題理由；請參考最新官方研習資料。本站尚未逐題驗證此題的正確答案。</p>
+                <p v-else>{{ current.explanation || '本題暫無詳細解析，請以最新官方教材核對。' }}</p>
+                <small v-if="current.referenceUrl">本站整理解析 · 參考 <a :href="current.referenceUrl" target="_blank" rel="noopener noreferrer">PEAK 研習資料第 {{ current.referenceSection }} 節</a>（並非官方試題解答）</small>
+                <small v-if="current.pageNumber">教材第 {{ current.pageNumber }} 頁 <span v-if="current.sourceNumber">· 原題 {{ current.sourceNumber }}</span></small>
+              </div>
+            </details>
           </div>
         </div>
         <div class="study-nav"><button type="button" :disabled="index === 0" @click="index--">上一題</button><span>{{ answered }} / {{ questions.length }} 已答</span><button v-if="!finished" type="button" class="primary" :disabled="picked === undefined" @click="next()">{{ index === questions.length - 1 ? '完成練習' : '下一題' }}</button><button v-else type="button" class="primary" @click="practicing = false">完成並返回</button></div>
@@ -322,8 +328,8 @@ onMounted(() => {
 .options button strong { flex: none; font-size: .8rem; }
 .options button.correct { background: #e6f3e9; color: #175b31; border-color: #70b789; }
 .options button.incorrect { background: #fff0ee; color: #a72e27; border-color: #e6a19c; }
-.feedback { margin-top: 14px; padding: 14px; background: var(--vp-c-bg-soft); border-radius: 8px; border-left: 3px solid var(--vp-c-brand-1); }
-.feedback strong { color: var(--vp-c-brand-1); }
+.feedback { margin-top: 14px; padding: 12px; background: var(--vp-c-bg-soft); border-radius: 10px; border-left: 3px solid var(--vp-c-brand-1); min-width: 0; }
+.feedback .answer-outcome { display: block; color: var(--vp-c-brand-1); font-size: .93rem; margin-bottom: 9px; }
 .feedback p { white-space: pre-line; }
 .study-nav { margin-top: 16px; }
 .summary > strong { color: var(--vp-c-brand-1); font-size: 1.35rem; }
