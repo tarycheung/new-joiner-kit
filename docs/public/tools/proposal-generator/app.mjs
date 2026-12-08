@@ -62,14 +62,14 @@ function syncManualOffer(force=false){
  if(!changed&&!force)return;
  offerKey=key;offerState=o;offerOverride=false;$('offerConfirm').checked=false;
  $('d1').value=o.d1;$('d2').value=o.d2;$('offerMode').textContent='自動匹配';
- $('offerConfirmWrap').hidden=o.status!=='stale';
- const msgs={matched:'已匹配共用優惠資料庫：首年 '+o.d1+'%／次年 '+o.d2+'%，至 '+o.end+'。須核對實際優惠資格。',stale:'資料庫參考折扣：首年 '+o.d1+'%／次年 '+o.d2+'%。上次核對 '+o.reviewedAt+'，已超過7天；須確認正式條款方可生成。',unsupported:'請輸入合資格產品、美元保費及繳費期；未匹配優惠，預設0%。',below:'未達資料庫優惠門檻，預設0%。',inactive:'優惠未生效或已到期，預設0%。',unverified:'優惠資料尚未核實，預設0%。',unavailable:'共用優惠資料庫未載入，預設0%；請核對正式條款。'};
+ $('offerConfirmWrap').hidden=true;
+ const msgs={matched:'已匹配共用優惠資料庫：首年 '+o.d1+'%／次年 '+o.d2+'%，至 '+o.end+'。須核對實際優惠資格。',stale:'資料庫參考折扣：首年 '+o.d1+'%／次年 '+o.d2+'%，推廣期至 '+o.end+'。上次資料核對 '+o.reviewedAt+'；只在生成頁提示，JPG 可正常生成，使用前請核對正式條款。',unsupported:'請輸入合資格產品、美元保費及繳費期；未匹配優惠，預設0%。',below:'未達資料庫優惠門檻，預設0%。',inactive:'目前不在所載推廣期（截止 '+o.end+'）；只供歷史示例試算，仍可生成 JPG，正式使用前請核對最新優惠。',unverified:'優惠資料尚未核實，預設0%。',unavailable:'共用優惠資料庫未載入，預設0%；請核對正式條款。'};
  $('promoNotice').textContent=msgs[o.status]||msgs.unavailable;
 }
-function validateManualOffer(){if(!automaticOfferMode())return;syncManualOffer();if((offerOverride||offerState?.status==='stale')&&(Number($('d1').value)>0||Number($('d2').value)>0)&&!$('offerConfirm').checked)throw Error('請先核對正式優惠條款，並將核對開關設為「已核對」。')}
+function validateManualOffer(){if(!automaticOfferMode())return;syncManualOffer();/* 資料日期只顯示提示，不因覆核日期或手動優惠而阻止預覽／JPG。 */}
 $('restoreOffer').onclick=()=>{syncManualOffer(true);if(plan)refresh()};
 $('offerConfirm').onchange=()=>{if(plan)refresh()};
-for(const id of ['d1','d2'])$(id).addEventListener('input',()=>{if(!automaticOfferMode())return;offerOverride=true;$('offerMode').textContent='手動修改';$('promoNotice').textContent='已手動修改優惠，不代表資料庫確認適用；請核對正式條款。';$('offerConfirm').checked=false;$('offerConfirmWrap').hidden=false});
+for(const id of ['d1','d2'])$(id).addEventListener('input',()=>{if(!automaticOfferMode())return;offerOverride=true;$('offerMode').textContent='手動修改';$('promoNotice').textContent='已手動修改優惠，僅供試算；請核對正式條款及適用資格，仍可正常生成。';$('offerConfirm').checked=false;$('offerConfirmWrap').hidden=true});
 for(const id of ['manualProduct','mc','mt','mp'])$(id).addEventListener('input',()=>syncManualOffer());
 
 function dirty(){if(mode!=='manual')return;plan=null;invalidate();$('manualStatus').textContent='資料已修改，請確認數據並更新預覽。'}
