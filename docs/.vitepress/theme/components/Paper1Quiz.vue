@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import QuestionBankView from './QuestionBankView.vue'
+import { formatExplanation } from '../data/format-explanation'
 import { practiceQuestions as originalQuestions, chapterNames, type PracticeQuestion } from '../data/paper1-questions'
 
 type Mode = 'full' | 'quick' | 'chapter'
@@ -261,14 +262,11 @@ onUnmounted(stopTimer)
             <span class="paper1-letter">{{ String.fromCharCode(65+c) }}</span><span>{{ choice }}</span>
           </button>
         </div>
-        <details v-if="finished" :key="'answer-' + current.id" class="paper1-explain nj-answer-details">
-          <summary><span>查看正確答案與解析</span><span class="nj-answer-chevron" aria-hidden="true"></span></summary>
-          <div class="nj-answer-body">
-              <strong>正確答案：{{ String.fromCharCode(65 + current.answer) }}</strong>
-              <p>{{ current.explanation || '本題暫無詳細解析，請以最新官方教材核對。' }}</p>
-              <small v-if="current.pageNumber">原始 PDF 第 {{ current.pageNumber }} 頁 · 第 {{ current.sourceNumber }} 題</small>
-          </div>
-        </details>
+        <div v-if="finished" class="paper1-explain nj-answer-content">
+          <strong>正確答案：{{ String.fromCharCode(65 + current.answer) }}</strong>
+          <p class="nj-answer-text">{{ formatExplanation(current.explanation) }}</p>
+          <small v-if="current.pageNumber">原始 PDF 第 {{ current.pageNumber }} 頁 · 第 {{ current.sourceNumber }} 題</small>
+        </div>
       </div>
       <div class="paper1-controls">
         <button type="button" class="paper1-light-btn" :disabled="index === 0" @click="move(-1)">上一題</button>
@@ -290,7 +288,7 @@ onUnmounted(stopTimer)
 .paper1-wrap{margin:20px 0 34px;border:1px solid var(--vp-c-divider);border-radius:16px;background:var(--vp-c-bg);overflow:hidden;color:var(--vp-c-text-1)}
 .paper1-setup,.paper1-exam{padding:26px}
 .paper1-intro{background:var(--vp-c-bg-soft);margin:-26px -26px 24px;padding:25px 26px;border-bottom:1px solid var(--vp-c-divider)}
-.paper1-question h3,.paper1-explain p{white-space:pre-line}
+.paper1-question h3{white-space:pre-line}
 .paper1-kicker{display:block;color:var(--vp-c-brand-1);font-weight:750;font-size:11px;letter-spacing:.09em;margin-bottom:6px}
 .paper1-intro h2{border:0;padding:0;margin:0 0 9px;font-size:24px}
 .paper1-intro p,.paper1-result p{margin:0;font-size:14px;color:var(--vp-c-text-2);line-height:1.65}
