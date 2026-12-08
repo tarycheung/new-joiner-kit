@@ -42,10 +42,10 @@ assert.equal(both.rows.length, 3)
 assert.equal(both.extra, 6900)
 assert.equal(both.verified, false)
 assert.equal(active(R, '2027-01-01'), false)
-assert.throws(() => calculate([
+assert.equal(calculate([
   { id: 'life', term: 10, amount: 3000 },
   { id: 'gs', term: 5, amount: 100000 }
-], D, R, '2027-01-01'))
+], D, R, '2027-01-01').rows.length,2,'Out-of-campaign illustrative JPG must remain available')
 
 // The restored release includes the previously user-tested, browser-aware image preview.
 assert.ok(html.includes('openJpgPreview(c,jpgFilename(out.rows))'))
@@ -54,8 +54,9 @@ assert.ok(html.includes('長按下方圖片儲存至相簿'))
 assert.ok(html.includes('navigator.canShare'))
 assert.ok(html.includes('返回計算器'))
 assert.ok(html.includes("$('jpg').disabled=!out}"))
-assert.ok(html.includes('內部試算版｜含待複核優惠參數，不得對客發布'))
+assert.ok(html.includes('內部試算版｜以公司正式文件及推廣條款為準。'))
+assert.ok(html.includes('資料庫推廣期以外｜保留參考試算及 JPG'))
 for (const label of ['人壽＋儲蓄', '危疾＋儲蓄', '三重組合']) {
   assert.ok(html.includes(label), 'Missing mode: ' + label)
 }
-console.log('PASS: three combinations, extra discounts, expiry, JPG preview markup and unverified warning')
+console.log('PASS: three combinations, extra discounts, soft expiry notice, JPG preview and formal-terms footer')
