@@ -17,7 +17,9 @@ const listItem = /^(?:[1-9]\d?[.、．)）]?\s*(?=[\u3400-\u9fff])|\(?[a-dA-Divx
 function joinHardWrap(left: string, right: string): string {
   const last = left.trim().slice(-1)
   const first = right.trim().charAt(0)
-  if (isHan(last) && isHan(first)) return left + right
+  // Chinese punctuation and adjacent Chinese/number fragments also belong together.
+  if ((isHan(last) && (isHan(first) || /[0-9]/.test(first))) ||
+      (isHan(first) && (isHan(last) || /[，。、；：！？）】0-9]/u.test(last)))) return left + right
   // Preserve a separating space when Latin letters/numbers abut other tokens.
   return left + ' ' + right
 }
