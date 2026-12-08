@@ -14,6 +14,13 @@ jobs:
           node-version: '22'
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Ensure Rollup native binary on Ubuntu runner
+        run: |
+          if ! node -e "require('rollup')" >/dev/null 2>&1; then
+            npm install --no-save --no-audit --no-fund "@rollup/rollup-linux-x64-gnu@$(node -p "require('rollup/package.json').version")"
+          fi
+          node -e "require('rollup')"
+
       - name: Verify merged Paper V company question bank
         run: node scripts/test_paper5_company.mjs
       - name: Validate premium calculator and official-rate parsing
