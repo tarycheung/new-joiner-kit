@@ -19,6 +19,13 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-audit --no-fund
+      - name: Ensure Rollup native binary on Ubuntu runner
+        run: |
+          if ! node -e "require('rollup')" >/dev/null 2>&1; then
+            npm install --no-save --no-audit --no-fund "@rollup/rollup-linux-x64-gnu@$(node -p "require('rollup/package.json').version")"
+          fi
+          node -e "require('rollup')"
+
       - name: Test Cloudflare visitor analytics injection
         run: node scripts/test_cloudflare_analytics.mjs
       - name: Validate curated and unified Paper I question coverage
