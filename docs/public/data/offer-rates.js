@@ -641,15 +641,17 @@ const R={
   "cap": 6,
   "enabled": true
 };
-const review={"start":"2026-10-27","end":"2026-12-31","dataReviewedAt":"2026-11-30"};
+const review={"start":"2026-10-27","end":"2026-12-31","dataReviewedAt":"2026-12-08"};
 function hkDate(d=new Date()){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Hong_Kong',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d);const x=Object.fromEntries(parts.map(p=>[p.type,p.value]));return x.year+'-'+x.month+'-'+x.day}
 function lookupBase(id,currency,term,amount,day=hkDate()){
  const product=D[id];if(!product||product.currency!==currency||!Number.isFinite(amount)||amount<=0||amount>1e9||!Array.isArray(product.rates[term]))return {status:'unsupported',d1:0,d2:0};
  if(!product.verified)return {status:'unverified',d1:0,d2:0};
- if(day<product.start||day>product.end)return {status:'inactive',d1:0,d2:0};
  const tier=product.rates[term].filter(t=>amount>=t[0]).at(-1);if(!tier)return {status:'below',d1:0,d2:0};
+ // Date/review-age must never disable a local illustration. Retain a clear status.
+ // A time-expired rate is an example, not a current eligibility claim.
+ const inPeriod=day>=product.start&&day<=product.end;
  const age=Math.round((Date.parse(day+'T00:00:00Z')-Date.parse(review.dataReviewedAt+'T00:00:00Z'))/86400000);
- return {status:age>=0&&age<=7?'matched':'stale',d1:tier[1],d2:tier[2],threshold:tier[0],end:product.end,reviewedAt:review.dataReviewedAt};
+ return {status:!inPeriod?'inactive':age>=0&&age<=7?'matched':'stale',d1:tier[1],d2:tier[2],threshold:tier[0],end:product.end,reviewedAt:review.dataReviewedAt};
 }
 root.NJ_OFFER_RATES={D,R,review,hkDate,lookupBase};
 })(globalThis);
