@@ -25,6 +25,16 @@ try {
   assert.ok(blind.every(q=>!ids.has(q.id)),'Blind tests must never include the core 300')
   assert.equal(paper1CoreBank.questions.length,300)
   assert.equal(paper1BlindBank.questions.length,1203)
+  const reviewed=JSON.parse(readFileSync('docs/.vitepress/theme/data/paper1-explanation-review-batch01.json','utf8'))
+  assert.equal(reviewed.length,20)
+  assert.equal(new Set(reviewed.map(q=>q.id)).size,20)
+  for (const edit of reviewed) {
+    const q=core.find(q=>q.id===edit.id)
+    assert.ok(q && q.chapter===1 && q.source==='company','Reviewed item must remain in original core: '+edit.id)
+    assert.equal(q.answer,edit.answer)
+    assert.equal(q.explanation,edit.after)
+    assert.ok(q.explanation.endsWith('。'))
+  }
   const quotas=[25,55,90,30,20,55,25]
   const raw=JSON.parse(readFileSync('docs/.vitepress/theme/data/company-quiz/paper1-curated.json','utf8')).questions
   for(let ch=1;ch<=7;ch++){
