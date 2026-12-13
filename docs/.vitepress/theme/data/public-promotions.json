@@ -272,5 +272,31 @@
       "region": "香港／適用司法管轄區",
       "kind": "official-public"
     }
-  ]
+  ],
+  "deadlineReviews": {
+    "cross-sell": {
+      "submissionDeadline": "2026-12-31",
+      "approvalDeadline": "2027-03-31",
+      "status": "source-conflict",
+      "referencePage": 3,
+      "checkedAt": "2026-12-13",
+      "note": "所列日期來自單張第 3 頁條款；第 2 頁腳註仍列較早的推廣期，向客戶正式報價前請先向公司核實現行版本。"
+    },
+    "advance4": {
+      "submissionDeadline": "2026-12-31",
+      "approvalDeadline": "2027-03-31",
+      "status": "deadline-checked",
+      "referencePage": 3,
+      "checkedAt": "2026-12-13",
+      "note": "只核對遞交及批核日期；首期保費、四年預繳及任何適用徵費仍須按正式條款處理。"
+    },
+    "harvest": {
+      "submissionDeadline": "2027-01-04",
+      "approvalDeadline": "2027-01-11",
+      "status": "deadline-checked",
+      "referencePage": 2,
+      "checkedAt": "2026-12-13",
+      "note": "只核對遞交及批核日期；接受投保仍視乎名額及正式條款。"
+    }
+  }
 }
