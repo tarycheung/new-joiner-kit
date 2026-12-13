@@ -3,7 +3,7 @@ type Step = { number: string; title: string; check: string }
 type Phase = { number: string; title: string; subtitle: string; steps: Step[] }
 const phases: Phase[] = [
   {
-    number: '01', title: '見客前｜了解需要', subtitle: '先確認可以做、客戶需要甚麼',
+    number: '01', title: '見客前及面談｜資格與 FNA', subtitle: '先確認可以做、客戶需要甚麼',
     steps: [
       { number: '01', title: '確認展業資格及工具', check: '牌照有效、地點合規、iPad及文件齊備' },
       { number: '02', title: '面談與 FNA', check: '了解保障目的、財務情況與供款能力' },
@@ -11,7 +11,7 @@ const phases: Phase[] = [
     ]
   },
   {
-    number: '02', title: '簽單前｜解釋及提交', subtitle: '清楚解說後才簽署，簽完要正式提交',
+    number: '02', title: '建議書、披露及本人簽署', subtitle: '清楚解說後才簽署，簽完要正式提交',
     steps: [
       { number: '04', title: '製作正式建議書', check: '保費、保障、保證／非保證利益已核對' },
       { number: '05', title: '完成披露與身份核實', check: '重要聲明、風險及所需文件已確認' },
@@ -19,7 +19,7 @@ const phases: Phase[] = [
     ]
   },
   {
-    number: '03', title: '提交後｜付款與核保', subtitle: '付款和核保可能需依公司安排調整先後',
+    number: '03', title: '提交、付款核對及核保', subtitle: '付款和核保可能需依公司安排調整先後',
     steps: [
       { number: '07', title: '安排合規首期保費', check: '核實首期適用渠道、付款人及付款紀錄' },
       { number: '08', title: '跟進核保及補件', check: '依公司正式批核及生效通知，不預先承諾' }

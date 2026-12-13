@@ -116,7 +116,7 @@ export default defineConfig({
             collapsed: true,
             items: [
               { text: '第一張保單｜流程圖 SOP', link: '/workflow' },
-              { text: '首單實戰｜流程圖指南', link: '/first-case-playbook' },
+              { text: '首單實戰支援（按需）', link: '/first-case-playbook' },
               { text: '虛擬客戶｜流程式演練', link: '/first-client-simulation' }
             ]
           },
