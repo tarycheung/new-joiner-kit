@@ -5,6 +5,7 @@ import { hongKongISODate, promotionStatus, type PromotionStatus } from '../data/
 
 type Offer = (typeof data.offers)[number]
 type DeadlineReview = {
+  submissionStart?: string
   submissionDeadline: string
   approvalDeadline: string
   status: 'deadline-checked' | 'source-conflict'
@@ -51,7 +52,7 @@ function statusName(o: Offer) {
 <template>
   <section class="promotions-panel" aria-label="宏利產品優惠列表">
     <div class="promo-top">
-      <p>分開查看推廣期、遞交截止與批核截止。「未核對」不代表沒有時限。</p>
+      <p>分開查看推廣期、遞交期間與批核截止。遞交期間最後一日為遞交截止；批核截止不是繳費或兌換期限。</p>
       <a :href="data.officialHub" target="_blank" rel="noopener noreferrer">宏利官方優惠總覽 ↗</a>
     </div>
 
@@ -90,9 +91,16 @@ function statusName(o: Offer) {
         <p class="promo-summary">{{o.summary}}</p>
         <dl class="promo-deadlines">
           <div><dt>{{ o.startDate ? '推廣期' : '推廣期截止' }}</dt><dd>{{ o.startDate ? formatDate(o.startDate) + ' 至 ' : '' }}<time :datetime="o.endDate">{{formatDate(o.endDate)}}</time></dd></div>
-          <div><dt>遞交截止</dt><dd><time v-if="review" :datetime="review.submissionDeadline">{{formatDate(review.submissionDeadline)}}</time><span v-else>未核對</span></dd></div>
+          <div>
+            <dt>{{ review?.submissionStart ? '遞交期間' : '遞交截止' }}</dt>
+            <dd v-if="review">
+              <template v-if="review.submissionStart"><time :datetime="review.submissionStart">{{formatDate(review.submissionStart)}}</time> 至 </template>
+              <time :datetime="review.submissionDeadline">{{formatDate(review.submissionDeadline)}}</time>
+            </dd>
+            <dd v-else>未核對</dd>
+          </div>
           <div><dt>批核截止</dt><dd><time v-if="review" :datetime="review.approvalDeadline">{{formatDate(review.approvalDeadline)}}</time><span v-else>未核對</span></dd></div>
-          <div><dt>條款核對狀態</dt><dd :class="{ 'promo-conflict': review?.status === 'source-conflict' }">{{ review?.status === 'source-conflict' ? '待核實：單張日期不一致' : review ? '已核對遞交及批核日期' : '僅整理官網推廣期' }}</dd></div>
+          <div><dt>條款核對狀態</dt><dd :class="{ 'promo-conflict': review?.status === 'source-conflict' }">{{ review?.status === 'source-conflict' ? '待核實：單張日期不一致' : review ? '已核對條款所列日期' : '僅整理官網推廣期' }}</dd></div>
         </dl>
         <p v-if="review?.status === 'source-conflict'" class="promo-conflict-note">{{review.note}}</p>
         <div class="promo-products">

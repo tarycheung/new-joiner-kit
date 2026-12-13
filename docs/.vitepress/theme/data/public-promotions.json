@@ -274,29 +274,131 @@
     }
   ],
   "deadlineReviews": {
+    "q4-savings": {
+      "submissionStart": "2026-10-27",
+      "submissionDeadline": "2026-12-31",
+      "approvalDeadline": "2027-03-31",
+      "status": "deadline-checked",
+      "referencePage": 10,
+      "checkedAt": "2026-12-14",
+      "note": "日期見儲蓄及退休優惠的條款第 1 條；各產品資格及折扣另以相應條文為準。"
+    },
+    "q4-critical": {
+      "submissionStart": "2026-10-27",
+      "submissionDeadline": "2026-12-31",
+      "approvalDeadline": "2027-03-31",
+      "status": "deadline-checked",
+      "referencePage": 4,
+      "checkedAt": "2026-12-14",
+      "note": "日期見指定危疾保障的基本保費折扣條款；組合優惠另看相關條款。"
+    },
+    "q4-medical": {
+      "submissionStart": "2026-10-27",
+      "submissionDeadline": "2026-12-31",
+      "approvalDeadline": "2027-03-31",
+      "status": "deadline-checked",
+      "referencePage": 3,
+      "checkedAt": "2026-12-14",
+      "note": "不同醫療計劃及附加保障的申請條款見單張第 3 至 4 頁。"
+    },
+    "q4-life": {
+      "submissionStart": "2026-10-27",
+      "submissionDeadline": "2026-12-31",
+      "approvalDeadline": "2027-03-31",
+      "status": "deadline-checked",
+      "referencePage": 3,
+      "checkedAt": "2026-12-14",
+      "note": "日期見盈傳創富及優選版的基本保費折扣條款；組合與風險類別升級另看各自條款。"
+    },
     "cross-sell": {
+      "submissionStart": "2026-10-27",
       "submissionDeadline": "2026-12-31",
       "approvalDeadline": "2027-03-31",
       "status": "source-conflict",
       "referencePage": 3,
-      "checkedAt": "2026-12-13",
+      "checkedAt": "2026-12-14",
       "note": "所列日期來自單張第 3 頁條款；第 2 頁腳註仍列較早的推廣期，向客戶正式報價前請先向公司核實現行版本。"
     },
     "advance4": {
+      "submissionStart": "2026-10-27",
       "submissionDeadline": "2026-12-31",
       "approvalDeadline": "2027-03-31",
       "status": "deadline-checked",
       "referencePage": 3,
-      "checkedAt": "2026-12-13",
+      "checkedAt": "2026-12-14",
       "note": "只核對遞交及批核日期；首期保費、四年預繳及任何適用徵費仍須按正式條款處理。"
     },
+    "advance23": {
+      "submissionStart": "2026-10-27",
+      "submissionDeadline": "2026-12-31",
+      "approvalDeadline": "2027-03-31",
+      "status": "deadline-checked",
+      "referencePage": 3,
+      "checkedAt": "2026-12-14",
+      "note": "單張 A、B 兩節分別列明 2 年及 3 年繳費方案，兩者的遞交及批核日期相同。"
+    },
+    "coupon": {
+      "submissionStart": "2026-08-08",
+      "submissionDeadline": "2026-12-31",
+      "approvalDeadline": "2027-03-31",
+      "status": "deadline-checked",
+      "referencePage": 3,
+      "checkedAt": "2026-12-14",
+      "note": "第 1 條定義推廣期，第 14 條規定須在期內透過 ePOS 遞交及於所列日期前批核；使用前請核對優惠券及單張版本。"
+    },
+    "mcd": {
+      "submissionStart": "2026-10-27",
+      "submissionDeadline": "2026-12-31",
+      "approvalDeadline": "2027-03-31",
+      "status": "deadline-checked",
+      "referencePage": 3,
+      "checkedAt": "2026-12-14",
+      "note": "此處列保單申請及批核時限，不是檢測安排或兌換期限。"
+    },
+    "tax-annuity": {
+      "submissionStart": "2026-10-01",
+      "submissionDeadline": "2026-12-31",
+      "approvalDeadline": "2027-03-31",
+      "status": "deadline-checked",
+      "referencePage": 2,
+      "checkedAt": "2026-12-14",
+      "note": "日期以單張第 1 條所列保單遞交及批核要求為準。"
+    },
     "harvest": {
+      "submissionStart": "2026-11-03",
       "submissionDeadline": "2027-01-04",
       "approvalDeadline": "2027-01-11",
       "status": "deadline-checked",
       "referencePage": 2,
-      "checkedAt": "2026-12-13",
+      "checkedAt": "2026-12-14",
       "note": "只核對遞交及批核日期；接受投保仍視乎名額及正式條款。"
+    },
+    "premium-class": {
+      "submissionStart": "2026-07-01",
+      "submissionDeadline": "2026-12-31",
+      "approvalDeadline": "2027-03-31",
+      "status": "deadline-checked",
+      "referencePage": 2,
+      "checkedAt": "2026-12-14",
+      "note": "除遞交及批核日期外，須同時提交指定聲明；適用資格見條款。"
+    },
+    "accident": {
+      "submissionStart": "2026-04-20",
+      "submissionDeadline": "2026-12-31",
+      "approvalDeadline": "2027-03-31",
+      "status": "deadline-checked",
+      "referencePage": 2,
+      "checkedAt": "2026-12-14",
+      "note": "日期只適用於單張所載相伴無憂新保單居住評級額外保費優惠。"
+    },
+    "consult": {
+      "submissionStart": "2026-07-20",
+      "submissionDeadline": "2026-12-31",
+      "approvalDeadline": "2027-03-31",
+      "status": "deadline-checked",
+      "referencePage": 2,
+      "checkedAt": "2026-12-14",
+      "note": "此處是保單遞交及批核期限，不是稅務諮詢或備用信託服務的兌換期限。"
     }
   }
 }
