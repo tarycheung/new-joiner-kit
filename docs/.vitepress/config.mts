@@ -45,8 +45,7 @@ export default defineConfig({
     logo: '/logo.svg',
     siteTitle: 'New Joiner Kit',
     nav: [
-      { text: '首頁', link: '/' },
-      { text: '開始學習', items: [
+      { text: '新人入門', items: [
         { text: '新人必讀', link: '/start' },
         { text: '學習總覽 Dashboard', link: '/dashboard' },
         { text: '90天培訓計劃', link: '/90-day-plan' },
@@ -57,12 +56,15 @@ export default defineConfig({
         { text: '卷三｜長期保險模擬練習', link: '/iiqe-paper3' },
         { text: '卷五｜投資相連長期保險模擬練習', link: '/iiqe-paper5' }
       ] },
+      { text: '首單實戰', items: [
+        { text: '第一張保單 SOP', link: '/workflow' },
+        { text: '首單實戰支援（按需）', link: '/first-case-playbook' },
+        { text: '虛擬客戶首單演練', link: '/first-client-simulation' }
+      ] },
       { text: '常用工具', items: [
-        { text: '保單管理', link: '/policy-management' },
-        { text: '產品優惠', link: '/promotions' },
-        { text: '銷售工作台', link: '/sales-toolkit' },
-        { text: '常見問題', link: '/faq' },
-        { text: '內部資料', link: '/internal' }
+        { text: '保費計算及付款', link: '/policy-management' },
+        { text: '最新產品優惠', link: '/promotions' },
+        { text: '智能銷售工作台', link: '/sales-toolkit' }
       ] }
     ],
     sidebar: [
@@ -127,16 +129,16 @@ export default defineConfig({
               { text: '保單交付後與續保服務', link: '/policy-service' },
               { text: '常見服務問題與回覆範例', link: '/service-faq' }
             ]
-          },
-          {
-            text: '05｜常用工具',
-            collapsed: true,
-            items: [
-              { text: '保單管理', link: '/policy-management' },
-              { text: '產品優惠', link: '/promotions' },
-              { text: '銷售工作台', link: '/sales-toolkit' }
-            ]
           }
+        ]
+      },
+      {
+        text: '常用工具',
+        collapsed: true,
+        items: [
+          { text: '保費計算及付款', link: '/policy-management' },
+          { text: '最新產品優惠', link: '/promotions' },
+          { text: '智能銷售工作台', link: '/sales-toolkit' }
         ]
       },
       {

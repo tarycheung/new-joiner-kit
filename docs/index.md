@@ -21,13 +21,13 @@ outline: false
   </div>
   <div class="nj-journey">
     <a href="/start" class="nj-journey-card">
-      <span class="nj-journey-num">01 · 新入職</span>
+      <span class="nj-journey-num">01 · 新人入門</span>
       <strong>我是剛加入的新人</strong>
       <p>先完成第一週4項基本任務：認識持牌流程、準備設備及資料保護。</p>
       <span class="nj-journey-action">開啟新人必讀 →</span>
     </a>
     <a href="/onboarding" class="nj-journey-card">
-      <span class="nj-journey-num">02 · 準備考牌</span>
+      <span class="nj-journey-num">02 · 考牌練習</span>
       <strong>我要準備 IIQE 考試</strong>
       <p>先確認應考卷別，再練卷一、卷三或卷五；按章練習及回顧錯題。</p>
       <span class="nj-journey-action">查看考牌路線 →</span>
@@ -43,7 +43,7 @@ outline: false
 
 <section class="nj-quick" aria-labelledby="nj-quick-title">
   <div class="nj-section-head">
-    <h2 id="nj-quick-title">日常常用工具</h2>
+    <h2 id="nj-quick-title">常用工具</h2>
     <p>已熟悉流程？直接查詢，不必翻教材。</p>
   </div>
   <div class="nj-quick-links">
