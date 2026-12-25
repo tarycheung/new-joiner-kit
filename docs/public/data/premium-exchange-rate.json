@@ -1,7 +1,7 @@
 {
   "usdToHkd": 7.8384,
-  "effectiveDate": "2026-12-25",
-  "retrievedAt": "2026-12-24T17:11:48.275Z",
+  "effectiveDate": "2026-12-26",
+  "retrievedAt": "2026-12-25T17:37:20.555Z",
   "sourceUrl": "https://www.manulife.com.hk/zh-hk/individual/services/premium-exchange-rate.html",
   "verification": "automated-official",
   "sourceNote": "Automated extraction of a dated USD/HKD premium payment rate on the official Manulife Hong Kong domain."
