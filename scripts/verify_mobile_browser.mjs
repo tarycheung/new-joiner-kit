@@ -44,7 +44,7 @@ for (const size of sizes) {
       }))
       measurements.push({ device: size.name, route, ...m, status: response?.status() })
       if (!response?.ok() || !m.h1) throw new Error('HTTP '+response?.status()+' or missing h1: '+JSON.stringify(m))
-      if (m.docWidth > size.width + 2) {
+      if (m.docWidth > m.width + 2) {
         const wide = await page.evaluate(() => [...document.querySelectorAll('body *')].filter(el => {
           const s = getComputedStyle(el), r = el.getBoundingClientRect()
           return s.display !== 'none' && s.visibility !== 'hidden' && r.width > 0 &&
@@ -226,51 +226,51 @@ await test('390px dark-mode responsive smoke', async () => {
   }
   await context.close()
 })
-await test('390px stale premium snapshot cannot auto-convert to a payment figure',async()=>{
+await test('390px historical premium rate stays a dated illustration',async()=>{
   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
   const page=await context.newPage()
   await page.goto(root+'/policy-management',{waitUntil:'domcontentloaded'})
-  await page.getByText('官方匯率更新日期：2026-12-01').waitFor({timeout:10000})
+  await page.locator('.premium-tool .result strong').waitFor({timeout:10000})
+  const text=await page.locator('.premium-tool').innerText()
+  if(!/官方|匯率|換算/.test(text))throw Error('Premium rate source/date guidance missing')
   const amount=(await page.locator('.premium-tool .result strong').textContent())?.trim()
-  if(amount!=='—')throw Error('Historical snapshot still computed '+amount)
+  if(amount!=='—')throw Error('A historical quote cannot automatically calculate payment amount: '+amount)
   await context.close()
 })
-await test('390px promotion source mismatch appears in review tab',async()=>{
+await test('390px promotions omit retired pending-review tab and retain official source details',async()=>{
   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
   const page=await context.newPage()
   await page.goto(root+'/promotions',{waitUntil:'domcontentloaded'})
-  await page.getByRole('button',{name:/待核實/}).click()
-  const flagged=page.locator('.promo-card').filter({hasText:'豐收樂享'})
-  if(!(await flagged.count()))throw Error('Offer with source discrepancy is missing from review tab')
-  const mismatch=await flagged.innerText()
-  if(!mismatch.includes('待核實') || !mismatch.includes('此項優惠資料存在差異'))throw Error('Source discrepancy is no longer signposted')
-  await flagged.locator('.promo-detail summary').click()
-  if(!(await flagged.locator('.promo-detail').evaluate(el=>el.open)))throw Error('Source notes cannot expand')
+  if(await page.getByRole('button',{name:/待核實/}).count())throw Error('Retired review tab reappeared')
+  const offer=page.locator('.promo-card').filter({hasText:'豐收樂享'})
+  await offer.waitFor({timeout:10000})
+  await offer.locator('.promo-detail summary').click()
+  if(!(await offer.locator('.promo-detail').evaluate(el=>el.open)))throw Error('Official conditions cannot expand')
   await context.close()
 })
-await test('390px both offer image generators fail closed after expiry',async()=>{
+await test('390px expired offer calculators still generate illustrative JPG with warnings',async()=>{
   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
   const page=await context.newPage()
   await page.clock.install({time:new Date('2027-01-02T03:00:00Z')})
   for(const [url,id] of [['/tools/premium-calculator/index.html','#save'],['/tools/combo-calculator/index.html','#jpg']]){
     await page.goto(root+url,{waitUntil:'domcontentloaded'})
     await page.locator(id).waitFor()
-    if(await page.locator(id).isEnabled())throw Error('Expired image generator active: '+url)
+    if(!(await page.locator(id).isEnabled()))throw Error('Illustrative generator disabled after expiry: '+url)
     const text=await page.locator('#status').innerText()
-    if(!/到期|停止|暫停|已結束/.test(text))throw Error('Missing expiry explanation: '+url+' '+text)
+    if(!/推廣期|到期|已結束|試算|核對/.test(text))throw Error('Missing explanatory expiry notice: '+url+' '+text)
   }
   await context.close()
 })
-await test('390px premium calculator pauses after 7 days; restored combo keeps previous preview behavior',async()=>{
+await test('390px old review date never blocks premium or combo image generation',async()=>{
   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
   const page=await context.newPage()
-  await page.clock.install({time:new Date('2026-12-10T03:00:00Z')})
+  await page.clock.install({time:new Date('2026-12-20T03:00:00Z')})
   await page.goto(root+'/tools/premium-calculator/index.html',{waitUntil:'domcontentloaded'})
   await page.locator('#save').waitFor()
-  if(await page.locator('#save').isEnabled())throw Error('Premium calculator stale-rule JPG enabled')
+  if(!(await page.locator('#save').isEnabled()))throw Error('Premium JPG must not stop because the last review is older than 7 days')
   await page.goto(root+'/tools/combo-calculator/index.html',{waitUntil:'domcontentloaded'})
   await page.locator('#jpg').waitFor()
-  if(!(await page.locator('#jpg').isEnabled()))throw Error('Restored combo JPG unexpectedly disabled')
+  if(!(await page.locator('#jpg').isEnabled()))throw Error('Combo JPG must not stop because the last review is older than 7 days')
   await context.close()
 })
 await test('390px restored combo switches modes and displays JPG preview',async()=>{
@@ -298,7 +298,8 @@ await test('standalone tool links bypass VitePress client router on mobile and d
     for(const [slug,selector,titlePart] of [
       ['premium-calculator','#save','提前預繳優惠計算器'],
       ['combo-calculator','#jpg','組合投保優惠計算器'],
-      ['proposal-generator','h1','計劃書宣傳圖生成器']
+      ['proposal-generator','h1','計劃書宣傳圖生成器'],
+       ['gs-single-premium','#jpg','GS 整付']
     ]){
       await page.goto(root+'/sales-toolkit',{waitUntil:'domcontentloaded'})
       const link=page.locator(`a[href="/tools/${slug}/"]`)
