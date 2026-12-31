@@ -33,9 +33,10 @@ const expected = {
   'docs/.vitepress/theme/components/Onboarding90Day.vue': 1,
   'docs/.vitepress/theme/components/PremiumCalculator.vue': 1,
   'docs/.vitepress/config.mts': 1,
-  'docs/public/tools/proposal-generator/index.html': 2
+  'docs/public/tools/proposal-generator/index.html': 2,
+  'docs/public/tools/gs-single-premium/index.html': 1
 }
-assert.equal(total, 7, 'Number of site-wide native toggle controls changed; re-audit for unstyled square checkboxes')
+assert.equal(total, 8, 'All eight native site toggles must be styled accessible switches')
 for (const [path, amount] of Object.entries(expected)) assert.equal(counts.get(path), amount, path)
 const css = read('docs/.vitepress/theme/custom.css')
 for (const selector of [
