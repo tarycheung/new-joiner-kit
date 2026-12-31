@@ -40,6 +40,8 @@ jobs:
         run: node scripts/test_learning_backup.mjs
       - name: Verify first-premium payment channel guidance
         run: node scripts/test_policy_payment_channels.mjs
+      - name: Verify GS single premium 85-year preview and historical discount isolation
+        run: node scripts/test_gs_single_premium.mjs
       - name: Build docs
         run: npm run docs:build
       - name: Verify interactive checklist HTML
