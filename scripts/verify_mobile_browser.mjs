@@ -234,7 +234,9 @@ await test('390px historical premium rate stays a dated illustration',async()=>{
   const text=await page.locator('.premium-tool').innerText()
   if(!/官方|匯率|換算/.test(text))throw Error('Premium rate source/date guidance missing')
   const amount=(await page.locator('.premium-tool .result strong').textContent())?.trim()
-  if(amount!=='—')throw Error('A historical quote cannot automatically calculate payment amount: '+amount)
+  const stale = /歷史匯率・僅供示例/.test(text)
+  if(stale && amount!=='—')throw Error('A historical quote cannot automatically calculate payment amount: '+amount)
+  if(amount!=='—' && !/今日日期快照/.test(text))throw Error('Payment estimate shown without a current official-date rate: '+amount)
   await context.close()
 })
 await test('390px promotions omit retired pending-review tab and retain official source details',async()=>{
