@@ -21,9 +21,11 @@ for(const [url,title,source] of expected) {
   assert.ok(existsSync(source),'Broken workspace link '+source)
 }
 assert.ok(page.includes('section="tools"') && page.includes('section="resources"'))
-assert.ok(page.includes('01｜計劃書宣傳圖') && page.includes('04｜使用及合規須知'))
-assert.ok(component.includes('2026年9月歷史資料'))
-assert.ok(page.includes('3% 折扣並非核實的現行整付推廣'))
+assert.ok(page.includes('01｜計劃書宣傳圖') && page.includes('05｜使用及合規須知'))
+assert.ok(page.includes('section="promotions"'),'Official indexed promotions must display on sales workspace')
+assert.ok(component.includes('2026年9月的歷史建議書'),'Keep historic illustration provenance')
+assert.ok(component.includes('3%／3.5%／4%'),'Show newly confirmed reference rate tiers')
+assert.ok(component.includes('promotionStatus(today.value'),'Use Hong Kong dates for promotion status')
 assert.ok(component.includes('grid-template-columns:repeat(2,minmax(0,1fr))'))
 assert.ok(component.includes('@media(max-width:600px)'))
 assert.ok(!component.includes('宏摯傳承 GS 5 年繳費預設、整付獨立測試版'),
@@ -37,4 +39,4 @@ for(const [title,route] of [
   assert.equal(nav.split(item).length-1,2,'Navigation labels must be consistent '+title)
 }
 assert.ok(nav.includes("text: '05｜常用工具'"),'Maintain approved business tool section')
-console.log('PASS sales workspace: eight real routes, split GS modes, mobile layout and 2026 historical-discount warning.')
+console.log('PASS sales workspace: eight real routes, split GS modes, mobile layout and current GS single-pay tiers separated from 2026 historic illustration.')
