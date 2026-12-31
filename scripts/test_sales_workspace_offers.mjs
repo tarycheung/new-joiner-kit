@@ -31,7 +31,7 @@ const tool=read('docs/public/tools/gs-single-premium/index.html')
 assert.ok(tool.includes('<script src="/data/offer-rates.js"></script>'),'Quick tool must use shared database')
 assert.ok(tool.includes("lookupBase('gs','USD',0"),'Quick tool cannot hardcode an independent tier table')
 assert.ok(tool.includes("result.status==='inactive'"),'Historical trial must display a dated notice')
-assert.ok(tool.includes("不估算保單現金價值") || tool.includes("不</strong>產生整付保單"),'Do not infer single-premium benefits')
+assert.ok(tool.includes("不產生整付保單的現金價值"),'Do not infer single-premium benefits')
 const workspace=read('docs/.vitepress/theme/components/SalesWorkspace.vue')
 for(const path of ['/tools/gs-single-premium/','/tools/premium-calculator/','/tools/combo-calculator/',
  '/tools/proposal-generator/','/promotions','/policy-management']){
