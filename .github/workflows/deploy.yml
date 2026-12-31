@@ -50,6 +50,8 @@ jobs:
           cmp docs/public/tools/combo-calculator/index.html docs/.vitepress/dist/tools/combo-calculator/index.html
       - name: Verify restored combination pricing and JPG preview
         run: node scripts/test_combo_restore.mjs
+      - name: Verify GS single-premium pricing and complete sales workspace
+        run: node scripts/test_sales_workspace_offers.mjs
       - name: Verify shared offer rates and workspace
         run: |
           node scripts/test_shared_offer_rates.mjs
