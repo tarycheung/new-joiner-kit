@@ -19,10 +19,12 @@ import PremiumCalculator from './components/PremiumCalculator.vue'
 import PaymentChannelChooser from './components/PaymentChannelChooser.vue'
 import FirstPolicyFlow from './components/FirstPolicyFlow.vue'
 import BusinessPracticeFlow from './components/BusinessPracticeFlow.vue'
+import { installStandaloneLinkNavigation } from './standalone-links'
 import './custom.css'
 export default {
   extends: DefaultTheme,
   enhanceApp({ app }: { app: any }) {
+    installStandaloneLinkNavigation()
     app.component('Paper3Quiz', Paper3Quiz)
     app.component('Paper5Quiz', Paper5Quiz)
     app.component('Paper1Quiz', Paper1Quiz)
