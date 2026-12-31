@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, rmSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -32,5 +32,10 @@ try{
   assert.equal(parseOfficialHtml('<p>USD/HKD 7.8123</p>'),null)
   assert.equal(parseOfficialHtml('<p>生效日期：2026-12-01 USD/HKD 6.3</p>'),null)
   assert.equal(validRate({usdToHkd:7.8,effectiveDate:'2026-12-01',retrievedAt:stamp,sourceUrl:'https://example.com'}),false)
+  const ui=readFileSync('docs/.vitepress/theme/components/PremiumCalculator.vue','utf8')
+  assert.ok(ui.includes('!verifiedConversion.value || historicalEstimate.value'),
+    'Historical cache must never auto-populate a payment amount')
+  assert.ok(ui.includes("source.value === 'manual'"),
+    'Verified manual channel must remain available')
   console.log('Premium conversion and official-rate validation tests passed.')
 } finally {rmSync(tmp,{recursive:true,force:true})}
