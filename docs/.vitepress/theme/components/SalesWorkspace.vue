@@ -3,6 +3,13 @@ defineProps({
   section: { type: String, required: true }
 })
 
+function openTool(event, href) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  event.preventDefault()
+  event.stopPropagation()
+  // Static tool HTML must load as a document rather than a VitePress route.
+  window.location.assign(href)
+}
 const featured = [
   {
     title: 'GS 計劃書宣傳圖生成器',
@@ -65,7 +72,7 @@ const icons = {
   <div v-if="section === 'tools'" class="sw-workspace">
     <div class="sw-feature-grid">
       <a v-for="item in featured" :key="item.href"
-         :href="item.href" target="_self"
+         :href="item.href" target="_self" @click="openTool($event,item.href)" @click="openTool($event,item.href)"
          class="sw-feature-card" :class="{ 'sw-feature-primary': item.featured }">
         <div class="sw-feature-top">
           <span class="sw-icon sw-icon-large">
