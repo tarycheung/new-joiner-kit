@@ -1,4 +1,19 @@
 <script setup>
+import { computed, onMounted, ref } from 'vue'
+import promotions from '../data/public-promotions.json'
+import { hongKongISODate, promotionStatus } from '../data/promotion-status'
+const today = ref('')
+onMounted(() => { today.value = hongKongISODate(new Date()) })
+const activeCount = computed(() => today.value
+  ? promotions.offers.filter(o => ['current','ending'].includes(promotionStatus(today.value,o.startDate,o.endDate))).length
+  : null)
+const featuredOfferIds = ['q4-savings','cross-sell','advance4','harvest']
+const featuredOffers = featuredOfferIds.map(id=>promotions.offers.find(o=>o.id===id)).filter(Boolean)
+const offerLabel = offer => {
+  if (!today.value) return '活動日期按香港時間更新'
+  const state=promotionStatus(today.value,offer.startDate,offer.endDate)
+  return state==='expired'?'已結束':state==='ending'?'即將截止':state==='upcoming'?'尚未開始':'活動期間'
+}
 defineProps({
   section: { type: String, required: true }
 })
@@ -16,14 +31,14 @@ const featured = [
   },
   {
     title: 'GS 整付宣傳圖',
-    subtitle: '一次性繳費 · 測試版 V0.2',
-    description: '獨立的整付試算工具，沿用五年版圖片樣式；預設35歲男性、USD 100,000及85年不提款利益表。',
+    subtitle: '一次性繳費 · 測試版 V0.3',
+    description: '與五年繳版同款深綠JPG，附85年歷史利益表；整付折扣級距連接共用資料庫，可手動試算。',
     href: '/tools/gs-single-premium/',
     icon: 'wallet',
     tags: ['整付', '85 年利益', '同款 JPG', '歷史預設'],
     action: '測試整付版本',
     featured: false,
-    caution: '原建議書3%折扣為2026年9月歷史資料，未確認為現行優惠。'
+    caution: '整付優惠資料庫列有2026年3%／3.5%／4%折扣級距，截止12月31日；85年利益預設仍是2026年9月的歷史建議書。'
   }
 ]
 const calculators = [
@@ -104,6 +119,22 @@ const icons = {
       </a>
     </div>
   </div>
+  <div v-else-if="section === 'promotions'" class="sw-promo-wrap">
+    <div class="sw-promo-summary">
+      <span><strong>{{ promotions.offers.length }}</strong> 項官方優惠索引</span>
+      <span v-if="activeCount !== null"><strong>{{ activeCount }}</strong> 項仍處於所載期間</span>
+      <span>優惠總覽覆核：{{promotions.lastReviewed}}</span>
+    </div>
+    <div class="sw-promo-grid">
+      <div v-for="offer in featuredOffers" :key="offer.id" class="sw-promo-card">
+        <div class="sw-promo-top"><span>{{offerLabel(offer)}}</span><span>截止 {{offer.endDate}}</span></div>
+        <h3>{{offer.title}}</h3>
+        <p>{{offer.summary}}</p>
+        <div class="sw-promo-actions"><a href="/promotions">查看詳情</a><a :href="offer.sourceUrl" target="_blank" rel="noopener noreferrer">官方單張 ↗</a></div>
+      </div>
+    </div>
+    <p class="sw-promo-footnote">活動狀態按香港日期顯示；屆滿後不會將2026年優惠自動延續至2027年。仍可使用試算器作歷史情境比較，但正式報價以公司當期條款為準。</p>
+  </div>
   <div v-else-if="section === 'resources'" class="sw-resource-grid">
     <a v-for="item in resources" :key="item.href" :href="item.href" target="_self" class="sw-resource-card">
       <span class="sw-icon">
@@ -159,4 +190,6 @@ const icons = {
 @media(max-width:760px){.sw-feature-grid,.sw-calculator-grid{grid-template-columns:1fr}.sw-feature-card{padding:18px}.sw-feature-card h3{font-size:19px}}
 @media(max-width:600px){.sw-resource-grid{grid-template-columns:1fr;gap:10px}.sw-tool-card{padding:15px}.sw-resource-card{padding:12px}.sw-feature-grid{gap:12px}.sw-feature-card,.sw-tool-card,.sw-resource-card{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){.sw-feature-card,.sw-tool-card,.sw-resource-card{transition:none;transform:none!important}}
+.sw-promo-wrap{margin:16px 0 28px;min-width:0}.sw-promo-summary{display:flex;gap:10px;flex-wrap:wrap;background:var(--vp-c-bg-soft);border:1px solid var(--vp-c-divider);border-radius:12px;padding:13px 15px;color:var(--vp-c-text-2);font-size:13px}.sw-promo-summary span{padding-right:12px}.sw-promo-summary strong{font-variant-numeric:tabular-nums;color:var(--vp-c-brand-1)}.sw-promo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.sw-promo-card{min-width:0;border:1px solid var(--vp-c-divider);border-radius:13px;padding:17px;background:var(--vp-c-bg);display:flex;flex-direction:column;gap:8px}.sw-promo-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;color:var(--vp-c-text-2)}.sw-promo-top span:first-child{border-radius:5px;background:var(--vp-c-bg-soft);padding:2px 6px;color:var(--vp-c-brand-1);font-weight:650}.sw-promo-card h3{font-size:17px;margin:0;line-height:1.5}.sw-promo-card p{font-size:13px;line-height:1.65;color:var(--vp-c-text-2);margin:0;flex:1}.sw-promo-actions{display:flex;gap:16px;flex-wrap:wrap}.sw-promo-actions a{font-size:13px;color:var(--vp-c-brand-1);font-weight:650}.sw-promo-footnote{font-size:12px;color:var(--vp-c-text-2);line-height:1.65;margin-top:12px}
+@media(max-width:600px){.sw-promo-grid{grid-template-columns:1fr}.sw-promo-summary{padding:12px}}
 </style>

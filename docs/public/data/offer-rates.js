@@ -9,7 +9,13 @@ const D={
     "start": "2026-10-27",
     "end": "2026-12-31",
     "verified": true,
+    "singlePremiumSource": "https://www.manulife.com.hk/content/dam/insurance/hk/zh-hk/documents/promotions/savings-retirement.pdf",
     "rates": {
+      "0": [
+        [0, 3, 0],
+        [1000000, 3.5, 0],
+        [3000000, 4, 0]
+      ],
       "2": [
         [
           5000,
