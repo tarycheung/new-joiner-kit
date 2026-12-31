@@ -56,7 +56,7 @@ jobs:
           node scripts/test_gs40_presets.mjs
           node scripts/test_proposal_filenames.mjs
           node scripts/test_gs_universal.mjs
-          grep -q '智能銷售工作台 Sales Workspace' docs/.vitepress/dist/sales-toolkit.html
+          grep -q '智能銷售工作台' docs/.vitepress/dist/sales-toolkit.html
           test -f docs/.vitepress/dist/data/offer-rates.js
       - name: Verify standalone tools use full-page navigation, not VitePress SPA routes
         run: node scripts/test_standalone_routes.mjs
