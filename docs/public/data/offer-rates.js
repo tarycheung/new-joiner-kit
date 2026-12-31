@@ -653,5 +653,23 @@ function lookupBase(id,currency,term,amount,day=hkDate()){
  const age=Math.round((Date.parse(day+'T00:00:00Z')-Date.parse(review.dataReviewedAt+'T00:00:00Z'))/86400000);
  return {status:!inPeriod?'inactive':age>=0&&age<=7?'matched':'stale',d1:tier[1],d2:tier[2],threshold:tier[0],end:product.end,reviewedAt:review.dataReviewedAt};
 }
-root.NJ_OFFER_RATES={D,R,review,hkDate,lookupBase};
+const singlePremiumReferences=Object.freeze({
+  gs:{
+    title:'GS 宏摯傳承｜整付歷史建議書參考',
+    paymentTerm:1,
+    currency:'USD',
+    historicalPremium:100000,
+    discountPercent:3,
+    discountAmount:3000,
+    illustrationDate:'2026-09-20',
+    illustrationExpiry:'2026-10-19',
+    campaignReference:'2600064',
+    verifiedCurrent:false,
+    status:'historical-example-only',
+    benefitDataUrl:'/data/gs-single-illustration-20260920.json',
+    testToolUrl:'/tools/gs-single-premium/',
+    note:'原建議書的3%整付折扣僅供歷史情境試算，並未核實為2026年12月31日當期適用優惠。'
+  }
+});
+root.NJ_OFFER_RATES={D,R,review,hkDate,lookupBase,singlePremiumReferences};
 })(globalThis);
