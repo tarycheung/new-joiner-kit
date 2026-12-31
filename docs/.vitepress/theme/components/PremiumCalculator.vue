@@ -24,7 +24,7 @@ const verifiedConversion = computed(() => source.value === 'manual'
   : (source.value === 'published-cache' || source.value === 'official-live') && !!rate.value)
 // A historical figure can illustrate the calculation, but is never a payment quotation.
 const historicalEstimate = computed(() => source.value !== 'manual' && !!rate.value && !isToday.value)
-const converted = computed(() => amount.value === null || !usdRate.value || !verifiedConversion.value
+const converted = computed(() => amount.value === null || !usdRate.value || !verifiedConversion.value || historicalEstimate.value
   ? null : premiumHkd(amount.value, usdRate.value))
 const hkToday = () => {
   const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date())
