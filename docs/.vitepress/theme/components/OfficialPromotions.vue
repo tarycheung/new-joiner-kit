@@ -100,7 +100,7 @@ function statusName(o: Offer) {
             <dd v-else>未核對</dd>
           </div>
           <div><dt>批核截止</dt><dd><time v-if="review" :datetime="review.approvalDeadline">{{formatDate(review.approvalDeadline)}}</time><span v-else>未核對</span></dd></div>
-          <div><dt>條款核對狀態</dt><dd :class="{ 'promo-conflict': review?.status === 'source-conflict' }">{{ review?.status === 'source-conflict' ? '待核實：單張日期不一致' : review ? '已核對條款所列日期' : '僅整理官網推廣期' }}</dd></div>
+          <div><dt>條款核對狀態</dt><dd :class="{ 'promo-conflict': review?.status === 'source-conflict' }">{{ review?.status === 'source-conflict' ? '官網與單張日期不同，請核對正式條款' : review ? '已核對條款所列日期' : '僅整理官網推廣期' }}</dd></div>
         </dl>
         <p v-if="review?.status === 'source-conflict'" class="promo-conflict-note">{{review.note}}</p>
         <div class="promo-products">
