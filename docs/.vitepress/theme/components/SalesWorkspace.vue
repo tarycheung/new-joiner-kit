@@ -18,6 +18,13 @@ defineProps({
   section: { type: String, required: true }
 })
 
+function openTool(event, href) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  event.preventDefault()
+  event.stopPropagation()
+  // Static tool HTML must load as a document rather than a VitePress route.
+  window.location.assign(href)
+}
 const featured = [
   {
     title: 'GS 計劃書宣傳圖生成器',
@@ -80,7 +87,7 @@ const icons = {
   <div v-if="section === 'tools'" class="sw-workspace">
     <div class="sw-feature-grid">
       <a v-for="item in featured" :key="item.href"
-         :href="item.href" target="_self"
+         :href="item.href" target="_self" @click="openTool($event,item.href)"
          class="sw-feature-card" :class="{ 'sw-feature-primary': item.featured }">
         <div class="sw-feature-top">
           <span class="sw-icon sw-icon-large">
@@ -103,7 +110,7 @@ const icons = {
       <p>先核對付款安排與優惠，再製作客戶展示方案。</p>
     </div>
     <div class="sw-calculator-grid">
-      <a v-for="item in calculators" :key="item.href" :href="item.href" target="_self" class="sw-tool-card">
+      <a v-for="item in calculators" :key="item.href" :href="item.href" target="_self" @click="openTool($event,item.href)" class="sw-tool-card">
         <div class="sw-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

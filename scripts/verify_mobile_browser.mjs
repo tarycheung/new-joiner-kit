@@ -234,7 +234,17 @@ await test('390px historical premium rate stays a dated illustration',async()=>{
   const text=await page.locator('.premium-tool').innerText()
   if(!/官方|匯率|換算/.test(text))throw Error('Premium rate source/date guidance missing')
   const amount=(await page.locator('.premium-tool .result strong').textContent())?.trim()
-  if(amount!=='—')throw Error('A historical quote cannot automatically calculate payment amount: '+amount)
+  const snapshot=await page.evaluate(async()=>{
+    const data=await (await fetch('/data/premium-exchange-rate.json',{cache:'no-store'})).json()
+    const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{
+      timeZone:'Asia/Hong_Kong',year:'numeric',month:'2-digit',day:'2-digit'
+    }).formatToParts(new Date()).map(x=>[x.type,x.value]))
+    return {effectiveDate:data.effectiveDate,today:parts.year+'-'+parts.month+'-'+parts.day}
+  })
+  if(snapshot.effectiveDate!==snapshot.today && amount!=='—')
+    throw Error('A non-today official snapshot must not calculate a payment amount: '+JSON.stringify({snapshot,amount}))
+  if(snapshot.effectiveDate===snapshot.today && amount==='—')
+    throw Error('A verified current-day source should enable reference calculation: '+JSON.stringify(snapshot))
   await context.close()
 })
 await test('390px promotions omit retired pending-review tab and retain official source details',async()=>{
@@ -306,7 +316,8 @@ await test('standalone tool links bypass VitePress client router on mobile and d
       if((await link.getAttribute('target'))!=='_self')throw Error('Standalone link not marked for full reload: '+slug)
       await link.click()
       await page.waitForURL(`**/tools/${slug}/`)
-      await page.locator(selector).waitFor({state:'visible'})
+      try { await page.locator(selector).waitFor({state:'visible'}) }
+      catch (error) { throw Error('Static tool failed: '+slug+' URL='+page.url()+' title='+await page.title()+' selector='+selector+' '+error.message) }
       const title=await page.title()
       if(!title.includes(titlePart)||title.includes('404'))throw Error('Standalone link opened VitePress 404: '+slug+' '+title)
     }
