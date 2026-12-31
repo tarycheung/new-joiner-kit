@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="GS 宏摯傳承整付保費折扣快捷試算，採用 New Joiner Kit 共用優惠資料庫。">
+  <title>GS 整付優惠試算｜New Joiner Kit</title>
+  <style>
+    :root{color-scheme:light;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--green:#116246;--green2:#0d4e39;--mint:#e9f5ee;--border:#d9e6de;--text:#163529;--muted:#56675e;--bg:#f7faf8}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);line-height:1.65}
+    a{color:var(--green)}header{background:var(--green2);color:#fff;padding:28px max(20px,calc((100vw - 900px)/2));}
+    header a{color:#d8f2e3;font-size:13px;text-decoration:none}h1{font-size:clamp(24px,4vw,32px);margin:9px 0 4px}header p{margin:0;color:#d9eee3;font-size:14px}
+    main{max-width:900px;margin:24px auto;padding:0 18px 45px}section{border:1px solid var(--border);border-radius:16px;background:#fff;padding:22px;margin-bottom:16px}
+    h2{font-size:18px;margin:0 0 13px}p{margin:8px 0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
+    label{display:block;font-weight:650;font-size:14px;margin-bottom:7px}input,select{width:100%;height:48px;border:1px solid #b6cbc1;border-radius:9px;padding:10px 12px;font-size:17px;color:var(--text);background:#fff;min-width:0}
+    input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #21a36b;outline-offset:3px}
+    .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+    .metric{min-width:0;padding:16px 12px;border-radius:11px;background:var(--mint)}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:clamp(19px,3vw,25px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+    .metric.net{background:var(--green2);color:white}.metric.net span{color:#e0eee5}.help{font-size:13px;color:var(--muted);line-height:1.7}
+    .notice{background:#f2f7f4;border-left:3px solid var(--green);border-radius:5px;padding:12px 14px;font-size:14px}
+    .tiers{width:100%;border-collapse:collapse;font-size:14px}.tiers th,.tiers td{padding:11px 12px;border-bottom:1px solid var(--border);text-align:left}.tiers td:last-child,.tiers th:last-child{text-align:right}
+    .tiers tr.selected{background:var(--mint);font-weight:700}.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.links a{padding:10px 13px;border:1px solid var(--border);border-radius:9px;text-decoration:none;font-size:14px;font-weight:650;min-height:44px}
+    .links a.primary{color:#fff;background:var(--green);border-color:var(--green)}
+    .tiny{font-size:12px;color:var(--muted)}
+    @media(max-width:600px){header{padding:22px 18px}main{margin:15px auto}.fields{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.metric.net{grid-column:span 2}section{padding:17px}}
+    @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111b16;--text:#e4f0e8;--muted:#afc1b6;--border:#425e4e;--mint:#183b2d}section{background:#172820}.notice{background:#1c392b}input,select{color:var(--text);background:#1d3427;border-color:#627b69}.tiers tr.selected{background:#1a4631}.metric.net{background:#1c6044}}
+  </style>
+</head>
+<body>
+<header>
+  <a href="/sales-toolkit">← 返回銷售工作台</a>
+  <h1>GS 整付｜保費優惠快捷試算</h1>
+  <p>宏摯傳承保險計劃 · USD · 單次繳付 · 資料來自共用優惠級距</p>
+</header>
+<main>
+  <section aria-labelledby="calculator-title">
+    <h2 id="calculator-title">輸入標準整付保費</h2>
+    <div class="fields">
+      <div><label for="amount">標準整付保費（USD）</label><input id="amount" type="number" min="1" max="1000000000" step="1000" value="100000" inputmode="decimal" required></div>
+      <div><label for="currency">繳費方式及貨幣</label><select id="currency"><option value="USD">整付 · USD（僅此貨幣有已整理級距）</option></select></div>
+    </div>
+    <div class="metrics" role="status" aria-live="polite">
+      <div class="metric"><span>適用參考折扣</span><strong id="discount">—</strong></div>
+      <div class="metric"><span>優惠折扣金額</span><strong id="saved">—</strong></div>
+      <div class="metric net"><span>折扣後保費（未計徵費）</span><strong id="net">—</strong></div>
+    </div>
+    <p id="status" class="notice">正在讀取網站共用優惠資料庫…</p>
+    <p class="help">此工具只計算保費折扣，**不**產生整付保單的現金價值、提款、回本年度或 IRR。以上項目須按正式建議書核對。折扣不包括保監局徵費、外匯差額及其他可能費用。</p>
+  </section>
+  <section>
+    <h2>宏摯傳承 GS｜整付折扣級距</h2>
+    <table class="tiers"><thead><tr><th scope="col">標準整付保費（USD）</th><th scope="col">參考折扣</th></tr></thead>
+      <tbody id="tier-rows"><tr><td colspan="2">資料庫載入中…</td></tr></tbody></table>
+    <p class="tiny" id="source-date">原推廣期間：2026 年 10 月 27 日至 2026 年 12 月 31 日。</p>
+    <div class="links">
+      <a class="primary" href="/promotions">查看網站產品優惠</a>
+      <a href="https://www.manulife.com.hk/zh-hk/individual/promotions/latest-customer-offers.html" target="_blank" rel="noopener noreferrer">宏利官方優惠總覽 ↗</a>
+      <a href="/tools/proposal-generator/">5 年繳計劃書宣傳圖（非整付）</a>
+    </div>
+  </section>
+  <p class="tiny">工具僅供教育及方案試算。2027 年新推廣（如有）必須核實並更新資料庫後方可視為適用；即使優惠過期，試算及瀏覽仍正常，不等於該折扣可供正式投保。請勿輸入客戶姓名、保單號碼或其他個人資料。</p>
+</main>
+<script src="/data/offer-rates.js"></script>
+<script>
+(function(){
+  const amountEl=document.getElementById('amount');
+  const status=document.getElementById('status');
+  const discount=document.getElementById('discount');
+  const saved=document.getElementById('saved');
+  const net=document.getElementById('net');
+  const rows=document.getElementById('tier-rows');
+  const source=document.getElementById('source-date');
+  const db=globalThis.NJ_OFFER_RATES;
+  const fmt=(n)=>'USD '+new Intl.NumberFormat('en-US',{maximumFractionDigits:2,minimumFractionDigits:2}).format(n);
+  const percent=(v)=>Number(v).toLocaleString('en-US',{maximumFractionDigits:1})+'%';
+  if(!db || !db.D?.gs?.rates?.[0]){
+    status.textContent='網站共用優惠資料庫無法載入；不顯示未核實試算數字。';
+    return;
+  }
+  const tiers=db.D.gs.rates[0];
+  const year=db.hkDate();
+  const dates=db.D.gs;
+  source.textContent='資料庫所載推廣期：'+dates.start+' 至 '+dates.end+'；僅供參考。';
+  function render(){
+    const value=Number(amountEl.value);
+    const valid=Number.isFinite(value)&&value>0&&value<=1e9;
+    const result=valid?db.lookupBase('gs','USD',0,value,year):{status:'unsupported',d1:0};
+    discount.textContent=valid&&result.status!=='unsupported'?percent(result.d1):'—';
+    saved.textContent=valid&&result.status!=='unsupported'?fmt(value*result.d1/100):'—';
+    net.textContent=valid&&result.status!=='unsupported'?fmt(value*(1-result.d1/100)):'—';
+    if(!valid) status.textContent='請輸入大於 0、且不超過 10 億美元的標準整付保費。';
+    else if(result.status==='inactive')status.textContent='本期推廣已於 '+dates.end+' 結束；仍可作歷史試算及檢視級距，實際投保須核對新的正式條款。';
+    else status.textContent='本期優惠資料庫列示有效至 '+dates.end+'；折扣僅適用符合所有推廣條件的保單，請以正式單張為準。';
+    rows.innerHTML=tiers.map((tier,i)=>{
+      const next=tiers[i+1];
+      const label=i===0?'低於 '+tiers[1][0].toLocaleString('en-US'):
+        next?Number(tier[0]).toLocaleString('en-US')+' 至低於 '+Number(next[0]).toLocaleString('en-US'):
+        Number(tier[0]).toLocaleString('en-US')+' 或以上';
+      const active=valid&&value>=tier[0]&&(!next||value<next[0]);
+      return '<tr'+(active?' class="selected"':'')+'><td>'+label+'</td><td>'+percent(tier[1])+'</td></tr>';
+    }).join('');
+  }
+  amountEl.addEventListener('input',render);
+  render();
+})();
+</script>
+</body>
+</html>
