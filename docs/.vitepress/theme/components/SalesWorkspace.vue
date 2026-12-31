@@ -1,28 +1,162 @@
 <script setup>
-defineProps({ section: { type: String, required: true } })
-const tools = [
- {title:'提前預繳優惠計算器',icon:'calculator',href:'/tools/premium-calculator/',description:'美元五年繳費方案：試算首兩年保費折扣、預繳利息及保監局徵費。',tags:['預繳利息','保費折扣','JPG 生成']},
- {title:'組合投保優惠計算器',icon:'layers',href:'/tools/combo-calculator/',description:'指定人壽／危疾保障搭配合資格儲蓄計劃，核對第二年度額外保費優惠。',tags:['產品配對','組合優惠','JPG 生成']}
+defineProps({
+  section: { type: String, required: true }
+})
+
+const featured = [
+  {
+    title: 'GS 計劃書宣傳圖生成器',
+    subtitle: '五年繳費 · 主要工具',
+    description: '使用現有 GS 五年繳費母版，整理不提款／提款方案、年度現金價值及回報，輸出同款深綠高清 JPG。',
+    href: '/tools/proposal-generator/',
+    icon: 'chart',
+    tags: ['5 年繳費', '提款／不提款', '年度利益表', 'JPG 匯出'],
+    action: '開啟五年繳費生成器',
+    featured: true
+  },
+  {
+    title: 'GS 整付宣傳圖',
+    subtitle: '一次性繳費 · 測試版 V0.2',
+    description: '獨立的整付試算工具，沿用五年版圖片樣式；預設35歲男性、USD 100,000及85年不提款利益表。',
+    href: '/tools/gs-single-premium/',
+    icon: 'wallet',
+    tags: ['整付', '85 年利益', '同款 JPG', '歷史預設'],
+    action: '測試整付版本',
+    featured: false,
+    caution: '原建議書3%折扣為2026年9月歷史資料，未確認為現行優惠。'
+  }
 ]
-const resources=[
- {title:'最新產品優惠',description:'查看公司公開推廣及官方條款',href:'/promotions',icon:'ticket'},
- {title:'客戶異議及銷售話術',description:'常見客戶問題及專業溝通演練',href:'/objection-roleplay',icon:'message'},
- {title:'首次面談與 FNA 實戰',description:'需求分析、提問及面談流程',href:'/fna-interview',icon:'clipboard'}
+const calculators = [
+  {
+    title: '提前預繳計算器',
+    description: '整合五年繳保費折扣、預繳利息及保費徵費，快速比較付款安排。',
+    href: '/tools/premium-calculator/',
+    icon: 'calculator',
+    tags: ['預繳4年', '折扣及利息', '圖片生成'],
+    action: '試算預繳方案'
+  },
+  {
+    title: '組合優惠計算器',
+    description: '比較指定保障及合資格儲蓄計劃的配搭與額外優惠；結果需核對最新活動細則。',
+    href: '/tools/combo-calculator/',
+    icon: 'layers',
+    tags: ['產品配搭', '額外折扣', '圖片生成'],
+    action: '試算組合方案'
+  }
 ]
-const icons={calculator:'M5 3h14v18H5z M8 7h8 M8 11h1 M12 11h1 M16 11h1 M8 15h1 M12 15h1 M16 15h1 M8 18h1 M12 18h1 M16 18h1',layers:'M12 3 22 8 12 13 2 8 12 3 M2 12l10 5 10-5 M2 16l10 5 10-5',ticket:'M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z M13 7v2 M13 11v2 M13 15v2',message:'M4 4h16v13H9l-5 4z M8 9h8 M8 12h5',clipboard:'M9 4H5v17h14V4h-4 M9 2h6v5H9z M8 12h8 M8 16h6'}
+const resources = [
+  { title: '產品優惠', description: '查看當期公開活動、產品資格及官方優惠文件', href: '/promotions', icon: 'ticket' },
+  { title: '保單管理', description: '保費匯率試算、首期／續期付款方式及付款指引', href: '/policy-management', icon: 'wallet' },
+  { title: '首次面談與 FNA', description: '需求分析、面談提問與首次接觸練習', href: '/fna-interview', icon: 'clipboard' },
+  { title: '客戶異議與溝通', description: '常見反對理由、專業回應與情境演練', href: '/objection-roleplay', icon: 'message' }
+]
+const icons = {
+  chart: 'M3 3v18h18 M7 17v-5 M12 17V8 M17 17V4',
+  wallet: 'M3 6h16v14H3z M3 10h18v7h-5a2 2 0 0 1 0-4h5 M7 6V4h12',
+  calculator: 'M5 3h14v18H5z M8 7h8 M8 11h1 M12 11h1 M16 11h1 M8 15h1 M12 15h1 M16 15h1',
+  layers: 'M12 3 22 8 12 13 2 8 12 3 M2 12l10 5 10-5 M2 16l10 5 10-5',
+  ticket: 'M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z M13 7v2 M13 11v2 M13 15v2',
+  message: 'M4 4h16v13H9l-5 4z M8 9h8 M8 12h5',
+  clipboard: 'M9 4H5v17h14V4h-4 M9 2h6v5H9z M8 12h8 M8 16h6'
+}
 </script>
+
 <template>
-<div v-if="section==='tools'" class="sw-tools">
- <a class="sw-card sw-feature" href="/tools/proposal-generator/" target="_self">
-  <div class="sw-top"><span class="sw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18 M7 17v-5 M12 17V8 M17 17V4"/></svg></span><span class="sw-status">公開測試</span></div>
-  <h3>計劃書宣傳圖生成器</h3><p>宏摯傳承 GS 通用預設及比例試算，或手動輸入關鍵年度利益數據（支援宏摯傳承及宏摯家傳承）。</p>
-  <div class="sw-tags"><span>提款／不提款</span><span>自動匹配保費優惠</span><span>IRR及財富增長圖表</span><span>高清 JPG</span></div>
-  <span class="sw-action">開啟生成器 <span aria-hidden="true">→</span></span>
- </a>
- <div class="sw-grid"><a v-for="tool in tools" :key="tool.href" :href="tool.href" target="_self" class="sw-card"><span class="sw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="icons[tool.icon]"/></svg></span><h3>{{tool.title}}</h3><p>{{tool.description}}</p><div class="sw-tags"><span v-for="tag in tool.tags" :key="tag">{{tag}}</span></div><span class="sw-action">開始試算 <span aria-hidden="true">→</span></span></a></div>
-</div>
-<div v-else class="sw-resources"><a v-for="r in resources" :key="r.href" :href="r.href" class="sw-resource"><span class="sw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="icons[r.icon]"/></svg></span><span class="sw-resource-text"><strong>{{r.title}}</strong><small>{{r.description}}</small></span><span aria-hidden="true" class="sw-arrow">›</span></a></div>
+  <div v-if="section === 'tools'" class="sw-workspace">
+    <div class="sw-feature-grid">
+      <a v-for="item in featured" :key="item.href"
+         :href="item.href" target="_self"
+         class="sw-feature-card" :class="{ 'sw-feature-primary': item.featured }">
+        <div class="sw-feature-top">
+          <span class="sw-icon sw-icon-large">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path :d="icons[item.icon]"/>
+            </svg>
+          </span>
+          <span class="sw-overline">{{ item.subtitle }}</span>
+        </div>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+        <div class="sw-tags"><span v-for="tag in item.tags" :key="tag">{{ tag }}</span></div>
+        <p v-if="item.caution" class="sw-caution">{{ item.caution }}</p>
+        <span class="sw-action">{{ item.action }} <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+    <div class="sw-subheading">
+      <h3>保費及優惠試算</h3>
+      <p>先核對付款安排與優惠，再製作客戶展示方案。</p>
+    </div>
+    <div class="sw-calculator-grid">
+      <a v-for="item in calculators" :key="item.href" :href="item.href" target="_self" class="sw-tool-card">
+        <div class="sw-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path :d="icons[item.icon]"/>
+          </svg>
+        </div>
+        <div class="sw-tool-body">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+          <div class="sw-tags"><span v-for="tag in item.tags" :key="tag">{{ tag }}</span></div>
+          <span class="sw-inline-link">{{ item.action }} <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div v-else-if="section === 'resources'" class="sw-resource-grid">
+    <a v-for="item in resources" :key="item.href" :href="item.href" target="_self" class="sw-resource-card">
+      <span class="sw-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path :d="icons[item.icon]"/>
+        </svg>
+      </span>
+      <span class="sw-resource-copy">
+        <strong>{{ item.title }}</strong>
+        <small>{{ item.description }}</small>
+      </span>
+      <span class="sw-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
 </template>
+
 <style scoped>
-.sw-tools,.sw-grid,.sw-resources{display:grid;gap:14px;margin:16px 0 22px;min-width:0}.sw-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}.sw-card,.sw-resource{display:flex;min-width:0;text-decoration:none!important;color:var(--vp-c-text-1)!important;border:1px solid var(--vp-c-divider);border-radius:14px;background:var(--vp-c-bg-soft);padding:20px;transition:border-color .15s,box-shadow .15s}.sw-card{flex-direction:column;align-items:flex-start;gap:12px}.sw-card:hover,.sw-resource:hover,.sw-card:focus-visible,.sw-resource:focus-visible{border-color:var(--vp-c-brand-1);box-shadow:0 3px 12px #0b4d3812}.sw-feature{background:#e9f3ec;border-color:#bdd6c5;color:#123e2d!important;padding:24px}.sw-top{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px}.sw-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#dbece0;color:#145d40;flex:none}.sw-icon svg{width:24px;height:24px}.sw-status{font-size:12px;color:#145d40;background:#d6e8db;border-radius:5px;padding:4px 9px}.sw-card h3{font-size:19px;line-height:1.4;margin:0;letter-spacing:0}.sw-feature h3{font-size:23px}.sw-card p{font-size:14px;line-height:1.65;margin:0;color:var(--vp-c-text-2);flex:1}.sw-feature p{color:#3c5b4c}.sw-tags{display:flex;flex-wrap:wrap;gap:6px}.sw-tags span{font-size:12px;padding:3px 8px;border-radius:5px;background:var(--vp-c-bg);color:var(--vp-c-text-2)}.sw-feature .sw-tags span{background:#f5faf6;color:#355748}.sw-action{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;font-size:14px;font-weight:650;border:1px solid var(--vp-c-divider);border-radius:8px;padding:10px 13px;margin-top:auto;color:var(--vp-c-brand-1)}.sw-feature .sw-action{background:#145d40;color:#fff;border-color:#145d40}.sw-resource{align-items:center;padding:14px;gap:12px}.sw-resource-text{display:grid;gap:4px;flex:1;min-width:0}.sw-resource-text strong{font-size:15px}.sw-resource-text small{font-size:13px;color:var(--vp-c-text-2);line-height:1.5}.sw-arrow{font-size:24px;color:var(--vp-c-text-2)}@media(max-width:600px){.sw-grid{grid-template-columns:1fr}.sw-feature{padding:18px}.sw-card{padding:16px}.sw-card h3{font-size:18px}.sw-feature h3{font-size:21px}}@media(prefers-reduced-motion:reduce){.sw-card,.sw-resource{transition:none}}
+.sw-workspace,.sw-feature-grid,.sw-calculator-grid,.sw-resource-grid{min-width:0}
+.sw-feature-grid,.sw-calculator-grid,.sw-resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 24px}
+.sw-feature-card,.sw-tool-card,.sw-resource-card{min-width:0;box-sizing:border-box;text-decoration:none!important;border:1px solid var(--vp-c-divider);border-radius:15px;color:var(--vp-c-text-1)!important;background:var(--vp-c-bg-soft);transition:box-shadow .18s,border-color .18s,transform .18s}
+.sw-feature-card:hover,.sw-tool-card:hover,.sw-resource-card:hover,.sw-feature-card:focus-visible,.sw-tool-card:focus-visible,.sw-resource-card:focus-visible{border-color:var(--vp-c-brand-1);box-shadow:0 6px 22px #0b503b15;transform:translateY(-2px);outline-offset:2px}
+.sw-feature-card{display:flex;flex-direction:column;align-items:flex-start;gap:13px;padding:22px;background:var(--vp-c-bg)}
+.sw-feature-primary{background:#0b503b;color:#fff!important;border-color:#0b503b}
+.sw-feature-card h3,.sw-tool-card h3{font-size:20px;line-height:1.4;letter-spacing:0;margin:0;font-weight:700}
+.sw-feature-card p,.sw-tool-card p{margin:0;font-size:14px;line-height:1.7;color:var(--vp-c-text-2)}
+.sw-feature-primary p{color:#dfefe6}
+.sw-feature-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sw-overline{font-size:12px;line-height:1.5;font-weight:700;color:var(--vp-c-text-2)}
+.sw-feature-primary .sw-overline{color:#d6efdf}
+.sw-icon{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:11px;background:#e3efe7;color:#0e6448}
+.sw-icon-large{width:48px;height:48px}
+.sw-feature-primary .sw-icon{background:#27765b;color:white}
+.sw-icon svg{width:24px;height:24px}
+.sw-tags{display:flex;flex-wrap:wrap;gap:6px}
+.sw-tags span{font-size:12px;line-height:1.5;padding:4px 8px;border-radius:6px;background:var(--vp-c-bg-soft);color:var(--vp-c-text-2)}
+.sw-feature-primary .sw-tags span{background:#266d53;color:#f2fff8}
+.sw-caution{font-size:12px!important;background:#fff6e2;color:#77531d!important;padding:9px 11px;border-radius:7px;line-height:1.65!important}
+.sw-action{margin-top:auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border:1px solid var(--vp-c-divider);border-radius:9px;font-size:14px;font-weight:750;color:var(--vp-c-brand-1);background:var(--vp-c-bg-soft)}
+.sw-feature-primary .sw-action{background:#fff;color:#0b503b;border-color:#fff}
+.sw-subheading{margin-top:28px}
+.sw-subheading h3{font-size:18px;margin:0 0 2px}
+.sw-subheading p{margin:0;color:var(--vp-c-text-2);font-size:13px}
+.sw-tool-card{display:flex;align-items:flex-start;gap:14px;padding:19px}
+.sw-tool-body{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
+.sw-tool-body h3{font-size:17px}
+.sw-inline-link{font-size:13px;font-weight:750;color:var(--vp-c-brand-1);margin-top:auto}
+.sw-resource-card{display:flex;align-items:center;gap:13px;padding:15px}
+.sw-resource-copy{display:flex;flex-direction:column;flex:1;gap:4px;min-width:0}
+.sw-resource-copy strong{font-size:15px;line-height:1.45}
+.sw-resource-copy small{font-size:12px;line-height:1.6;color:var(--vp-c-text-2)}
+.sw-arrow{font-size:18px;color:var(--vp-c-text-2)}
+@media(max-width:760px){.sw-feature-grid,.sw-calculator-grid{grid-template-columns:1fr}.sw-feature-card{padding:18px}.sw-feature-card h3{font-size:19px}}
+@media(max-width:600px){.sw-resource-grid{grid-template-columns:1fr;gap:10px}.sw-tool-card{padding:15px}.sw-resource-card{padding:12px}.sw-feature-grid{gap:12px}.sw-feature-card,.sw-tool-card,.sw-resource-card{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){.sw-feature-card,.sw-tool-card,.sw-resource-card{transition:none;transform:none!important}}
 </style>

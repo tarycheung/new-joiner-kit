@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {runInNewContext} from 'node:vm'
+const read=path=>readFileSync(path,'utf8')
+const path='docs/public/data/gs-single-illustration-20260920.json'
+const data=JSON.parse(read(path))
+assert.equal(data.id,'gs-single-100k-35m-20260920')
+assert.equal(data.premium,100000)
+assert.equal(data.term,1)
+assert.equal(data.currency,'USD')
+assert.equal(data.age,35)
+assert.equal(data.gender,'男')
+assert.equal(data.sourceDate,'2026-09-20')
+assert.equal(data.validUntil,'2026-10-19')
+assert.equal(data.sourceDiscount.percent,3)
+assert.equal(data.sourceDiscount.discountedPremium,97000)
+assert.equal(data.sourceDiscount.status,'historical-not-current')
+assert.equal(data.sourceDiscount.currentVerified,false)
+assert.equal(data.rows.length,85)
+for(let i=0;i<data.rows.length;i++){
+ const [year,guaranteed,bonus,total]=data.rows[i]
+ assert.equal(year,i+1)
+ assert.ok([guaranteed,bonus,total].every(n=>Number.isInteger(n)&&n>=0))
+ assert.ok(Math.abs(guaranteed+bonus-total)<=2,'Year '+year+' has an invalid guarantee/bonus sum')
+}
+assert.deepEqual(data.rows[0],[1,50000,10000,60000])
+assert.deepEqual(data.rows[24],[25,105210,336697,441907])
+assert.deepEqual(data.rows[29],[30,110031,522408,632439])
+assert.deepEqual(data.rows[84],[85,155194,20965912,21121106])
+const ctx={}
+runInNewContext(read('docs/public/data/offer-rates.js'),ctx)
+const rate=ctx.NJ_OFFER_RATES.singlePremiumReferences.gs
+assert.equal(rate.verifiedCurrent,false)
+assert.equal(rate.status,'historical-example-only')
+assert.equal(rate.discountPercent,3)
+assert.equal(rate.paymentTerm,1)
+assert.equal(rate.illustrationExpiry,'2026-10-19')
+assert.ok(!ctx.NJ_OFFER_RATES.D.gs.rates[1],'GS current 5-year promotions must not silently accept single pay')
+const page=read('docs/public/tools/gs-single-premium/index.html')
+assert.ok(page.includes('/data/gs-single-illustration-20260920.json'))
+assert.ok(page.includes('singlePremiumReferences'))
+assert.ok(page.includes('not-withdrawing')===false,'Test page must not confuse cashflow projections')
+assert.ok(page.includes('85')&&page.includes('下載 JPG'))
+assert.ok(!page.includes('5 年繳費母版。')===false || page.includes('不使用 5 年繳費母版'))
+assert.ok(read('docs/promotions.md').includes('/tools/gs-single-premium/'))
+assert.ok(read('docs/.vitepress/theme/components/SalesWorkspace.vue').includes('/tools/gs-single-premium/'))
+assert.ok(read('docs/public/tools/proposal-generator/app.mjs').includes('buildGSPlan')||read('docs/public/tools/proposal-generator/app.mjs').includes('gsMasters'),'Existing 5-year tool must remain present')
+console.log('PASS GS single pay: 85 years, USD100k/35M, historical 3%, unchanged live GS 5-year data, separate page and navigation')

@@ -17,7 +17,7 @@ try {
     await import(pathToFileURL(join(tmp,'status.mjs')).href)
   const data=JSON.parse(readFileSync('docs/.vitepress/theme/data/public-promotions.json','utf8'))
   assert.equal(data.schemaVersion,1)
-  assert.equal(data.lastReviewed,'2026-12-08')
+  assert.equal(data.lastReviewed,'2026-12-31')
   assert.equal(data.offers.length,14)
   assert.ok(data.officialHub.startsWith('https://www.manulife.com.hk/zh-hk/'))
   assert.equal(new Set(data.offers.map(o=>o.id)).size,data.offers.length)
@@ -46,9 +46,9 @@ try {
   assert.equal(promotionStatus('2027-01-01',null,'2026-12-31'),'expired')
   assert.equal(promotionStatus('2026-11-29','2026-12-01','2026-12-31'),'upcoming')
   assert.equal(promotionStatus('2026-11-29',null,'2026-12-31'),'current')
-  assert.equal(requiresSourceReview('2026-12-15','2026-12-08'),false)
-  assert.equal(requiresSourceReview('2026-12-16','2026-12-08'),true)
-  assert.equal(requiresSourceReview('2027-01-01','2026-12-08'),true)
+  assert.equal(requiresSourceReview('2027-01-07','2026-12-31'),false)
+  assert.equal(requiresSourceReview('2027-01-08','2026-12-31'),true)
+  assert.equal(requiresSourceReview('2027-01-09','2026-12-31'),true)
   assert.equal(data.offers.filter(o=>promotionStatus('2026-11-29',o.startDate,o.endDate)==='ending').length,0)
   assert.equal(data.offers.filter(o=>promotionStatus('2027-01-01',o.startDate,o.endDate)==='expired').length,13)
   assert.equal(data.offers.filter(o=>promotionStatus('2027-01-05',o.startDate,o.endDate)==='expired').length,14)
@@ -70,7 +70,7 @@ try {
     'All obsolete promotion review flags must be removed')
   assert.deepEqual(data.offers.reduce((acc,offer)=>{acc[offer.endDate]=(acc[offer.endDate]||0)+1;return acc},{}),
     {'2026-12-31':13,'2027-01-04':1})
-  assert.ok(data.sourceNote.includes('2026-12-08'))
+  assert.ok(data.sourceNote.includes('2026-12-31'))
 
 
 
