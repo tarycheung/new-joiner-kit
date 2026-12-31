@@ -9,7 +9,7 @@ export function installStandaloneLinkNavigation(): void {
   if (document.documentElement.dataset.njStandaloneLinks === '1') return
   document.documentElement.dataset.njStandaloneLinks = '1'
   document.addEventListener('click', (event: MouseEvent) => {
-    if (event.defaultPrevented || event.button !== 0 ||
+    if (event.button !== 0 ||
       event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     const target = event.target
     if (!(target instanceof Element)) return
