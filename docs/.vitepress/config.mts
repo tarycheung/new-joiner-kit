@@ -62,9 +62,9 @@ export default defineConfig({
         { text: '虛擬客戶首單演練', link: '/first-client-simulation' }
       ] },
       { text: '常用工具', items: [
-        { text: '保費計算及付款', link: '/policy-management' },
-        { text: '最新產品優惠', link: '/promotions' },
-        { text: '智能銷售工作台', link: '/sales-toolkit' }
+        { text: '保單管理', link: '/policy-management' },
+        { text: '產品優惠', link: '/promotions' },
+        { text: '銷售工作台', link: '/sales-toolkit' }
       ] }
     ],
     sidebar: [
@@ -129,16 +129,16 @@ export default defineConfig({
               { text: '保單交付後與續保服務', link: '/policy-service' },
               { text: '常見服務問題與回覆範例', link: '/service-faq' }
             ]
+          },
+          {
+            text: '05｜常用工具',
+            collapsed: true,
+            items: [
+              { text: '保單管理', link: '/policy-management' },
+              { text: '產品優惠', link: '/promotions' },
+              { text: '銷售工作台', link: '/sales-toolkit' }
+            ]
           }
-        ]
-      },
-      {
-        text: '常用工具',
-        collapsed: true,
-        items: [
-          { text: '保費計算及付款', link: '/policy-management' },
-          { text: '最新產品優惠', link: '/promotions' },
-          { text: '智能銷售工作台', link: '/sales-toolkit' }
         ]
       },
       {
