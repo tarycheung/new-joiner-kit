@@ -21,25 +21,30 @@ assert links == ["/dashboard", "/start", "/90-day-plan"], f"Unexpected Quick Sta
 for group in ("考牌及入職", "工作準備", "業務入門", "主管及日常資源"):
     assert f"text: '{group}'" in config, f"Missing navigation group {group}"
 
-# Business onboarding is grouped into the approved four learning stages plus daily tools.
-business = config.split("text: '業務入門'", 1)[1].split("text: '主管及日常資源'", 1)[0]
+# Business onboarding uses four training stages; everyday tools are a separate group.
+sidebar = config.split("text: '業務入門'", 1)[1]
+business = sidebar.split("text: '常用工具'", 1)[0]
 expected_groups = [
     "01｜產品與業務基礎",
     "02｜客戶開發與銷售技巧",
     "03｜簽單與業務實戰",
     "04｜保單服務與客戶維護",
-    "05｜常用工具",
 ]
 positions = [business.find("text: '" + label + "'") for label in expected_groups]
 assert all(p >= 0 for p in positions) and positions == sorted(positions), "Business stage order mismatch"
-expected_links = [
+expected_business_links = [
     "/products", "/fna-interview", "/objection-roleplay",
     "/workflow", "/first-case-playbook", "/first-client-simulation",
-    "/policy-service", "/service-faq",
-    "/policy-management", "/promotions", "/sales-toolkit"
+    "/policy-service", "/service-faq"
 ]
 actual_links = re.findall(r"link:\s*'([^']+)'", business)
-assert actual_links == expected_links, f"Business navigation missing, duplicated or reordered: {actual_links}"
+assert actual_links == expected_business_links, f"Business navigation changed: {actual_links}"
+
+tool_group = sidebar.split("text: '常用工具'", 1)[1].split("text: '主管及日常資源'", 1)[0]
+expected_tool_links = ["/policy-management", "/promotions", "/sales-toolkit"]
+actual_tools = re.findall(r"link:\s*'([^']+)'", tool_group)
+assert actual_tools == expected_tool_links, f"Everyday tools should be a separate navigation group: {actual_tools}"
+expected_links = expected_business_links + expected_tool_links
 
 # Keep top navigation and sidebar tool titles concise and identical.
 for title, route in [
