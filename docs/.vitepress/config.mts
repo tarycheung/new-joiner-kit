@@ -1,4 +1,6 @@
 import { defineConfig } from 'vitepress'
+import { copyFileSync } from 'node:fs'
+import { join } from 'node:path'
 
 export default defineConfig({
   lang: 'zh-Hant',
@@ -6,6 +8,13 @@ export default defineConfig({
   description: '新人入門指南 · 從入門，到專業',
   base: '/',
   cleanUrls: true,
+  buildEnd(siteConfig) {
+    // The old flat filename otherwise shadows the directory index in VitePress's
+    // extensionless preview resolver. Publish the same real application at both
+    // paths, keeping old shared URLs usable without redirect loops or drift.
+    const tools = join(siteConfig.outDir, 'tools')
+    copyFileSync(join(tools, 'premium-calculator', 'index.html'), join(tools, 'premium-calculator.html'))
+  },
   lastUpdated: false,
   markdown: {
     // Render standard Markdown task markers (- [ ] / - [x]) as accessible,

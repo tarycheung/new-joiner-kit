@@ -18,7 +18,7 @@ export function installStandaloneLinkNavigation(): void {
       (a.target && a.target !== '_self')) return
     const url = new URL(a.href, window.location.href)
     if (url.origin !== window.location.origin || !url.pathname.startsWith('/tools/')) return
-    // Let the browser load the actual static index.html, never a VitePress 404.
+    // Let the browser load the canonical directory URL, never a VitePress 404.
     event.preventDefault()
     event.stopImmediatePropagation()
     window.location.assign(url.href)

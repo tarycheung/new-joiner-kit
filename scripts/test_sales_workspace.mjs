@@ -5,10 +5,10 @@ const page=readFileSync('docs/sales-toolkit.md','utf8')
 const component=readFileSync('docs/.vitepress/theme/components/SalesWorkspace.vue','utf8')
 const nav=readFileSync('docs/.vitepress/config.mts','utf8')
 const expected=[
- ['/tools/proposal-generator/index.html','GS 計劃書宣傳圖生成器','docs/public/tools/proposal-generator/index.html'],
- ['/tools/gs-single-premium/index.html','GS 整付宣傳圖','docs/public/tools/gs-single-premium/index.html'],
- ['/tools/premium-calculator/index.html','提前預繳計算器','docs/public/tools/premium-calculator/index.html'],
- ['/tools/combo-calculator/index.html','組合優惠計算器','docs/public/tools/combo-calculator/index.html'],
+ ['/tools/proposal-generator/','GS 計劃書宣傳圖生成器','docs/public/tools/proposal-generator/index.html'],
+ ['/tools/gs-single-premium/','GS 整付宣傳圖','docs/public/tools/gs-single-premium/index.html'],
+ ['/tools/premium-calculator/','提前預繳計算器','docs/public/tools/premium-calculator/index.html'],
+ ['/tools/combo-calculator/','組合優惠計算器','docs/public/tools/combo-calculator/index.html'],
  ['/promotions','產品優惠','docs/promotions.md'],
  ['/policy-management','保單管理','docs/policy-management.md'],
  ['/fna-interview','首次面談與 FNA','docs/fna-interview.md'],
