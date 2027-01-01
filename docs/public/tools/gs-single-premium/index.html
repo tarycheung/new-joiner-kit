@@ -13,12 +13,14 @@ main{max-width:1180px;margin:auto;padding:20px 14px 60px}a{color:var(--g)}.top{d
 .single-amount-options button:focus-visible{outline:3px solid #087442;outline-offset:2px}
 .single-jpg-header{display:flex;align-items:center;justify-content:space-between;gap:12px}.single-jpg-header h1{min-width:0}
 @media(max-width:600px){.single-amount-options{gap:8px}.single-jpg-header .primary{white-space:nowrap;flex:none;padding:9px 12px;font-size:14px}.single-jpg-header h1{font-size:21px}}
+
+.single-form-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.single-form-heading h2{margin:0;min-width:0}.single-form-heading #jpg{flex:none;min-height:44px;padding:9px 15px;border-radius:10px;white-space:nowrap}@media(max-width:600px){.single-form-heading h2{font-size:17px}.single-form-heading #jpg{font-size:14px;padding:9px 12px}}
 </style></head><body><main>
 <a href="/promotions">← 返回產品優惠</a>
-<div class="single-jpg-header"><h1>GS 整付｜宣傳圖生成器</h1><button class="primary" id="jpg" disabled>生成 JPG</button></div><span class="tag">V0.3 · 公開測試</span>
+<div class="single-jpg-header"><h1>GS 整付｜宣傳圖生成器</h1></div><span class="tag">V0.3 · 公開測試</span>
 <p class="muted">與現有 GS 5 年繳費版採用同款深綠標題、六格摘要、財富增長圖、詳細年度表及方案總結。</p>
 <div class="warn"><strong>優惠與利益數據分開核對：</strong>宏利 2027 Q1 儲蓄保險優惠所列 GS 美元整付保費折扣級距為 3%／3.5%／4%，推廣截止 2027/03/31。以下 85 年利益資料則來自 <strong>2026/09/20 的歷史建議書</strong>（35 歲男性、USD 100,000），有效期至 2026/10/19；該建議書並非現行報價，不使用 5 年繳費母版。活動屆滿後優惠僅作歷史試算；生成 JPG 不會因日期而停用。</div>
-<section><h2>01｜整付方案設定</h2>
+<section><div class="single-form-heading"><h2>01｜整付方案設定</h2><button class="primary" id="jpg" disabled>生成 JPG</button></div>
 <div class="grid"><label>預設方案<select id="preset"><option>35 歲男 · USD 100,000 整付 · 2026/09 歷史建議書</option></select></label>
 <label class="single-amount-field">整付保費 USD<input id="premium" type="number" min="1000" step="1000" value="100000"></label><div class="single-amount-options" id="singleAmounts" role="group" aria-label="整付保費快捷選擇" style="grid-column:1/-1"><button type="button" data-single-premium="10000" aria-pressed="false">10K</button><button type="button" data-single-premium="15000" aria-pressed="false">15K</button><button type="button" data-single-premium="20000" aria-pressed="false">20K</button><button type="button" data-single-premium="30000" aria-pressed="false">30K</button><button type="button" data-single-premium="50000" aria-pressed="false">50K</button><button type="button" data-single-premium="100000" aria-pressed="true">100K</button></div>
 <label>整付折扣來源<select id="discountMode"><option value="auto">共用優惠資料庫</option><option value="manual">手動輸入（僅供試算）</option></select></label>
