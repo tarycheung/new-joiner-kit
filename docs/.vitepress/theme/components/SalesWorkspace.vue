@@ -30,7 +30,7 @@ const featured = [
     title: 'GS 計劃書宣傳圖生成器',
     subtitle: '五年繳費 · 主要工具',
     description: '使用現有 GS 五年繳費母版，整理不提款／提款方案、年度現金價值及回報，輸出同款深綠高清 JPG。',
-    href: '/tools/proposal-generator/index.html',
+    href: '/tools/proposal-generator/',
     icon: 'chart',
     tags: ['5 年繳費', '提款／不提款', '年度利益表', 'JPG 匯出'],
     action: '開啟五年繳費生成器',
@@ -40,7 +40,7 @@ const featured = [
     title: 'GS 整付宣傳圖',
     subtitle: '一次性繳費 · 測試版 V0.3',
     description: '與五年繳版同款深綠JPG，附85年歷史利益表；整付折扣級距連接共用資料庫，可手動試算。',
-    href: '/tools/gs-single-premium/index.html',
+    href: '/tools/gs-single-premium/',
     icon: 'wallet',
     tags: ['整付', '85 年利益', '同款 JPG', '歷史預設'],
     action: '測試整付版本',
@@ -52,7 +52,7 @@ const calculators = [
   {
     title: '提前預繳計算器',
     description: '整合五年繳保費折扣、預繳利息及保費徵費，快速比較付款安排。',
-    href: '/tools/premium-calculator/index.html',
+    href: '/tools/premium-calculator/',
     icon: 'calculator',
     tags: ['預繳4年', '折扣及利息', '圖片生成'],
     action: '試算預繳方案'
@@ -60,7 +60,7 @@ const calculators = [
   {
     title: '組合優惠計算器',
     description: '比較指定保障及合資格儲蓄計劃的配搭與額外優惠；結果需核對最新活動細則。',
-    href: '/tools/combo-calculator/index.html',
+    href: '/tools/combo-calculator/',
     icon: 'layers',
     tags: ['產品配搭', '額外折扣', '圖片生成'],
     action: '試算組合方案'

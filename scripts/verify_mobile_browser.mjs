@@ -313,10 +313,10 @@ await test('standalone tool links bypass VitePress client router on mobile and d
        ['gs-single-premium','#jpg','GS 整付']
     ]){
       await page.goto(root+'/sales-toolkit',{waitUntil:'domcontentloaded'})
-      const link=page.locator(`a[href="/tools/${slug}/index.html"]`)
+      const link=page.locator(`a[href="/tools/${slug}/"]`)
       if((await link.getAttribute('target'))!=='_self')throw Error('Standalone link not marked for full reload: '+slug)
       await link.click()
-      await page.waitForURL(`**/tools/${slug}/index.html`)
+      await page.waitForURL(`**/tools/${slug}/`)
       try { await page.locator(selector).waitFor({state:'visible'}) }
       catch (error) { throw Error('Static tool failed: '+slug+' URL='+page.url()+' title='+await page.title()+' selector='+selector+' '+error.message) }
       const title=await page.title()
@@ -324,15 +324,26 @@ await test('standalone tool links bypass VitePress client router on mobile and d
     }
     for(const [slug,selector] of [['premium-calculator','#save'],['combo-calculator','#jpg']]){
       await page.goto(root+'/promotions',{waitUntil:'domcontentloaded'})
-      const link=page.locator(`a[href="/tools/${slug}/index.html"]`)
+      const link=page.locator(`a[href="/tools/${slug}/"]`)
       if((await link.getAttribute('target'))!=='_self')throw Error('Promotion tool link not marked for full reload: '+slug)
       await link.click()
-      await page.waitForURL(`**/tools/${slug}/index.html`)
+      await page.waitForURL(`**/tools/${slug}/`)
       await page.locator(selector).waitFor({state:'visible'})
       if((await page.title()).includes('404'))throw Error('Promotions tool link opened 404: '+slug)
     }
     await context.close()
   }
+})
+await test('legacy premium URL and direct index URL converge to clean canonical path',async()=>{
+  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
+  const page=await context.newPage()
+  for(const path of ['/tools/premium-calculator.html','/tools/premium-calculator/index.html','/tools/premium-calculator/']){
+    await page.goto(root+path+'?test=1#top',{waitUntil:'domcontentloaded'})
+    await page.waitForURL('**/tools/premium-calculator/?test=1#top')
+    await page.locator('#save').waitFor({state:'visible'})
+    if((await page.title()).includes('404'))throw Error('Legacy tool path opened a 404')
+  }
+  await context.close()
 })
 // Native iPhone Safari/WeChat WebView and physical-device behavior are explicitly not simulated here.
 writeFileSync(join(reportDir,'report.json'),JSON.stringify({date:new Date().toISOString(),cases:measurements.length,failures,warnings,measurements},null,2))
