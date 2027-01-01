@@ -52,6 +52,13 @@ assert.ok(!ctx.NJ_OFFER_RATES.R.whitelist.gs.includes(0),
 const page=read('docs/public/tools/gs-single-premium/index.html')
 assert.ok(page.includes('/data/gs-single-illustration-20260920.json'))
 assert.ok(page.includes('singlePremiumReferences'))
+assert.ok(page.includes('function openJpgPreview(canvas,filename)'), 'Single-pay JPG must use the same preview workflow as other calculators')
+assert.ok(page.includes("openJpgPreview($('canvas')"), 'JPG action should open preview instead of triggering an invisible download')
+assert.ok(page.includes('MicroMessenger')&&page.includes('長按下方圖片儲存至相簿'), 'WeChat must support long-press saving')
+assert.ok(page.includes('navigator.share')&&page.includes('返回計算器'), 'Mobile system share and return controls must remain available')
+assert.ok(page.includes('download.download=filename'), 'Desktop JPG download must remain available')
+assert.ok(!page.includes("a.click()"), 'Do not revert to immediate synthetic download')
+
 assert.ok(page.includes('refreshDiscount()')&&page.includes("lookupBase('gs','USD',0"),
   'Full 85-year JPG generator must use shared live discount tiers')
 assert.ok(page.includes('discountMode')&&page.includes('manual'),'Allow manual discounts without date blocking')
