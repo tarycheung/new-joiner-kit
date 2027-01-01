@@ -32,6 +32,25 @@ main{max-width:1180px;margin:auto;padding:20px 14px 60px}a{color:var(--g)}.top{d
 </section><footer>New Joiner Kit · GS Single Premium V0.3 · Tary.C</footer>
 <script src="/data/offer-rates.js"></script>
 <script type="module">
+function openJpgPreview(canvas,filename){
+const url=canvas.toDataURL('image/jpeg',0.98);
+const wechat=/MicroMessenger/i.test(navigator.userAgent);
+const mobile=wechat||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.maxTouchPoints>1;
+const old=document.getElementById('jpg-preview-overlay');if(old)return;
+const panel=document.createElement('div');panel.id='jpg-preview-overlay';panel.setAttribute('role','dialog');panel.setAttribute('aria-label','JPG 圖片預覽');
+panel.style.cssText='position:fixed;inset:0;z-index:99999;overflow:auto;-webkit-overflow-scrolling:touch;background:#f3f6f4;color:#173e30;padding:16px;text-align:center;font:16px system-ui,sans-serif;';
+const heading=document.createElement('h2');heading.textContent='圖片生成成功';panel.append(heading);
+const tip=document.createElement('p');tip.style.cssText='color:#087442;font-weight:600';tip.textContent=wechat?'長按下方圖片儲存至相簿，再從微信相簿發送。':mobile?'可下載、分享或長按圖片儲存至相簿。':'可下載 JPG 圖片。';panel.append(tip);
+const controls=document.createElement('div');controls.style.cssText='display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0;';
+const secondary='padding:10px 12px;border:1px solid #07553d;border-radius:8px;background:white;color:#07553d;font:inherit;cursor:pointer';
+if(!wechat){const download=document.createElement('a');download.href=url;download.download=filename;download.textContent='下載 JPG';download.style.cssText='padding:10px 12px;background:#07553d;color:white;border-radius:8px;text-decoration:none';controls.append(download);
+try{if(typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&typeof File==='function'){const bytes=Uint8Array.from(atob(url.split(',')[1]),c=>c.charCodeAt(0));const file=new File([bytes],filename,{type:'image/jpeg'});if(navigator.canShare({files:[file]})){const share=document.createElement('button');share.textContent='系統分享';share.style.cssText=secondary;share.onclick=async()=>{try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')tip.textContent='分享未成功，請下載 JPG 或長按圖片儲存。'}};controls.append(share);}}}catch(e){/* Download remains available. */}}
+const close=document.createElement('button');close.textContent='返回計算器';close.style.cssText=secondary;const previous=document.body.style.overflow;close.onclick=()=>{panel.remove();document.body.style.overflow=previous};controls.append(close);panel.append(controls);
+const img=document.createElement('img');img.src=url;img.alt=filename;img.style.cssText='display:block;width:100%;max-width:1000px;height:auto;margin:auto;-webkit-touch-callout:default;user-select:auto;';panel.append(img);
+if(wechat){const fallback=document.createElement('p');fallback.style.cssText='font-size:13px;color:#52665d';fallback.textContent='若無法儲存，請透過微信右上角選單在系統瀏覽器開啟。';panel.append(fallback);}
+document.body.append(panel);document.body.style.overflow='hidden';
+}
+
 const $=id=>document.getElementById(id), fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2}),w=n=>(n/10000).toLocaleString('en-US',{maximumFractionDigits:2}),dark='#0b503b',green='#146448',ink='#153c2d',pale='#e7f1ea';
 let source=null,latest=null;
 const original=()=>{const v=window.NJ_OFFER_RATES?.singlePremiumReferences?.gs;if(!v||v.status!=='historical-example-only'||v.verifiedCurrent!==false)throw Error('原建議書歷史資料版本不符');return v};
@@ -65,6 +84,6 @@ function preview(){try{original();refreshDiscount();const v=prepare();latest=v;c
 $('metrics').replaceChildren();parts.forEach(([a,b])=>{const d=document.createElement('div');d.className='stat';const small=document.createElement('small');small.textContent=a;const strong=document.createElement('strong');strong.textContent=b;d.append(small,strong);$('metrics').append(d)});
 $('rows').replaceChildren();for(const r of v.chosen){const tr=document.createElement('tr');[r.year,fmt(r.guaranteed),fmt(r.bonus),fmt(r.total),r.multiple.toFixed(2)+'倍',(r.irr*100).toFixed(2)+'%'].forEach(x=>{const td=document.createElement('td');td.textContent=x;tr.append(td)});$('rows').append(tr)}draw(v);$('jpg').disabled=false;$('status').className='muted';$('status').textContent=(v.scaled?'保費／年齡／性別已變更，只作比例情境示例。':'已載入原始35歲男性 USD 100,000 整付母版。')+' 優惠試算及85年利益表來源不同；生成 JPG 前請核對正式條款及最新建議書。';}catch(e){latest=null;$('jpg').disabled=true;$('status').className='error';$('status').textContent=e.message}}
 function reset(){ $('premium').value=100000;$('discountMode').value='auto';$('discount').value=original().discountPercent;$('age').value=35;$('gender').value='男';$('years').value='3,5,10,15,20,25,30,40,50';$('finalYear').value='30';$('levy').value='12.95';$('theme').value='長期資產增值';$('showChart').checked=true;preview()}
-$('refresh').onclick=preview;$('reset').onclick=reset;$('premium').addEventListener('input',()=>{if(source)preview()});$('discountMode').addEventListener('change',preview);$('discount').addEventListener('input',()=>{if(source)preview()});$('jpg').onclick=()=>{if(!latest)return;const a=document.createElement('a');a.href=$('canvas').toDataURL('image/jpeg',.96);a.download='GS-整付-'+latest.s.premium+'-Y'+latest.last.year+'-歷史試算.jpg';a.click()};
+$('refresh').onclick=preview;$('reset').onclick=reset;$('premium').addEventListener('input',()=>{if(source)preview()});$('discountMode').addEventListener('change',preview);$('discount').addEventListener('input',()=>{if(source)preview()});$('jpg').onclick=()=>{if(!latest)return;openJpgPreview($('canvas'),'GS-整付-'+latest.s.premium+'-Y'+latest.last.year+'-歷史試算.jpg')};
 async function init(){try{original();const res=await fetch('/data/gs-single-illustration-20260920.json',{cache:'no-store'});if(!res.ok)throw Error('資料載入 HTTP '+res.status);source=await res.json();if(source.premium!==100000||source.term!==1||source.rows?.length!==85||source.sourceDiscount?.status!=='historical-not-current')throw Error('整付利益資料版本不完整');for(let year=1;year<=85;year++)$('finalYear').add(new Option('第 '+year+' 年',year));reset()}catch(e){$('status').className='error';$('status').textContent='無法載入整付母版：'+e.message}}init();
 </script></main></body></html>
