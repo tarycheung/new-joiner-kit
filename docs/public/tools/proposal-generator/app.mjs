@@ -95,7 +95,9 @@ function selectPreset(){
  const p=registry.find(x=>x.id===$('preset').value);
  if(p)load(p);
 }
+function syncGSPresetSelection(){const amount=Number($('gsAmount').value);$('gsAmounts').querySelectorAll('button[data-premium]').forEach(b=>b.setAttribute('aria-pressed',String(amount===Number(b.dataset.premium))))}
 function updateGS(reset=false){
+ syncGSPresetSelection();
  if(mode!=='preset'||$('preset').value!=='gs-universal')return;
  try{
   if($('gsAge').value===''||$('gsAmount').value==='')throw Error('請填妥投保年齡及年繳保費');
@@ -126,7 +128,7 @@ try{
  registry=(await response.json()).items;gsMasters=(await masterResponse.json()).items;
  buildGSPlan(gsMasters,{premium:50000,age:40,gender:'女'});
  option($('preset'),'gs-universal','宏摯傳承 GS · 通用預設／比例試算');
- for(const premium of [10000,15000,20000,30000,50000,100000]){const b=document.createElement('button');b.type='button';b.textContent=money(premium);b.setAttribute('aria-label','年度保費 USD '+money(premium));b.onclick=()=>{$('gsAmount').value=premium;updateGS()};$('gsAmounts').append(b)}
+ for(const premium of [10000,15000,20000,30000,50000,100000]){const b=document.createElement('button');b.type='button';b.textContent=money(premium);b.dataset.premium=String(premium);b.setAttribute('aria-label','年度保費 USD '+money(premium));b.setAttribute('aria-pressed',String(premium===Number($('gsAmount').value)));b.onclick=()=>{$('gsAmount').value=premium;updateGS()};$('gsAmounts').append(b)}
  if(mode==='preset'){$('preset').value='gs-universal';selectPreset()}
 }catch(e){fail(e)}
 function openJpgPreview(canvas,filename){
