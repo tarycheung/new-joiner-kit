@@ -7,7 +7,7 @@ onMounted(() => { today.value = hongKongISODate(new Date()) })
 const activeCount = computed(() => today.value
   ? promotions.offers.filter(o => ['current','ending'].includes(promotionStatus(today.value,o.startDate,o.endDate))).length
   : null)
-const featuredOfferIds = ['q4-savings','cross-sell','advance4','harvest']
+const featuredOfferIds = ['q1-savings','q1-cross-sell','q1-advance4','harvest']
 const featuredOffers = featuredOfferIds.map(id=>promotions.offers.find(o=>o.id===id)).filter(Boolean)
 const offerLabel = offer => {
   if (!today.value) return '活動日期按香港時間更新'
@@ -45,7 +45,7 @@ const featured = [
     tags: ['整付', '85 年利益', '同款 JPG', '歷史預設'],
     action: '測試整付版本',
     featured: false,
-    caution: '整付優惠資料庫列有2026年3%／3.5%／4%折扣級距，截止12月31日；85年利益預設仍是2026年9月的歷史建議書。'
+    caution: '整付優惠資料庫列有2027 Q1 3%／3.5%／4%折扣級距，截止3月31日；85年利益預設仍是2026年9月的歷史建議書。'
   }
 ]
 const calculators = [
@@ -140,7 +140,7 @@ const icons = {
         <div class="sw-promo-actions"><a href="/promotions">查看詳情</a><a :href="offer.sourceUrl" target="_blank" rel="noopener noreferrer">官方單張 ↗</a></div>
       </div>
     </div>
-    <p class="sw-promo-footnote">活動狀態按香港日期顯示；屆滿後不會將2026年優惠自動延續至2027年。仍可使用試算器作歷史情境比較，但正式報價以公司當期條款為準。</p>
+    <p class="sw-promo-footnote">活動狀態按香港日期顯示；歷史優惠不會自動延長。仍可使用試算器作歷史情境比較，但正式報價以公司當期條款為準。</p>
   </div>
   <div v-else-if="section === 'resources'" class="sw-resource-grid">
     <a v-for="item in resources" :key="item.href" :href="item.href" target="_self" class="sw-resource-card">

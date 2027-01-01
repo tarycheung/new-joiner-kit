@@ -111,11 +111,11 @@ function statusName(o: Offer) {
             <p>{{o.products.slice(3).join(' · ')}}</p>
           </details>
         </div>
-        <a class="promo-source" :href="o.sourceUrl" target="_blank" rel="noopener noreferrer">查看優惠詳情（宏利官方） ↗</a>
+        <a class="promo-source" :href="o.sourceUrl" target="_blank" rel="noopener noreferrer">{{status(o)==='expired' ? '官方連結（可能已更新） ↗' : '查看優惠詳情（宏利官方） ↗'}}</a>
         <details class="promo-detail">
           <summary>條件及資料說明</summary>
           <p><strong>核對重點：</strong>{{o.notes}}</p>
-          <p v-if="review">
+          <p v-if="review && status(o)!=='expired'">
             <a :href="o.sourceUrl + '#page=' + review.referencePage" target="_blank" rel="noopener noreferrer">查看單張條款第 {{review.referencePage}} 頁 ↗</a>
             <small>（日期核對：{{formatDate(review.checkedAt)}}）</small>
           </p>

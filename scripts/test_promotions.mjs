@@ -17,8 +17,8 @@ try {
     await import(pathToFileURL(join(tmp,'status.mjs')).href)
   const data=JSON.parse(readFileSync('docs/.vitepress/theme/data/public-promotions.json','utf8'))
   assert.equal(data.schemaVersion,1)
-  assert.equal(data.lastReviewed,'2026-12-31')
-  assert.equal(data.offers.length,14)
+  assert.equal(data.lastReviewed,'2027-01-01')
+  assert.equal(data.offers.length,25)
   assert.ok(data.officialHub.startsWith('https://www.manulife.com.hk/zh-hk/'))
   assert.equal(new Set(data.offers.map(o=>o.id)).size,data.offers.length)
   assert.ok(new Set(data.offers.map(o=>o.category)).size>=5)
@@ -31,10 +31,10 @@ try {
     assert.ok(o.sourceUrl.endsWith('.pdf') && o.sourceUrl!==data.officialHub,'Must link directly to the corresponding official promotion PDF: '+o.id)
     assert.ok(date.test(o.endDate) && date.test(o.reviewedAt),o.id)
     assert.ok(o.startDate===null||(date.test(o.startDate) && o.startDate<=o.endDate),o.id)
-    assert.equal(o.reviewedAt,data.lastReviewed,o.id)
-    assert.ok(o.endDate>=data.lastReviewed,'Cannot publish an expired promo as new: '+o.id)
+    assert.ok(o.reviewedAt<=data.lastReviewed,o.id)
+    if(o.id.startsWith('q1-')) assert.ok(o.endDate>=data.lastReviewed,'Cannot publish an expired promo as new: '+o.id)
   }
-  assert.equal(new Set(data.offers.map(o=>o.sourceUrl)).size, data.offers.length,'Every offer should link to its own promotion PDF')
+  const current=data.offers.filter(o=>o.endDate>=data.lastReviewed);assert.equal(new Set(current.map(o=>o.sourceUrl)).size,current.length,'Current offer links must be distinct')
   assert.equal(hongKongISODate(new Date('2026-11-28T15:59:59Z')),'2026-11-28')
   assert.equal(hongKongISODate(new Date('2026-11-28T16:00:00Z')),'2026-11-29')
   assert.equal(daysUntil('2026-11-29','2026-11-30'),1)
@@ -56,8 +56,8 @@ try {
 
   assert.equal(data.offers.find(o=>o.id==='q4-critical').products.length,7)
   assert.equal(data.offers.find(o=>o.id==='q4-medical').products.length,4)
-  assert.equal(data.offers.find(o=>o.id==='advance4').products.length,4)
-  assert.equal(data.offers.find(o=>o.id==='advance23').products.length,3)
+  assert.equal(data.offers.find(o=>o.id==='q1-advance4').products.length,3)
+  assert.equal(data.offers.find(o=>o.id==='q1-advance23').products.length,3)
   assert.equal(data.offers.find(o=>o.id==='mcd').products.length,7)
   assert.equal(data.offers.find(o=>o.id==='consult').products.length,4)
   const harvest=data.offers.find(o=>o.id==='harvest')
@@ -69,8 +69,8 @@ try {
   assert.ok(data.offers.every(o => !('sourceMismatch' in o) && !('sourceCheckNote' in o)),
     'All obsolete promotion review flags must be removed')
   assert.deepEqual(data.offers.reduce((acc,offer)=>{acc[offer.endDate]=(acc[offer.endDate]||0)+1;return acc},{}),
-    {'2026-12-31':13,'2027-01-04':1})
-  assert.ok(data.sourceNote.includes('2026-12-31'))
+    {'2026-12-31':13,'2027-01-04':1,'2027-03-31':10,'2027-12-31':1})
+  assert.ok(data.sourceNote.includes('2027-01-01'))
 
 
 
@@ -83,11 +83,11 @@ try {
   assert.ok(src.includes(`const display = ref<'current' | 'all' | 'expired'>('current')`), 'Keep date-only tabs')
   assert.ok(src.includes('data.officialHub'))
   assert.ok(src.includes('status(o)') && src.includes('即將截止') && src.includes('已過期'), 'Keep deadline states')
-  assert.ok(src.includes('o.sourceUrl') && !src.includes('o.flyerDateNote'),'Keep direct official PDF links without unverified outdated badges')
+  assert.equal(current.length,12);assert.equal(data.deadlineReviews['q1-savings'].approvalDeadline,'2027-06-30');assert.equal(data.deadlineReviews['q1-premium-class'].approvalDeadline,'2028-03-31');assert.ok(!data.offers.find(o=>o.id==='q1-coupon'));assert.ok(src.includes('o.sourceUrl') && !src.includes('o.flyerDateNote'),'Keep direct official PDF links without unverified outdated badges')
   assert.ok(src.includes('promo-detail') && src.includes('條件及資料說明'),'Technical provenance must be folded')
   assert.ok(!src.includes('{{o.reviewedAt}}'),'Do not display administrator review dates to learners')
   assert.ok(!src.includes('localStorage') && !src.includes('fetch('))
   const conf=readFileSync('docs/.vitepress/config.mts','utf8')
   assert.ok(conf.includes("link: '/promotions'"))
-  console.log('Verified 14 offer indexes, no review flags/UI, 13 Dec-31 expiries, one Jan-04 expiry and HK date boundaries.')
+  console.log('Verified 12 current offers and 13 archived Q4 records, Q1 approval and HK date boundaries.')
 } finally {rmSync(tmp,{recursive:true,force:true})}
