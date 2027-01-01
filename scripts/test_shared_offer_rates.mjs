@@ -19,6 +19,7 @@ assert.equal(lookupBase('gs','USD',5,500000,'2027-01-01').d2,20)
 assert.equal(lookupBase('gs','USD',5,100000,'2027-01-01').d2,18)
 assert.equal(lookupBase('gs','USD',5,99999,'2027-01-01').d2,13)
 assert.equal(lookupBase('gs','USD',5,150000,'2027-01-01').d2,20)
+for(const id of ['life','lifeP'])for(const [term,amount,pct] of [[5,29999,6],[5,30000,9],[10,29999,9],[10,30000,15]])assert.equal(lookupBase(id,'USD',term,amount,'2027-01-01').d2,pct,'Life official PDF tier')
 assert.equal(lookupBase('gs','USD',5,100000,'2027-04-01').status,'inactive')
 assert.equal(lookupBase('gs','USD',5,100000,'2027-04-01').d2,18)
 assert.equal(context.NJ_OFFER_RATES.advance.gs[5],5);assert.equal(context.NJ_OFFER_RATES.advance.gs.bundle5,0.5);
