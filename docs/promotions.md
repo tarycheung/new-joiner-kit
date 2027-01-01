@@ -14,11 +14,11 @@ outline: [2, 2]
 
 ## 優惠試算工具
 
-[組合投保優惠計算器](/tools/combo-calculator/){target="_self"} · [提前預繳優惠計算器](/tools/premium-calculator/){target="_self"} · [GS 整付宣傳圖測試版](/tools/gs-single-premium/){target="_self"}
+[組合投保優惠計算器](/tools/combo-calculator/index.html){target="_self"} · [提前預繳優惠計算器](/tools/premium-calculator/index.html){target="_self"} · [GS 整付宣傳圖測試版](/tools/gs-single-premium/index.html){target="_self"}
 
 ### GS 整付｜歷史建議書測試版
 
-[**開啟 GS 整付 V0.2｜與 5 年版同款宣傳圖**](/tools/gs-single-premium/){target="_self"}
+[**開啟 GS 整付 V0.2｜與 5 年版同款宣傳圖**](/tools/gs-single-premium/index.html){target="_self"}
 
 基於 2026 年 9 月 20 日的宏摯傳承整付保單建議書，預設為 **35 歲男性、USD 100,000 整付、完整 85 年不提款利益資料**。當時建議書列有 **3% 折扣、實付 USD 97,000（未計徵費）**；該建議書已於 **2026 年 10 月 19 日** 失效，**歷史建議書不等於現行建議書；2027 Q1 正式單張另列 3%／3.5%／4% 整付級距**。測試工具可以試算並生成 JPG，但不得與目前 5 年繳費優惠混用，亦不能直接作正式報價。
 

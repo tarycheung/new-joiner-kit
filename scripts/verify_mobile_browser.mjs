@@ -313,10 +313,10 @@ await test('standalone tool links bypass VitePress client router on mobile and d
        ['gs-single-premium','#jpg','GS 整付']
     ]){
       await page.goto(root+'/sales-toolkit',{waitUntil:'domcontentloaded'})
-      const link=page.locator(`a[href="/tools/${slug}/"]`)
+      const link=page.locator(`a[href="/tools/${slug}/index.html"]`)
       if((await link.getAttribute('target'))!=='_self')throw Error('Standalone link not marked for full reload: '+slug)
       await link.click()
-      await page.waitForURL(`**/tools/${slug}/`)
+      await page.waitForURL(`**/tools/${slug}/index.html`)
       try { await page.locator(selector).waitFor({state:'visible'}) }
       catch (error) { throw Error('Static tool failed: '+slug+' URL='+page.url()+' title='+await page.title()+' selector='+selector+' '+error.message) }
       const title=await page.title()
@@ -324,10 +324,10 @@ await test('standalone tool links bypass VitePress client router on mobile and d
     }
     for(const [slug,selector] of [['premium-calculator','#save'],['combo-calculator','#jpg']]){
       await page.goto(root+'/promotions',{waitUntil:'domcontentloaded'})
-      const link=page.locator(`a[href="/tools/${slug}/"]`)
+      const link=page.locator(`a[href="/tools/${slug}/index.html"]`)
       if((await link.getAttribute('target'))!=='_self')throw Error('Promotion tool link not marked for full reload: '+slug)
       await link.click()
-      await page.waitForURL(`**/tools/${slug}/`)
+      await page.waitForURL(`**/tools/${slug}/index.html`)
       await page.locator(selector).waitFor({state:'visible'})
       if((await page.title()).includes('404'))throw Error('Promotions tool link opened 404: '+slug)
     }

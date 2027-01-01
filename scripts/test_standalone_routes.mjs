@@ -16,7 +16,7 @@ for (const [source, slugs] of Object.entries(cases)) {
   const html = readFileSync(path, 'utf8')
   const anchors = [...html.matchAll(/<a\b[^>]*>/gi)].map(x => x[0])
   for (const slug of slugs) {
-    const href = '/tools/' + slug + '/'
+    const href = '/tools/' + slug + '/index.html'
     const link = anchors.find(a => a.includes('href="' + href + '"') || a.includes("href='" + href + "'"))
     assert.ok(link, 'Missing standalone tool link ' + href + ' on ' + source)
     assert.match(link, /\btarget=(['"])_self\1/, 'Standalone tool intercepted by VitePress router: ' + source + ' ' + href)
