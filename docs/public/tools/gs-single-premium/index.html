@@ -5,6 +5,14 @@
 :root{--d:#0b503b;--g:#146448;--p:#e7f1ea;--ink:#153c2d;--muted:#53675e;--line:#d6e5dc}
 *{box-sizing:border-box}body{margin:0;background:#f4f7f5;color:var(--ink);font:15px/1.65 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
 main{max-width:1180px;margin:auto;padding:20px 14px 60px}a{color:var(--g)}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:26px;margin:6px 0}h2{font-size:18px;margin:0 0 13px}p{margin:7px 0}section{border:1px solid var(--line);border-radius:13px;background:white;padding:20px;margin:14px 0}.tag{background:#d8efe0;color:var(--d);font-size:12px;border-radius:99px;padding:5px 11px;font-weight:700}.warn{background:#fff8e7;border-left:4px solid #b8872b;padding:12px 14px;border-radius:8px;color:#705126;font-size:13px}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}label{font-weight:650;font-size:13px}input,select,button{font:inherit}input,select{display:block;width:100%;margin-top:5px;border:1px solid #bed3c5;background:white;color:var(--ink);padding:10px;border-radius:8px}button{cursor:pointer;border:1px solid var(--g);border-radius:9px;padding:10px 15px;color:var(--g);background:#fff;font-weight:700}button.primary{background:var(--d);color:white}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #73b894;outline-offset:2px}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.actions label{display:flex;align-items:center;gap:8px}.actions input[type=checkbox]{width:18px;margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:var(--p);padding:12px;border-radius:9px}.stat small{display:block;color:var(--muted)}.stat strong{font-size:19px;color:var(--d)}canvas{display:block;width:100%;height:auto;background:white;border:1px solid var(--line);border-radius:11px;margin:13px 0}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:650px}th{background:var(--g);color:white}th,td{text-align:center;padding:9px 7px;border-bottom:1px solid var(--line)}tbody tr:nth-child(even){background:var(--p)}.error{color:#b02424;font-weight:650}footer{font-size:12px;color:var(--muted)}@media(max-width:700px){main{padding:12px 9px}section{padding:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:22px}}@media(max-width:420px){.grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Shared rounded amount presets and top-right JPG action. */
+.single-amount-field{grid-column:span 1}.single-amount-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:9px}
+.single-amount-options button{width:100%;min-width:0;min-height:48px;padding:8px 3px;border:1.5px solid #b6c9bf;border-radius:12px;background:#f1f5f3;color:#07553d;font-weight:600;font-size:clamp(12px,3.5vw,16px);font-variant-numeric:tabular-nums}
+.single-amount-options button[aria-pressed="true"]{background:#07553d;border-color:#07553d;color:white}
+.single-amount-options button:focus-visible{outline:3px solid #087442;outline-offset:2px}
+.single-jpg-header{display:flex;align-items:center;justify-content:space-between;gap:12px}.single-jpg-header h1{min-width:0}
+@media(max-width:600px){.single-amount-options{gap:8px}.single-jpg-header .primary{white-space:nowrap;flex:none;padding:9px 12px;font-size:14px}.single-jpg-header h1{font-size:21px}}
 </style></head><body><main>
 <a href="/promotions">← 返回產品優惠</a>
 <div class="top"><h1>GS 整付｜宣傳圖生成器</h1><span class="tag">V0.3 · 公開測試</span></div>
@@ -12,7 +20,7 @@ main{max-width:1180px;margin:auto;padding:20px 14px 60px}a{color:var(--g)}.top{d
 <div class="warn"><strong>優惠與利益數據分開核對：</strong>宏利 2027 Q1 儲蓄保險優惠所列 GS 美元整付保費折扣級距為 3%／3.5%／4%，推廣截止 2027/03/31。以下 85 年利益資料則來自 <strong>2026/09/20 的歷史建議書</strong>（35 歲男性、USD 100,000），有效期至 2026/10/19；該建議書並非現行報價，不使用 5 年繳費母版。活動屆滿後優惠僅作歷史試算；生成 JPG 不會因日期而停用。</div>
 <section><h2>01｜整付方案設定</h2>
 <div class="grid"><label>預設方案<select id="preset"><option>35 歲男 · USD 100,000 整付 · 2026/09 歷史建議書</option></select></label>
-<label>整付保費 USD<input id="premium" type="number" min="1000" step="1000" value="100000"></label>
+<label class="single-amount-field">整付保費 USD<input id="premium" type="number" min="1000" step="1000" value="100000"></label><div class="single-amount-options" id="singleAmounts" role="group" aria-label="整付保費快捷選擇" style="grid-column:1/-1"><button type="button" data-single-premium="10000" aria-pressed="false">10K</button><button type="button" data-single-premium="15000" aria-pressed="false">15K</button><button type="button" data-single-premium="20000" aria-pressed="false">20K</button><button type="button" data-single-premium="30000" aria-pressed="false">30K</button><button type="button" data-single-premium="50000" aria-pressed="false">50K</button><button type="button" data-single-premium="100000" aria-pressed="true">100K</button></div>
 <label>整付折扣來源<select id="discountMode"><option value="auto">共用優惠資料庫</option><option value="manual">手動輸入（僅供試算）</option></select></label>
 <label>試算折扣 %<input id="discount" type="number" min="0" max="99" step="0.1" value="3" readonly></label>
 <label>受保人年齡<input id="age" type="number" min="0" max="110" step="1" value="35"></label>
@@ -25,7 +33,7 @@ main{max-width:1180px;margin:auto;padding:20px 14px 60px}a{color:var(--g)}.top{d
 <p id="discountNotice" class="muted" role="status">使用共用資料庫折扣級距。</p>
 <p class="muted">折扣級距：標準整付保費低於 USD 1,000,000 為 3%；USD 1,000,000 至低於 3,000,000 為 3.5%；USD 3,000,000 或以上為 4%。當期推廣截止 2027/03/31。修改保費只按原母版比例顯示現金價值；年齡或性別更改不會產生正式新建議書。</p>
 </section>
-<section><div class="top"><h2>02｜同款宣傳圖與數據</h2><div class="actions"><button id="refresh">更新預覽</button><button class="primary" id="jpg" disabled>下載 JPG</button></div></div>
+<section><div class="top"><h2>02｜同款宣傳圖與數據</h2><div class="actions"><button id="refresh">更新預覽</button></div></div>
 <p id="status" role="status"></p><div id="metrics" class="stats"></div><canvas id="canvas" width="1800" height="2000" aria-label="GS 整付五年版同款宣傳圖預覽"></canvas>
 <details><summary>檢視原始利益表選定年度（第 1–85 年）</summary><div class="scroll"><table><thead><tr><th>年度</th><th>保證現金價值</th><th>非保證終期紅利</th><th>預計退保價值</th><th>回報倍數</th><th>預計 IRR</th></tr></thead><tbody id="rows"></tbody></table></div></details>
 <div class="warn">只供內部學習和宣傳圖版式測試。非保證終期紅利可能為零；提前退保可能蒙受損失。未提供「提款後」的官方利益表，不會使用不提款資料推算提款方案。折扣、徵費及投保資格須重新核對公司當期條款。</div>
