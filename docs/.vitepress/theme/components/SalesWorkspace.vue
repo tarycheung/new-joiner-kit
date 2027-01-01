@@ -7,7 +7,7 @@ onMounted(() => { today.value = hongKongISODate(new Date()) })
 const activeCount = computed(() => today.value
   ? promotions.offers.filter(o => ['current','ending'].includes(promotionStatus(today.value,o.startDate,o.endDate))).length
   : null)
-const featuredOfferIds = ['q4-savings','cross-sell','advance4','harvest']
+const featuredOfferIds = ['q1-savings','q1-cross-sell','q1-advance4','harvest']
 const featuredOffers = featuredOfferIds.map(id=>promotions.offers.find(o=>o.id===id)).filter(Boolean)
 const offerLabel = offer => {
   if (!today.value) return '活動日期按香港時間更新'
@@ -30,7 +30,7 @@ const featured = [
     title: 'GS 計劃書宣傳圖生成器',
     subtitle: '五年繳費 · 主要工具',
     description: '使用現有 GS 五年繳費母版，整理不提款／提款方案、年度現金價值及回報，輸出同款深綠高清 JPG。',
-    href: '/tools/proposal-generator/',
+    href: '/tools/proposal-generator/index.html',
     icon: 'chart',
     tags: ['5 年繳費', '提款／不提款', '年度利益表', 'JPG 匯出'],
     action: '開啟五年繳費生成器',
@@ -40,19 +40,19 @@ const featured = [
     title: 'GS 整付宣傳圖',
     subtitle: '一次性繳費 · 測試版 V0.3',
     description: '與五年繳版同款深綠JPG，附85年歷史利益表；整付折扣級距連接共用資料庫，可手動試算。',
-    href: '/tools/gs-single-premium/',
+    href: '/tools/gs-single-premium/index.html',
     icon: 'wallet',
     tags: ['整付', '85 年利益', '同款 JPG', '歷史預設'],
     action: '測試整付版本',
     featured: false,
-    caution: '整付優惠資料庫列有2026年3%／3.5%／4%折扣級距，截止12月31日；85年利益預設仍是2026年9月的歷史建議書。'
+    caution: '整付優惠資料庫列有2027 Q1 3%／3.5%／4%折扣級距，截止3月31日；85年利益預設仍是2026年9月的歷史建議書。'
   }
 ]
 const calculators = [
   {
     title: '提前預繳計算器',
     description: '整合五年繳保費折扣、預繳利息及保費徵費，快速比較付款安排。',
-    href: '/tools/premium-calculator/',
+    href: '/tools/premium-calculator/index.html',
     icon: 'calculator',
     tags: ['預繳4年', '折扣及利息', '圖片生成'],
     action: '試算預繳方案'
@@ -60,7 +60,7 @@ const calculators = [
   {
     title: '組合優惠計算器',
     description: '比較指定保障及合資格儲蓄計劃的配搭與額外優惠；結果需核對最新活動細則。',
-    href: '/tools/combo-calculator/',
+    href: '/tools/combo-calculator/index.html',
     icon: 'layers',
     tags: ['產品配搭', '額外折扣', '圖片生成'],
     action: '試算組合方案'
@@ -140,7 +140,7 @@ const icons = {
         <div class="sw-promo-actions"><a href="/promotions">查看詳情</a><a :href="offer.sourceUrl" target="_blank" rel="noopener noreferrer">官方單張 ↗</a></div>
       </div>
     </div>
-    <p class="sw-promo-footnote">活動狀態按香港日期顯示；屆滿後不會將2026年優惠自動延續至2027年。仍可使用試算器作歷史情境比較，但正式報價以公司當期條款為準。</p>
+    <p class="sw-promo-footnote">活動狀態按香港日期顯示；歷史優惠不會自動延長。仍可使用試算器作歷史情境比較，但正式報價以公司當期條款為準。</p>
   </div>
   <div v-else-if="section === 'resources'" class="sw-resource-grid">
     <a v-for="item in resources" :key="item.href" :href="item.href" target="_self" class="sw-resource-card">

@@ -250,6 +250,7 @@ await test('390px historical premium rate stays a dated illustration',async()=>{
 await test('390px promotions omit retired pending-review tab and retain official source details',async()=>{
   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
   const page=await context.newPage()
+  await page.clock.install({time:new Date('2027-01-01T03:00:00Z')})
   await page.goto(root+'/promotions',{waitUntil:'domcontentloaded'})
   if(await page.getByRole('button',{name:/待核實/}).count())throw Error('Retired review tab reappeared')
   const offer=page.locator('.promo-card').filter({hasText:'豐收樂享'})
@@ -261,7 +262,7 @@ await test('390px promotions omit retired pending-review tab and retain official
 await test('390px expired offer calculators still generate illustrative JPG with warnings',async()=>{
   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
   const page=await context.newPage()
-  await page.clock.install({time:new Date('2027-01-02T03:00:00Z')})
+  await page.clock.install({time:new Date('2027-04-02T03:00:00Z')})
   for(const [url,id] of [['/tools/premium-calculator/index.html','#save'],['/tools/combo-calculator/index.html','#jpg']]){
     await page.goto(root+url,{waitUntil:'domcontentloaded'})
     await page.locator(id).waitFor()
@@ -274,7 +275,7 @@ await test('390px expired offer calculators still generate illustrative JPG with
 await test('390px old review date never blocks premium or combo image generation',async()=>{
   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
   const page=await context.newPage()
-  await page.clock.install({time:new Date('2026-12-20T03:00:00Z')})
+  await page.clock.install({time:new Date('2027-01-20T03:00:00Z')})
   await page.goto(root+'/tools/premium-calculator/index.html',{waitUntil:'domcontentloaded'})
   await page.locator('#save').waitFor()
   if(!(await page.locator('#save').isEnabled()))throw Error('Premium JPG must not stop because the last review is older than 7 days')
@@ -286,7 +287,7 @@ await test('390px old review date never blocks premium or combo image generation
 await test('390px restored combo switches modes and displays JPG preview',async()=>{
   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
   const page=await context.newPage()
-  await page.clock.install({time:new Date('2026-12-06T03:00:00Z')})
+  await page.clock.install({time:new Date('2027-01-06T03:00:00Z')})
   await page.goto(root+'/tools/combo-calculator/index.html',{waitUntil:'domcontentloaded'})
   for (const [mode,expected] of [['人壽＋儲蓄','人壽保障'],['危疾＋儲蓄','危疾保障'],['三重組合','人壽保障']]){
     await page.getByRole('button',{name:mode,exact:true}).click()
@@ -312,10 +313,10 @@ await test('standalone tool links bypass VitePress client router on mobile and d
        ['gs-single-premium','#jpg','GS 整付']
     ]){
       await page.goto(root+'/sales-toolkit',{waitUntil:'domcontentloaded'})
-      const link=page.locator(`a[href="/tools/${slug}/"]`)
+      const link=page.locator(`a[href="/tools/${slug}/index.html"]`)
       if((await link.getAttribute('target'))!=='_self')throw Error('Standalone link not marked for full reload: '+slug)
       await link.click()
-      await page.waitForURL(`**/tools/${slug}/`)
+      await page.waitForURL(`**/tools/${slug}/index.html`)
       try { await page.locator(selector).waitFor({state:'visible'}) }
       catch (error) { throw Error('Static tool failed: '+slug+' URL='+page.url()+' title='+await page.title()+' selector='+selector+' '+error.message) }
       const title=await page.title()
@@ -323,10 +324,10 @@ await test('standalone tool links bypass VitePress client router on mobile and d
     }
     for(const [slug,selector] of [['premium-calculator','#save'],['combo-calculator','#jpg']]){
       await page.goto(root+'/promotions',{waitUntil:'domcontentloaded'})
-      const link=page.locator(`a[href="/tools/${slug}/"]`)
+      const link=page.locator(`a[href="/tools/${slug}/index.html"]`)
       if((await link.getAttribute('target'))!=='_self')throw Error('Promotion tool link not marked for full reload: '+slug)
       await link.click()
-      await page.waitForURL(`**/tools/${slug}/`)
+      await page.waitForURL(`**/tools/${slug}/index.html`)
       await page.locator(selector).waitFor({state:'visible'})
       if((await page.title()).includes('404'))throw Error('Promotions tool link opened 404: '+slug)
     }

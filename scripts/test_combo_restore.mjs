@@ -14,7 +14,7 @@ runInContext(html.slice(begin, end), context, { timeout: 1000 })
 const { calculate, active } = sandbox.module.exports
 const D = runInContext('D', context)
 const R = runInContext('R', context)
-const date = '2026-12-06'
+const date = '2027-01-01'
 
 assert.equal(active(R, date), true)
 const life = calculate([
@@ -22,31 +22,38 @@ const life = calculate([
   { id: 'gs', term: 5, amount: 100000 }
 ], D, R, date)
 assert.equal(life.rows.length, 2)
-assert.equal(life.extra, 6450)
+assert.equal(life.extra, 0)
 assert.equal(life.verified, true)
 
 const ci = calculate([
-  { id: 'pro', term: 20, amount: 3000 },
+  { id: 'pro', term: 20, amount: 3000, nominal: 50000 },
   { id: 'gs', term: 5, amount: 100000 }
 ], D, R, date)
 assert.equal(ci.rows.length, 2)
 assert.equal(ci.extra, 3450)
-assert.equal(ci.verified, false)
+assert.equal(ci.verified, true)
 
 const both = calculate([
   { id: 'life', term: 10, amount: 3000 },
-  { id: 'pro', term: 20, amount: 3000 },
+  { id: 'pro', term: 20, amount: 3000, nominal: 50000 },
   { id: 'gs', term: 5, amount: 100000 }
 ], D, R, date)
 assert.equal(both.rows.length, 3)
-assert.equal(both.extra, 6900)
-assert.equal(both.verified, false)
-assert.equal(active(R, '2027-01-01'), false)
+assert.equal(both.extra, 3450)
+assert.equal(both.verified, true)
+assert.equal(active(R, '2027-04-01'), false)
 assert.equal(calculate([
   { id: 'life', term: 10, amount: 3000 },
   { id: 'gs', term: 5, amount: 100000 }
-], D, R, '2027-01-01').rows.length,2,'Out-of-campaign illustrative JPG must remain available')
+], D, R, '2027-04-01').rows.length,2,'Out-of-campaign illustrative JPG must remain available')
 
+for (const [nominal,extra] of [[49999,0],[50000,3450],[99999,3450],[100000,3600]]) {
+  const result=calculate([{id:'pro',term:25,amount:3000,nominal},{id:'gs',term:5,amount:100000}],D,R,date);
+  assert.equal(result.extra,extra);
+}
+assert.equal(calculate([{id:'pro',term:25,amount:3000,nominal:100000},{id:'gs',term:2,amount:100000}],D,R,date).extra,600)
+assert.throws(()=>calculate([{id:'pro',term:25,amount:3000,nominal:100000},{id:'income',term:5,amount:100000}],D,R,date),/1月4|01\/04/)
+assert.equal(calculate([{id:'pro',term:25,amount:3000,nominal:100000},{id:'income',term:5,amount:100000}],D,R,'2027-01-04').extra,3600)
 // The restored release includes the previously user-tested, browser-aware image preview.
 assert.ok(html.includes('openJpgPreview(c,jpgFilename(out.rows))'))
 assert.ok(html.includes('MicroMessenger'))

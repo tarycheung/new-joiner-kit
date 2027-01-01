@@ -42,9 +42,9 @@ for(const [premium,expected] of [[100000,3],[999999,3],[1000000,3.5],[2999999,3.
   assert.equal(quote.d1,expected,'Incorrect GS single-premium tier at '+premium)
   assert.equal(quote.d2,0)
 }
-assert.equal(lookup('gs','USD',0,100000,'2027-01-01').status,'inactive',
-  'Historic rate must never silently become current in 2027')
-assert.equal(lookup('gs','USD',0,100000,'2027-01-01').d1,3,
+assert.equal(lookup('gs','USD',0,100000,'2027-01-01').status,'matched',
+  'Q1 rate is now confirmed from official leaflet')
+assert.equal(lookup('gs','USD',0,100000,'2027-04-01').d1,3,
   'After expiry, illustrative generation must remain enabled')
 assert.equal(lookup('gs','HKD',0,100000,'2026-12-31').status,'unsupported')
 assert.ok(!ctx.NJ_OFFER_RATES.R.whitelist.gs.includes(0),
@@ -55,7 +55,7 @@ assert.ok(page.includes('singlePremiumReferences'))
 assert.ok(page.includes('refreshDiscount()')&&page.includes("lookupBase('gs','USD',0"),
   'Full 85-year JPG generator must use shared live discount tiers')
 assert.ok(page.includes('discountMode')&&page.includes('manual'),'Allow manual discounts without date blocking')
-assert.ok(page.includes('2026/12/31'),'Date must remain explicit')
+assert.ok(page.includes('2027/03/31'),'Date must remain explicit')
 
 assert.ok(page.includes('not-withdrawing')===false,'Test page must not confuse cashflow projections')
 assert.ok(page.includes('85')&&page.includes('下載 JPG'))
